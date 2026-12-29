@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-28",
+  "scheme_count": 83,
+  "unique_scheme_ids": 83,
+  "duplicate_scheme_ids": 0,
+  "rule_count": 330,
+  "rule_url_populated": 330,
+  "missing_rule_url_count": 0,
+  "direct_rule_evidence_count": 58,
+  "scheme_detail_fallback_count": 260,
+  "generic_home_fallback_count": 0,
+  "url_roles": {
+    "SCHEME_DETAIL_FALLBACK": 260,
+    "EXISTING_RULE_REFERENCE": 51,
+    "RULE_LEVEL_OFFICIAL_SOURCE": 19
+  },
+  "rules_with_exact_effective_from": 15,
+  "rules_with_period_only_effective_from": 3,
+  "rules_with_effective_to": 0,
+  "schemes_with_date_events": 26,
+  "schemes_with_rule_effective_dates": 6,
+  "schemes_without_date_events_in_pass": 57,
+  "application_steps": 183,
+  "missing_step_ids": 0,
+  "duplicate_step_ids": [],
+  "invalid_json_or_url_metadata": [],
+  "csv_columns": {
+    "central_schemes.csv": 28,
+    "maharashtra_schemes.csv": 28,
+    "madhya_pradesh_schemes.csv": 28
+  },
+  "date_evidence_records": 36,
+  "overall_scheme_eligibility_decisions_enabled": 0
+}

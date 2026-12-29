@@ -1,0 +1,590 @@
+/* ============================================================================
+ * YOJANASETU — Subtle Civic Motion System
+ * Zero heavy dependencies. GPU-friendly transform & opacity only.
+ * Respects prefers-reduced-motion globally.
+ * ============================================================================ */
+
+:root {
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-page: 220ms;
+  --motion-slow: 240ms;
+  --ease-civic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Remove focus ring ONLY on programmatic main focus after route navigation */
+#main-content:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ----------------------------------------------------------------------------
+ * Route / Page Transitions (220ms, consistent across all routes & initial load)
+ * ---------------------------------------------------------------------------- */
+@keyframes ys-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ys-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ys-page-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ys-step-forward {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ys-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ys-alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ys-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.route-transition {
+  transform-origin: top center;
+  animation: ys-page-enter var(--motion-page) var(--ease-civic) backwards;
+}
+
+/* ----------------------------------------------------------------------------
+ * Navigation active indicator (smooth hairline underline, zero layout shift)
+ * ---------------------------------------------------------------------------- */
+.nav-link {
+  position: relative;
+  transition:
+    color var(--motion-fast) var(--ease-civic),
+    background-color var(--motion-fast) var(--ease-civic);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--color-teal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-base) var(--ease-civic);
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(0.45);
+}
+
+.nav-link.active:hover::after {
+  transform: scaleX(1);
+}
+
+/* Mobile menu open/close transition (grid-free transform + opacity) */
+@media (max-width: 720px) {
+  .site-nav {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition:
+      opacity var(--motion-base) var(--ease-civic),
+      transform var(--motion-base) var(--ease-civic),
+      visibility var(--motion-base) linear;
+  }
+
+  .site-nav.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * Questionnaire directional steps & slim progress track
+ * ---------------------------------------------------------------------------- */
+.step-progress-track {
+  width: 100%;
+  height: 3px;
+  background: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+
+.step-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--color-teal);
+  transform-origin: left center;
+  transition: transform var(--motion-slow) var(--ease-civic);
+}
+
+.stepper-num {
+  transition:
+    background-color var(--motion-base) var(--ease-civic),
+    border-color var(--motion-base) var(--ease-civic),
+    color var(--motion-base) var(--ease-civic);
+}
+
+.step-panel-forward {
+  animation: ys-step-forward 180ms var(--ease-civic) both;
+}
+
+.step-panel-back {
+  animation: ys-step-back 180ms var(--ease-civic) both;
+}
+
+@keyframes ys-diagonal-sheen {
+  0% {
+    transform: translate3d(-46%, -46%, 0);
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  80% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(46%, 46%, 0);
+    opacity: 0.2;
+  }
+}
+
+.profile-card-shell {
+  animation: ys-page-fade-up 190ms var(--ease-civic) backwards;
+}
+
+.profile-card-sheen {
+  animation: ys-diagonal-sheen 10.5s ease-in-out infinite;
+}
+
+.field-error {
+  animation: ys-alert-in var(--motion-fast) var(--ease-civic) both;
+}
+
+.notice-enter {
+  animation: ys-alert-in var(--motion-base) var(--ease-civic) both;
+}
+
+/* ----------------------------------------------------------------------------
+ * Buttons & subtle hover/press affordance
+ * ---------------------------------------------------------------------------- */
+.btn {
+  transition:
+    background-color var(--motion-fast) var(--ease-civic),
+    border-color var(--motion-fast) var(--ease-civic),
+    color var(--motion-fast) var(--ease-civic),
+    transform var(--motion-fast) var(--ease-civic);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* ----------------------------------------------------------------------------
+ * Scheme Discovery: collapsible filter panel, capped row stagger, hover accent
+ * ---------------------------------------------------------------------------- */
+.filter-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--motion-slow) var(--ease-civic),
+    opacity var(--motion-base) var(--ease-civic);
+}
+
+.filter-collapse.closed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.filter-collapse-inner {
+  overflow: hidden;
+}
+
+.tab-panel-enter {
+  animation: ys-page-fade-up 180ms var(--ease-civic) both;
+}
+
+.discovery-card,
+.discovery-card-title,
+.discovery-docs-link {
+  transition:
+    transform 190ms var(--ease-civic),
+    border-color 190ms var(--ease-civic),
+    box-shadow 190ms var(--ease-civic),
+    background-color 160ms var(--ease-civic),
+    color 160ms var(--ease-civic);
+}
+
+.discovery-cards-animated .discovery-card {
+  animation: ys-row-in 190ms var(--ease-civic) both;
+}
+.discovery-cards-animated .discovery-card:nth-child(1) { animation-delay: 0ms; }
+.discovery-cards-animated .discovery-card:nth-child(2) { animation-delay: 28ms; }
+.discovery-cards-animated .discovery-card:nth-child(3) { animation-delay: 56ms; }
+.discovery-cards-animated .discovery-card:nth-child(4) { animation-delay: 84ms; }
+.discovery-cards-animated .discovery-card:nth-child(5) { animation-delay: 112ms; }
+.discovery-cards-animated .discovery-card:nth-child(6) { animation-delay: 140ms; }
+.discovery-cards-animated .discovery-card:nth-child(n+7) { animation-delay: 0ms; }
+
+.scheme-row {
+  position: relative;
+  border-left: 2px solid transparent;
+  transition:
+    background-color var(--motion-fast) var(--ease-civic),
+    border-left-color var(--motion-fast) var(--ease-civic);
+}
+
+.scheme-row:hover {
+  border-left-color: var(--color-teal);
+}
+
+/* Capped subtle stagger (only first 6 visible rows so long lists stay instant) */
+.scheme-list-animated .discovery-card,
+.discovery-card-title,
+.discovery-docs-link {
+  transition:
+    transform 190ms var(--ease-civic),
+    border-color 190ms var(--ease-civic),
+    box-shadow 190ms var(--ease-civic),
+    background-color 160ms var(--ease-civic),
+    color 160ms var(--ease-civic);
+}
+
+.discovery-cards-animated .discovery-card {
+  animation: ys-row-in 190ms var(--ease-civic) both;
+}
+.discovery-cards-animated .discovery-card:nth-child(1) { animation-delay: 0ms; }
+.discovery-cards-animated .discovery-card:nth-child(2) { animation-delay: 28ms; }
+.discovery-cards-animated .discovery-card:nth-child(3) { animation-delay: 56ms; }
+.discovery-cards-animated .discovery-card:nth-child(4) { animation-delay: 84ms; }
+.discovery-cards-animated .discovery-card:nth-child(5) { animation-delay: 112ms; }
+.discovery-cards-animated .discovery-card:nth-child(6) { animation-delay: 140ms; }
+.discovery-cards-animated .discovery-card:nth-child(n+7) { animation-delay: 0ms; }
+
+.scheme-row {
+  animation: ys-row-in 190ms var(--ease-civic) both;
+}
+.scheme-list-animated .scheme-row:nth-child(1) { animation-delay: 0ms; }
+.scheme-list-animated .scheme-row:nth-child(2) { animation-delay: 28ms; }
+.scheme-list-animated .scheme-row:nth-child(3) { animation-delay: 56ms; }
+.scheme-list-animated .scheme-row:nth-child(4) { animation-delay: 84ms; }
+.scheme-list-animated .scheme-row:nth-child(5) { animation-delay: 112ms; }
+.scheme-list-animated .scheme-row:nth-child(6) { animation-delay: 140ms; }
+.scheme-list-animated .scheme-row:nth-child(n+7) { animation-delay: 0ms; }
+
+/* ----------------------------------------------------------------------------
+ * Scheme Details subtle section entrance (important notices render immediately)
+ * ---------------------------------------------------------------------------- */
+.detail-section-enter {
+  animation: ys-row-in 210ms var(--ease-civic) both;
+}
+.detail-section-enter:nth-child(2) { animation-delay: 35ms; }
+.detail-section-enter:nth-child(3) { animation-delay: 70ms; }
+.detail-section-enter:nth-child(4) { animation-delay: 105ms; }
+
+/* ----------------------------------------------------------------------------
+ * Document Tracker & Readiness progress bars (real backend values ONLY)
+ * ---------------------------------------------------------------------------- */
+.doc-toggle-btn {
+  transition:
+    background-color var(--motion-fast) var(--ease-civic),
+    color var(--motion-fast) var(--ease-civic),
+    transform 120ms var(--ease-civic);
+}
+
+.doc-toggle-btn:active {
+  transform: scale(0.97);
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-border);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 3px;
+  background: var(--color-teal);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-civic);
+}
+
+.progress-bar-fill.ok {
+  background: var(--color-ok);
+}
+
+.signal-box {
+  animation: ys-row-in 190ms var(--ease-civic) both;
+}
+.signal-box:nth-child(2) { animation-delay: 40ms; }
+.signal-box:nth-child(3) { animation-delay: 80ms; }
+
+.combobox-menu {
+  transform-origin: top center;
+  animation: ys-alert-in var(--motion-fast) var(--ease-civic) backwards;
+}
+
+.combobox-chevron {
+  transition: transform var(--motion-fast) var(--ease-civic);
+}
+
+.combobox-chevron.open {
+  transform: rotate(180deg);
+}
+
+.custom-district-wrap {
+  animation: ys-alert-in var(--motion-fast) var(--ease-civic) backwards;
+}
+
+/* ----------------------------------------------------------------------------
+ * V5 Skeleton shimmer & Checklist micro-interactions
+ * ---------------------------------------------------------------------------- */
+@keyframes ys-skeleton-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.skeleton {
+  animation: ys-skeleton-pulse 1.35s ease-in-out infinite;
+}
+
+.checklist-group,
+.checklist-group-head,
+.checklist-item,
+.benefit-card,
+.source-link-item {
+  transition:
+    background-color var(--motion-fast) var(--ease-civic),
+    border-color var(--motion-fast) var(--ease-civic),
+    box-shadow var(--motion-base) var(--ease-civic),
+    transform var(--motion-base) var(--ease-civic);
+}
+
+.checklist-checkbox {
+  transition: transform 140ms var(--ease-civic);
+}
+
+.checklist-checkbox:checked {
+  transform: scale(1.06);
+}
+
+/* ----------------------------------------------------------------------------
+ * Loading state gentle fade (opacity-only so it never feels like a second page jump)
+ * ---------------------------------------------------------------------------- */
+.state-box {
+  animation: ys-fade-in var(--motion-base) var(--ease-civic) backwards;
+}
+
+/* ----------------------------------------------------------------------------
+ * Homepage Ambient Motion, Floating Visuals & Rotating Gradient Card Borders
+ * Respects prefers-reduced-motion automatically via the global rule below.
+ * ---------------------------------------------------------------------------- */
+@keyframes ys-rotor-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes ys-orb-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.05);
+  }
+}
+
+@keyframes ys-orb-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16px, 12px, 0) scale(1.04);
+  }
+}
+
+@keyframes ys-float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes ys-float-main {
+  0%, 100% {
+    transform: translate(12px, 14px);
+  }
+  50% {
+    transform: translate(12px, 6px);
+  }
+}
+
+@keyframes ys-arrow-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hiw-card-rotor {
+  animation: ys-rotor-spin 9.5s linear infinite;
+}
+
+.hiw-card:hover .hiw-card-rotor,
+.hiw-card:focus-visible .hiw-card-rotor {
+  animation-duration: 6.5s;
+}
+
+.ys-hero-orb-1,
+.ys-hiw-orb-left {
+  animation: ys-orb-drift-a 16s ease-in-out infinite;
+}
+
+.ys-hero-orb-2,
+.ys-hiw-orb-right {
+  animation: ys-orb-drift-b 19s ease-in-out infinite;
+}
+
+.ys-float-search {
+  animation: ys-float-slow 7.5s ease-in-out infinite;
+}
+
+.ys-float-pill {
+  animation: ys-float-slow 6.2s ease-in-out infinite -2.5s;
+}
+
+.ys-float-main {
+  animation: ys-float-main 8.5s ease-in-out infinite -1.2s;
+}
+
+@media (max-width: 720px) {
+  .ys-float-main,
+  .ys-float-pill {
+    animation: none;
+  }
+}
+
+.hiw-arrow-line {
+  animation: ys-arrow-flow 1.8s linear infinite;
+}
+
+/* ----------------------------------------------------------------------------
+ * Accessibility: respect user reduced-motion preference globally
+ * ---------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .profile-card-sheen,
+  .hiw-card-rotor,
+  .ys-hero-orb-1,
+  .ys-hero-orb-2,
+  .ys-hiw-orb-left,
+  .ys-hiw-orb-right,
+  .ys-float-search,
+  .ys-float-main,
+  .ys-float-pill,
+  .hiw-arrow-line {
+    animation: none !important;
+  }
+
+  .hiw-card:hover,
+  .hiw-card:focus-visible {
+    transform: translateY(-2px);
+  }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .route-transition {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

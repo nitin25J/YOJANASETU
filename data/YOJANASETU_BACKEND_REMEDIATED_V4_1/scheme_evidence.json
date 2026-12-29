@@ -1,0 +1,1132 @@
+[
+  {
+    "scheme_id": "CEN-0001",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-27",
+    "sources": [
+      {
+        "source_url": "https://www.icar.gov.in/en/rashtriya-krishi-vigyan-puraskar",
+        "source_title": "Rashtriya Krishi Vigyan Puraskar",
+        "source_section": "Current award page / 2026 award document",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme identity and existence; ICAR page lists a 2026 award document"
+    ],
+    "unresolved_components": [
+      "eligibility rule details; documents; benefits and award amount; application process; effective rule dates; current application window"
+    ],
+    "review_notes": "Official ICAR page confirms the award programme and links a 2026 award document. This does not validate the existing detailed eligibility rules or document checklist.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "CEN-0002",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://web.umang.gov.in/landing/scheme/detail/kisan-credit-card_kcc.html",
+        "source_title": "Kisan Credit Card",
+        "source_section": "Eligibility; Application Process; Documents Required",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://fasalrin.gov.in/eligibility",
+        "source_title": "Additional supporting official source",
+        "source_section": "Supporting information",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://www.nabard.org/auth/writereaddata/Flipbook/2017/Publication/Nabard-17-KCC-Scheme/files/assets/common/downloads/page0022.pdf#page=1",
+        "source_title": "NABARD Kisan Credit Card Scheme history",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "eligible applicant categories: owner cultivators, tenant farmers/oral lessees/sharecroppers, farmer SHGs/JLGs",
+      "UMANG-listed application route through a bank",
+      "UMANG-listed application form, photographs, identity/address proof, landholding proof, cropping pattern; security documents only when applicable",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "interest-subvention/benefit figures and current component conditions",
+      "all bank-specific document variations",
+      "current rule effective dates and scheme status"
+    ],
+    "review_notes": "Eligibility, document list and bank-application flow match the official UMANG scheme page. Benefits/interest figures were not separately verified in this review. Historical introduction/circulation dates identified; present rule version and current bank-specific conditions remain unresolved.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "CEN-0019",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-27",
+    "sources": [
+      {
+        "source_url": "https://cmhelpline.mp.gov.in/Schmedetail.aspx?Schemeid=542",
+        "source_title": "PMKSY – Per Drop More Crop (MP scheme directory entry)",
+        "source_section": "Scheme identity; jurisdiction; objective",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "official MP directory identifies the PMKSY Per Drop More Crop entry as a centrally sponsored scheme and describes micro-irrigation objective"
+    ],
+    "unresolved_components": [
+      "national rule conditions; benefit rates; document checklist; full application procedure; current dates"
+    ],
+    "review_notes": "Only scheme identity, central/state classification as represented in the MP listing, and objective were checked. Individual eligibility rules remain unverified.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "CEN-0024",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://enam.gov.in/",
+        "source_title": "e-NAM – National Agriculture Market",
+        "source_section": "Overview; Registration; current portal updates",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://www.enam.gov.in/web/assest/download/eNAM_Directory_20210720.pdf",
+        "source_title": "e-NAM Directory, Small Farmers’ Agri-Business Consortium, Government of India",
+        "source_section": "Foreword and e-NAM background, printed pages 7 and 9",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=138891",
+        "source_title": "PIB e-NAM launch release",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "official portal identifies e-NAM as a pan-India electronic trading portal linking APMC mandis",
+      "current portal shows registration and revised operational-guideline updates",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "whether the record should be treated as an individual welfare scheme or a market platform/service",
+      "exact applicant-type eligibility matrix; benefits; document requirements; rule dates",
+      "This is the platform launch date; the current operating and eligibility conditions are not dated by this launch date."
+    ],
+    "review_notes": "e-NAM is primarily a market-platform/service record. Do not evaluate it as a cash-benefit scheme without a separately verified applicant model. Platform launch date verified; current platform access/participation rules remain unverified.",
+    "date_evidence": [
+      {
+        "scheme_id": "CEN-0024",
+        "date_type": "SCHEME_LAUNCH_DATE",
+        "date_value": "2016-04-14",
+        "date_precision": "DAY",
+        "rule_version_effective_from": null,
+        "rule_version_effective_to": null,
+        "can_populate_csv_effective_from": false,
+        "source_url": "https://www.enam.gov.in/web/assest/download/eNAM_Directory_20210720.pdf",
+        "source_title": "e-NAM Directory, Small Farmers’ Agri-Business Consortium, Government of India",
+        "source_section": "Foreword and e-NAM background, printed pages 7 and 9",
+        "source_statement": "e-NAM launched on 14 April 2016.",
+        "date_note": "This is the platform launch date; the current operating and eligibility conditions are not dated by this launch date."
+      }
+    ],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "CEN-0027",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-27",
+    "sources": [
+      {
+        "source_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2070029&lang=2&reg=48",
+        "source_title": "Operational Guidelines of Central Sector Scheme NAMO DRONE DIDI",
+        "source_section": "Scheme objective; selected Women SHGs; scheme period 2024-25 to 2025-26",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://ncs.gov.in/namoDroneDidi",
+        "source_title": "Additional supporting official source",
+        "source_section": "Supporting information",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme is designed to provide agricultural drones to selected Women SHGs under DAY-NRLM",
+      "PIB release states approved outlay and planned SHG coverage for 2024-25 to 2025-26"
+    ],
+    "unresolved_components": [
+      "record currently models the individual nominated Drone Didi but not the Women SHG/CLF as primary beneficiary",
+      "current status after the stated 2025-26 period",
+      "state/cluster selection and full organisation-level criteria",
+      "direct application URL; there is no open individual application"
+    ],
+    "review_notes": "Important entity-model issue: the scheme benefit is for selected Women SHGs/CLFs; the woman member is nominated for pilot training. Do not represent this as an open individual application. NCS page describes selection through DAY-NRLM/CLF, not a public individual form.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "CEN-0036",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.pmfby.gov.in/",
+        "source_title": "Pradhan Mantri Fasal Bima Yojana",
+        "source_section": "Farmer Corner; current enrolment; Guidelines",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://www.pmfby.gov.in/guidelines",
+        "source_title": "Additional supporting official source",
+        "source_section": "Supporting information",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://pmfby.gov.in/pdf/Revamped%20OGs_Final.pdf",
+        "source_title": "Pradhan Mantri Fasal Bima Yojana Revamped Operational Guidelines",
+        "source_section": "Background, printed page 1",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "official Ministry of Agriculture portal is live and provides Farmer Corner enrolment and policy-status facilities",
+      "official guidelines page lists the 2023 Operational Guidelines published 07-11-2024 and other scheme documents",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "the three stored eligibility rules were not individually compared against the latest operational guideline in this review",
+      "current season/state/crop-specific notification and dates",
+      "documents and application instructions by crop/season",
+      "The source also identifies a revised guideline set effective from Kharif 2020, but this is a season label, not an exact ISO date. Actual evaluation is season-, state-, crop- and notification-dependent.",
+      "A seasonal validity period cannot be coerced into a YYYY-MM-DD effective_from value. Per-season crop/state notifications are still required."
+    ],
+    "review_notes": "Portal and guideline availability verified; rule-level eligibility is still not certified. Applicability is season-, state- and crop-notification-dependent. Kharif 2020 guideline period and basic insured crop/area/insurable-interest/document principles sourced; current state/crop/season notifications remain required.",
+    "date_evidence": [
+      {
+        "scheme_id": "CEN-0036",
+        "date_type": "SCHEME_LAUNCH_PERIOD",
+        "date_value": "KHARIF_2016",
+        "date_precision": "AGRICULTURAL_SEASON",
+        "rule_version_effective_from": null,
+        "rule_version_effective_to": null,
+        "can_populate_csv_effective_from": false,
+        "source_url": "https://pmfby.gov.in/pdf/Revamped%20OGs_Final.pdf",
+        "source_title": "Pradhan Mantri Fasal Bima Yojana Revamped Operational Guidelines",
+        "source_section": "Background, printed page 1",
+        "source_statement": "PMFBY was launched from Kharif 2016.",
+        "date_note": "The source also identifies a revised guideline set effective from Kharif 2020, but this is a season label, not an exact ISO date. Actual evaluation is season-, state-, crop- and notification-dependent."
+      },
+      {
+        "scheme_id": "CEN-0036",
+        "date_type": "RULE_GUIDELINE_EFFECTIVE_PERIOD",
+        "date_value": "KHARIF_2020",
+        "date_precision": "AGRICULTURAL_SEASON",
+        "rule_version_effective_from": null,
+        "rule_version_effective_to": null,
+        "can_populate_csv_effective_from": false,
+        "source_url": "https://pmfby.gov.in/pdf/Revamped%20OGs_Final.pdf",
+        "source_title": "Pradhan Mantri Fasal Bima Yojana Revamped Operational Guidelines",
+        "source_section": "Cover / effective date statement",
+        "source_statement": "The revamped operational guidelines state “Effective from Kharif 2020”.",
+        "date_note": "A seasonal validity period cannot be coerced into a YYYY-MM-DD effective_from value. Per-season crop/state notifications are still required."
+      }
+    ],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "CEN-0038",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://pmkisan.gov.in/",
+        "source_title": "Pradhan Mantri Kisan Samman Nidhi",
+        "source_section": "Scheme overview; exclusions; current instalment information",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf?v=1",
+        "source_title": "PM-KISAN Revised Frequently Asked Questions",
+        "source_section": "Question 5, scheme commencement",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme is operational and official portal reports the 24th instalment released on 30-10-2026",
+      "income support is INR 6,000 per eligible farmer family per year in three equal instalments",
+      "landholding farmer-family basis and listed exclusion categories, including income-tax payers, are present on official portal",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "document checklist completeness and current eKYC/document workflow",
+      "exact current effective date of the stored rule version",
+      "all exclusion subcategories and any subsequent amendments",
+      "Original scheme effective date; current stored eligibility version reflects the subsequent 2019 expansion.",
+      "This date matches the current stored rule shape: landholding farmer family plus the exclusion criteria. End date is not stated in the source; no expiry is inferred."
+    ],
+    "review_notes": "The 2018-12-01 operational date is not copied into effective_from because that field represents the effective date of this rule version, not scheme launch date. Rule version effective dates remain unknown. Original scheme effective date and 2019-06-01 eligibility expansion sourced.",
+    "date_evidence": [
+      {
+        "scheme_id": "CEN-0038",
+        "date_type": "SCHEME_EFFECTIVE_DATE",
+        "date_value": "2018-12-01",
+        "date_precision": "DAY",
+        "rule_version_effective_from": null,
+        "rule_version_effective_to": null,
+        "can_populate_csv_effective_from": false,
+        "source_url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf?v=1",
+        "source_title": "PM-KISAN Revised Frequently Asked Questions",
+        "source_section": "Question 5, scheme commencement",
+        "source_statement": "The scheme takes effect from 01.12.2018.",
+        "date_note": "Original scheme effective date; current stored eligibility version reflects the subsequent 2019 expansion."
+      },
+      {
+        "scheme_id": "CEN-0038",
+        "date_type": "ELIGIBILITY_RULE_VERSION_EFFECTIVE_DATE",
+        "date_value": "2019-06-01",
+        "date_precision": "DAY",
+        "rule_version_effective_from": "2019-06-01",
+        "rule_version_effective_to": null,
+        "can_populate_csv_effective_from": true,
+        "source_url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf?v=1",
+        "source_title": "PM-KISAN Revised Frequently Asked Questions",
+        "source_section": "Question 2, eligibility expansion",
+        "source_statement": "The scheme was revised with effect from 1 June 2019 and extended to all farmer families irrespective of landholding size.",
+        "date_note": "This date matches the current stored rule shape: landholding farmer family plus the exclusion criteria. End date is not stated in the source; no expiry is inferred."
+      }
+    ],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "rule_component_evaluation_note": "Only the three individually sourced, dated conditions may be evaluated individually. The overall PM-KISAN eligibility result must remain UNKNOWN until exclusion subcategories and complete current rule coverage are confirmed."
+  },
+  {
+    "scheme_id": "MH-0001",
+    "scheme_verification_status": "CONFLICT_FOUND",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://sjsa.maharashtra.gov.in/en/scheme/maintenance-allowance-to-b-c-students-studying-in-sainik-school/",
+        "source_title": "Maintenance Allowance to B.C. Students Studying in Sainik School",
+        "source_section": "Eligibility; beneficiaries; benefits",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://socialwelfare.maharashtra.gov.in/en/scheme/maintenance-allowance-for-scheduled-caste-students-in-sainik-schools/",
+        "source_title": "Additional supporting official source",
+        "source_section": "Supporting information",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "official Maharashtra pages exist for Sainik School maintenance allowance schemes",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "official pages differ in beneficiary-category wording; uploaded dataset says VJ/NT/SBC, while the cited official pages describe SC/Neo-Buddhist/backward-class coverage differently",
+      "benefit values and applicability to the exact uploaded scheme record"
+    ],
+    "review_notes": "Checked both official Maharashtra pages on 2026-12-28. One page lists SC/Neo-Buddhist; the Commissionerate page refers to backward class or SC. Underlying Government Resolution must be obtained and reconciled before eligibility use. Government Resolution date and current page date recorded; beneficiary-category conflict remains.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MH-0002",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://depwd.maharashtra.gov.in/en/scheme/state-post-matric-scholarship-for-disabled-persons/",
+        "source_title": "State Post-Matric Scholarship for Disabled Persons",
+        "source_section": "Eligibility criteria; Benefits Provided; How To Apply",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "Maharashtra domicile",
+      "minimum disability percentage 40%",
+      "study after 10th standard",
+      "must not have failed in previous year",
+      "the cited page states no income limit",
+      "maintenance allowance groups, reader allowance and study-tour/project-typing limits",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "nationality condition not shown on cited state page",
+      "the uploaded document checklist was not matched item-by-item to an official checklist",
+      "current rule version/effective dates"
+    ],
+    "review_notes": "Rule items for domicile, disability, course level and previous-year result are source-backed. The nationality rule and document checklist remain unverified. Tuition-fee reimbursement is also listed by the department and has been added as a benefit with amount determined by competent authority. Official page date recorded; not treated as scheme start date.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MH-0003",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://depwd.maharashtra.gov.in/en/scheme/merit-awards/",
+        "source_title": "Merit Awards",
+        "source_section": "Scheme objective; Eligibility criteria; Benefits",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "award is for disabled students ranking 1st, 2nd or 3rd in SSC/HSC examinations",
+      "cash award INR 1,000 and certificate",
+      "travel expense reimbursement up to INR 100",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "nationality and domicile conditions are not explicit in the cited page",
+      "document checklist and detailed submission authority/process"
+    ],
+    "review_notes": "Added an exam-level rule (SSC/HSC) because the official page explicitly limits the award to those examinations. Existing nationality/domicile assumptions remain unverified. Official page date recorded; not treated as scheme start date.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MH-0007",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-27",
+    "sources": [
+      {
+        "source_url": "https://depwd.maharashtra.gov.in/en/scheme/1-the-scheme-of-state-award-for-disabled/",
+        "source_title": "The Scheme of State Award for Disabled",
+        "source_section": "Objective; Eligibility criteria; Benefits",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme awards best disabled employees, employers and placement agencies",
+      "minimum disability stated as 40%",
+      "Maharashtra domicile stated",
+      "published award categories and amounts"
+    ],
+    "unresolved_components": [
+      "category-specific conditions for placement agencies versus disabled employees/employers need a clearer Government Resolution",
+      "the dataset applicant-type alternatives must be validated against the detailed application form",
+      "document checklist"
+    ],
+    "review_notes": "The rule JSON separates employee/employer and placement-agency alternatives into OR paths. Keep the scheme non-evaluable until the distinct path conditions are confirmed, especially how the disability threshold applies to a placement agency.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MH-0009",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://sjsa.maharashtra.gov.in/en/scheme/indira-gandhi-national-old-age-pension-scheme/",
+        "source_title": "Indira Gandhi National Old Age Pension Scheme",
+        "source_section": "Eligibility Criteria; Nature of Benefits; How To Apply",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "age 65+ and BPL eligibility",
+      "Maharashtra state supplement and central share are described",
+      "combined monthly pension of INR 1,500 described on the cited Maharashtra page",
+      "application at Collector/Tahsildar/Talathi offices",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "the stored exclusion `receives_other_pension = false` is not confirmed in the cited page",
+      "document list item-by-item confirmation",
+      "current rule effective date"
+    ],
+    "review_notes": "The benefit has been decomposed into age-band central and state shares while retaining INR 1,500 total. The other-pension exclusion remains unverified. Official page date recorded; not treated as scheme start date.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MH-0012",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://lidcom.maharashtra.gov.in/en/scheme/mahila-samridhi-yojana/",
+        "source_title": "Mahila Samridhi Yojana",
+        "source_section": "Eligibility; Benefits",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://lidcom.in/english-2/mahila-samridhi-yojana/",
+        "source_title": "Additional supporting official source",
+        "source_section": "Supporting information",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "LIDCOM source identifies Charmakar community as the beneficiary community",
+      "LIDCOM source states age 18-50",
+      "LIDCOM source states permanent Maharashtra residence",
+      "LIDCOM source states business knowledge for the proposed business",
+      "LIDCOM source states income below INR 3,00,000 for rural and urban areas",
+      "LIDCOM source describes loan up to INR 1,40,000, subsidy INR 31,000, beneficiary contribution INR 4,000 and loan INR 1,35,000"
+    ],
+    "unresolved_components": [
+      "Whether female is an exclusive mandatory condition: source language gives priority to widows/divorcees and describes female beneficiaries but does not clearly state exclusivity",
+      "Existing BPL rule is not stated in the LIDCOM eligibility criteria",
+      "Current benefit arithmetic and subsidy/loan figures should be reconciled because the stated component amounts do not add up to the stated total",
+      "Current effective date for the full stored rule version is not explicitly established"
+    ],
+    "review_notes": "Income ceilings were corrected to the official LIDCOM statement “below INR 3,00,000” for both rural and urban applicants. Gender exclusivity and BPL condition remain gated. Scheme remains PARTIALLY_VERIFIED.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MH-0013",
+    "scheme_verification_status": "CONFLICT_FOUND",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://sjsa.maharashtra.gov.in/en/scheme/indira-gandhi-national-widow-pension-scheme/",
+        "source_title": "Indira Gandhi National Widow Pension Scheme",
+        "source_section": "Eligibility; Benefits",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://nashik.gov.in/en/scheme/indira-gandhi-national-widow-pension-scheme/",
+        "source_title": "Additional supporting official source",
+        "source_section": "Supporting information",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "both are official Maharashtra government pages for the scheme",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "state department page states age 40-79 and total INR 1,500/month (central INR 300 + state INR 1,200)",
+      "Nashik district page states age 40-65 and total INR 600/month (central INR 200 + state INR 400)",
+      "the applicable current rule/amount must be reconciled with an updated Government Resolution",
+      "Recorded as the date displayed on the scheme page, not asserted as the effective date of the current rule version. Eligibility and benefit figures conflict with the Nashik district page."
+    ],
+    "review_notes": "State department page says age 40-79 and INR 1,500/month (central INR 300 + state INR 1,200); Nashik district page says age 40-65 and INR 600/month (central INR 200 + state INR 400). Widow status and BPL are supported by both. Do not evaluate the age rule or present a definitive benefit until a current GR resolves the conflict. Official page date recorded; age/benefit conflict remains.",
+    "date_evidence": [
+      {
+        "scheme_id": "MH-0013",
+        "date_type": "SCHEME_PAGE_DATE",
+        "date_value": "2000-01-01",
+        "date_precision": "DAY",
+        "rule_version_effective_from": null,
+        "rule_version_effective_to": null,
+        "can_populate_csv_effective_from": false,
+        "source_url": "https://sjsa.maharashtra.gov.in/en/scheme/indira-gandhi-national-widow-pension-scheme/",
+        "source_title": "Social Justice & Special Assistance Department, Maharashtra – Indira Gandhi National Widow Pension Scheme",
+        "source_section": "Page date field",
+        "source_statement": "The department page displays “Date: 01/01/2000 -”.",
+        "date_note": "Recorded as the date displayed on the scheme page, not asserted as the effective date of the current rule version. Eligibility and benefit figures conflict with the Nashik district page."
+      }
+    ],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MH-0019",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-27",
+    "sources": [
+      {
+        "source_url": "https://web.umang.gov.in/landing/scheme/detail/fa.html",
+        "source_title": "Funeral Assistance",
+        "source_section": "Eligibility; Benefits; Application Process; Documents Required",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "nominee/legal heir of a deceased registered MBOCWW worker is the applicant",
+      "one-time funeral assistance INR 10,000",
+      "UMANG-listed documents: photo, Aadhaar, worker ID, bank passbook, death certificate and residence proof",
+      "offline submission to Labour Commissioner/Government Labour Officer"
+    ],
+    "unresolved_components": [
+      "confirm current form URL and any updated board resolution",
+      "confirm scheme version/effective date"
+    ],
+    "review_notes": "Stored eligibility, benefit, document list and offline application route align with the UMANG scheme page. A direct online application link is not established.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MP-0001",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-27",
+    "sources": [
+      {
+        "source_url": "https://web.umang.gov.in/landing/scheme/detail/skscy.html",
+        "source_title": "Shram Kalyan Shaikshanik Chatravriti Yojana",
+        "source_section": "Eligibility; Benefits; Application Process; Documents Required",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "permanent MP residence",
+      "parent employed in a factory/institution covered by MP Labour Welfare Fund Act 1982",
+      "maximum two children per family",
+      "managerial employees excluded",
+      "course categories from class 5 through higher education/technical courses"
+    ],
+    "unresolved_components": [
+      "scholarship amounts by course/class",
+      "current application portal URL and deadline",
+      "whether every listed supporting item is mandatory"
+    ],
+    "review_notes": "The uploaded shorter document list was expanded to the nine items listed on UMANG. The source lists these as documents required; exact mandatory/conditional handling should be confirmed with the Board.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MP-0002",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://cmhelpline.mp.gov.in/KnowYourEntitleDetail.aspx?Schemeid=985&pointvalue=1&status=ByText",
+        "source_title": "Raah-Veer Scheme",
+        "source_section": "Scheme start date; Beneficiary selection; Application process; Financial assistance",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://cmhelpline.mp.gov.in/KnowYourEntitleDetail.aspx?Schemeid=985&pointvalue=2&status=ByVibhag",
+        "source_title": "Madhya Pradesh CM Helpline – Raah-Veer Scheme",
+        "source_section": "Scheme start date and beneficiary selection / application process",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://cmhelpline.mp.gov.in/KnowYourEntitleDetail.aspx?Schemeid=985&pointvalue=0&status=BySchemeFor",
+        "source_title": "Madhya Pradesh CM Helpline Raah-Veer scheme detail",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme start date 2025-04-21",
+      "any person who saves a serious road-accident victim and takes them to hospital within the Golden Hour",
+      "state reward INR 25,000",
+      "payment through PFMS by Transport Commissioner",
+      "national top-10 award INR 1,00,000 each",
+      "maximum five recognitions per person per year",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "the dataset MP-domicile rule is not explicit on the official page",
+      "full required-document list; current operational status",
+      "The scheme page remains the source for the current stored rule record, but the row-level scheme_status is UNKNOWN; therefore all production eligibility evaluation remains blocked until current status and all mandatory rules are confirmed."
+    ],
+    "review_notes": "The source describes beneficiary class as all persons and the golden-hour rescue condition. The MP domicile rule is not directly stated and remains unverified; do not use it as a hard exclusion. Start date is recorded in notes, not effective_from, because effective_from is the rule-version date. Scheme start date confirmed as 2025-04-21; current rule-version effective date not established.",
+    "date_evidence": [
+      {
+        "scheme_id": "MP-0002",
+        "date_type": "SCHEME_START_AND_RULE_VERSION_START_DATE",
+        "date_value": "2025-04-21",
+        "date_precision": "DAY",
+        "rule_version_effective_from": "2025-04-21",
+        "rule_version_effective_to": null,
+        "can_populate_csv_effective_from": true,
+        "source_url": "https://cmhelpline.mp.gov.in/KnowYourEntitleDetail.aspx?Schemeid=985&pointvalue=2&status=ByVibhag",
+        "source_title": "Madhya Pradesh CM Helpline – Raah-Veer Scheme",
+        "source_section": "Scheme start date and beneficiary selection / application process",
+        "source_statement": "The official MP page records the scheme start date as 2025-04-21.",
+        "date_note": "The scheme page remains the source for the current stored rule record, but the row-level scheme_status is UNKNOWN; therefore all production eligibility evaluation remains blocked until current status and all mandatory rules are confirmed."
+      }
+    ],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MP-0003",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-27",
+    "sources": [
+      {
+        "source_url": "https://mpeuparjan.nic.in/",
+        "source_title": "e-Uparjan – Foodgrain Procurement System",
+        "source_section": "Kharif/Rabi 2026-27 registration; process; payment and coverage",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "current Kharif 2026-27 and Rabi 2026-27 seasonal registration links",
+      "MP farmers wishing to sell notified grain at MSP may register",
+      "process includes farmer registration, slot booking, procurement, transport/storage and payment",
+      "payment to registered Aadhaar-linked bank account within seven office days after procurement"
+    ],
+    "unresolved_components": [
+      "exact current crop-wise eligibility and land-record requirements",
+      "complete document list and season-specific deadlines"
+    ],
+    "review_notes": "This is a seasonal procurement registration/service, not a universal cash-transfer scheme. Do not evaluate outside the relevant procurement season/crop notification.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MP-0005",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.myscheme.gov.in/hi/schemes/rccdcwrfv",
+        "source_title": "Compensation for Crop Damage Caused by Wildlife (in Revenue and Forest Villages)",
+        "source_section": "Eligibility; Benefits; Mode of Disbursement",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://cmhelpline.mp.gov.in/KnowYourEntitleDetail.aspx?Schemeid=962&pointvalue=0&status=BySchemeFor",
+        "source_title": "Madhya Pradesh CM Helpline wildlife crop damage service detail",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "MP resident farmer whose crops are damaged by wild animals; domestic/stray-animal damage is excluded",
+      "loss assessment determines compensation",
+      "e-payment to farmer bank account described",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "stored 3-day reporting condition requires exact guideline confirmation",
+      "rate table/amount and document list; current rule version"
+    ],
+    "review_notes": "The wild-animal damage and MP-resident farmer conditions are supported by the myScheme detail page. The stored 3-day reporting threshold remains unverified. Portal start date 2011-09-24 recorded; current circular and detailed rule validity remain unverified.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "MP-0007",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.merayuva.mp.gov.in/scheme/mukhya-mantri-krishak-udyami-yojana",
+        "source_title": "Mukhya Mantri Krishak Udyami Yojana",
+        "source_section": "Eligibility; Benefits; Application procedure",
+        "accessed_at": "2026-12-27",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      },
+      {
+        "source_url": "https://www.slbcmadhyapradesh.in/docs/Minutes-167-28022018.pdf#page=6",
+        "source_title": "Madhya Pradesh SLBC minutes",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "age 18-45",
+      "minimum class 10 education",
+      "permanent MP residence",
+      "parent agricultural-land and income-tax conditions as stated on the portal",
+      "loan range INR 50,000 to INR 10,00,000 and category-linked support terms",
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [
+      "current scheme status and available application window",
+      "current guidelines/changes after the page snapshot",
+      "full document checklist and official application endpoint"
+    ],
+    "review_notes": "The official Mera Yuva page supports the main age, education, domicile and parent-land/income-tax rules. Do not present a live application link unless the portal endpoint is checked. Department launch letter dated 2017-11-16 recorded; current rule validity remains unverified.",
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "CEN-0003",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.agriwelfare.gov.in/Documents/AR_Eng_2024_25.pdf#page=70",
+        "source_title": "Department of Agriculture & Farmers Welfare Annual Report 2024-25",
+        "source_section": "Chapter 7, section 7.1, National Food Security Mission",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [],
+    "unresolved_components": [
+      "Financial-year launch period only; not an exact ISO date and not proof of the current eligibility-rule version date."
+    ],
+    "review_notes": "Only the date fact below was checked; this does not verify the complete scheme, eligibility rules, benefits or documents.",
+    "date_evidence": [
+      {
+        "scheme_id": "CEN-0003",
+        "date_type": "SCHEME_LAUNCH_PERIOD",
+        "date_value": "2007-08",
+        "date_precision": "FINANCIAL_YEAR",
+        "rule_version_effective_from": null,
+        "rule_version_effective_to": null,
+        "can_populate_csv_effective_from": false,
+        "source_url": "https://www.agriwelfare.gov.in/Documents/AR_Eng_2024_25.pdf#page=70",
+        "source_title": "Department of Agriculture & Farmers Welfare Annual Report 2024-25",
+        "source_section": "Chapter 7, section 7.1, National Food Security Mission",
+        "source_statement": "The National Food Security Mission was launched in 2007-08.",
+        "date_note": "Financial-year launch period only; not an exact ISO date and not proof of the current eligibility-rule version date."
+      }
+    ],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "CEN-0004",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://soilhealth.dac.gov.in/files/Manual/140723DraftTeacherManual_PDF.pdf",
+        "source_title": "Ministry of Agriculture & Farmers Welfare, Teacher Manual for Soil Health Assessment",
+        "source_section": "Chapter 6, Overview of Soil Health Card, printed page 25",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [],
+    "unresolved_components": [
+      "This is the scheme introduction date. It does not establish the effective date of the currently stored eligibility-rule version."
+    ],
+    "review_notes": "Only the date fact below was checked; this does not verify the complete scheme, eligibility rules, benefits or documents.",
+    "date_evidence": [
+      {
+        "scheme_id": "CEN-0004",
+        "date_type": "SCHEME_LAUNCH_DATE",
+        "date_value": "2015-02-19",
+        "date_precision": "DAY",
+        "rule_version_effective_from": null,
+        "rule_version_effective_to": null,
+        "can_populate_csv_effective_from": false,
+        "source_url": "https://soilhealth.dac.gov.in/files/Manual/140723DraftTeacherManual_PDF.pdf",
+        "source_title": "Ministry of Agriculture & Farmers Welfare, Teacher Manual for Soil Health Assessment",
+        "source_section": "Chapter 6, Overview of Soil Health Card, printed page 25",
+        "source_statement": "The Ministry introduced the Soil Health Card scheme on 19 February 2015.",
+        "date_note": "This is the scheme introduction date. It does not establish the effective date of the currently stored eligibility-rule version."
+      }
+    ],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "No scheme in this handoff has a fully verified, current, complete set of eligibility rules and rule-version validity dates. Individual rule checks, where explicitly allowed, do not authorize an overall eligibility conclusion.",
+    "rule_component_evaluation_allowed": false
+  },
+  {
+    "scheme_id": "CEN-0009",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.manage.gov.in/publications/compendium.pdf#page=5",
+        "source_title": "MANAGE AC&ABC compendium",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Launch date verified; present eligibility conditions and rule-version validity remain unverified."
+  },
+  {
+    "scheme_id": "CEN-0013",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2077095&lang=2&reg=48",
+        "source_title": "PIB NMNF launch release",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Cabinet approval/launch date verified; current detailed eligibility rules and operational guidelines remain unverified."
+  },
+  {
+    "scheme_id": "CEN-0015",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://icar.gov.in/sites/default/files/Circulars/Revised%20Guidelines%20for%20ICAR-Emeritus%20Professor%20scheme%20dated%2011%20June%202026%20%281%29.pdf",
+        "source_title": "ICAR Emeritus Professor revised guidelines (2026)",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Revised guideline version effective 2026-04-22; selected conditions sourced. Additional mandatory conditions and current notifications remain unmodelled."
+  },
+  {
+    "scheme_id": "CEN-0018",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1584882&lang=2&reg=48",
+        "source_title": "PIB PM-KMY launch release",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Launch date verified; current rule version and complete eligibility remain unverified."
+  },
+  {
+    "scheme_id": "CEN-0021",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2051466&lang=2&reg=48",
+        "source_title": "PIB AgriSURE launch release",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Fund launch date verified; current participation/investment rules remain unverified."
+  },
+  {
+    "scheme_id": "CEN-0022",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://icar.gov.in/sites/default/files/Circulars/Guidelines%20for%20ICAR-National%20Professor%20%28NP%29.pdf",
+        "source_title": "ICAR National Professor revised guidelines (2026)",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "National Professor track rules R01-R02 and effective date sourced; National Fellow track in same row has separate unresolved rules."
+  },
+  {
+    "scheme_id": "CEN-0033",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.icar.gov.in/sites/default/files/Circulars/Guidelines%20for%20ICAR-MCM%20Scholarship.pdf",
+        "source_title": "ICAR Merit-cum-Means Scholarship Guidelines",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Guideline effective date and income/marks/course requirements sourced. Nationality-or-domicile alternative needs rule model correction; current continuity remains unverified."
+  },
+  {
+    "scheme_id": "CEN-0034",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.icar.gov.in/sites/default/files/Circulars/Guidelines%20for%20ICAR-Emeritus%20Scientist%20scheme.pdf",
+        "source_title": "ICAR Emeritus Scientist revised guidelines (2021)",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Guideline effective date and position/age criteria sourced. Existing experience_years rule conflicts with the guideline and must be remodelled."
+  },
+  {
+    "scheme_id": "CEN-0040",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=178895",
+        "source_title": "PIB National Bamboo Mission restructuring approval",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Restructured mission approval date sourced; current rule version remains unverified."
+  },
+  {
+    "scheme_id": "CEN-0042",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1738240&lang=2&reg=48",
+        "source_title": "PIB PKVY release",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Implementation since FY 2015-16 confirmed; current rule version remains unverified."
+  },
+  {
+    "scheme_id": "CEN-0045",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://nmeo.dac.gov.in/NMEOUploadDocuments/Circulars_02052022_637871111808016791__NMEO-OPGUIEDELINES.pdf",
+        "source_title": "NMEO-OP operational guidelines",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Guideline effective date and 2021-22 to 2025-26 period identified; current post-2025-26 rule version not established."
+  },
+  {
+    "scheme_id": "MP-0004",
+    "scheme_verification_status": "PARTIALLY_VERIFIED",
+    "checked_at": "2026-12-28",
+    "sources": [
+      {
+        "source_url": "https://www.cag.gov.in/uploads/download_audit_report/2012/Madhya_Pradesh_Report_4_2013.pdf#page=92",
+        "source_title": "CAG Madhya Pradesh Audit Report 2012-13",
+        "source_section": "Date/selected component evidence recorded in scheme_date_evidence.json",
+        "accessed_at": "2026-12-28",
+        "source_type": "OFFICIAL_GOVERNMENT_OR_GOVERNMENT_SERVICE"
+      }
+    ],
+    "verified_components": [
+      "scheme/date metadata only or selected eligibility components"
+    ],
+    "unresolved_components": [],
+    "overall_eligibility_decision_allowed": false,
+    "overall_eligibility_block_reason": "A scheme-level eligibility decision remains disabled until all mandatory eligibility conditions, current applicability, validity dates and relevant exclusions are verified.",
+    "rule_component_evaluation_allowed": false,
+    "review_notes": "Introduced in July 2011; month precision only."
+  }
+]

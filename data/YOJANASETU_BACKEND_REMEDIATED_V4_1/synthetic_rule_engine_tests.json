@@ -1,0 +1,284 @@
+{
+  "fixture_name": "YOJANASETU synthetic rule-engine tests",
+  "is_synthetic": true,
+  "warning": "Every rule below is TEST_ONLY and is not a real government scheme rule. Do not merge these with production schemes.",
+  "test_schemes": [
+    {
+      "test_scheme_id": "TEST-AND-001",
+      "rule_logic": "All rules in the single path must be MET (AND).",
+      "rules": [
+        {
+          "rule_id": "TEST-AND-001-R1",
+          "attribute_key": "age",
+          "operator": "GTE",
+          "expected_value": 18,
+          "mandatory": true,
+          "rule_group": "G1",
+          "group_logic": "AND",
+          "eligibility_path_id": "A",
+          "path_logic": "OR",
+          "verification_status": "TEST_ONLY"
+        },
+        {
+          "rule_id": "TEST-AND-001-R2",
+          "attribute_key": "annual_family_income",
+          "operator": "LTE",
+          "expected_value": 250000,
+          "mandatory": true,
+          "rule_group": "G2",
+          "group_logic": "AND",
+          "eligibility_path_id": "A",
+          "path_logic": "OR",
+          "verification_status": "TEST_ONLY"
+        }
+      ]
+    },
+    {
+      "test_scheme_id": "TEST-OR-001",
+      "rule_logic": "A successful complete path is sufficient (OR between paths); conditions within each path are AND.",
+      "rules": [
+        {
+          "rule_id": "TEST-OR-001-R1",
+          "attribute_key": "disability",
+          "operator": "EQ",
+          "expected_value": true,
+          "mandatory": true,
+          "rule_group": "A1",
+          "group_logic": "AND",
+          "eligibility_path_id": "A",
+          "path_logic": "OR",
+          "verification_status": "TEST_ONLY"
+        },
+        {
+          "rule_id": "TEST-OR-001-R2",
+          "attribute_key": "disability_percentage",
+          "operator": "GTE",
+          "expected_value": 40,
+          "mandatory": true,
+          "rule_group": "A2",
+          "group_logic": "AND",
+          "eligibility_path_id": "A",
+          "path_logic": "OR",
+          "verification_status": "TEST_ONLY"
+        },
+        {
+          "rule_id": "TEST-OR-001-R3",
+          "attribute_key": "age",
+          "operator": "GTE",
+          "expected_value": 60,
+          "mandatory": true,
+          "rule_group": "B1",
+          "group_logic": "AND",
+          "eligibility_path_id": "B",
+          "path_logic": "OR",
+          "verification_status": "TEST_ONLY"
+        },
+        {
+          "rule_id": "TEST-OR-001-R4",
+          "attribute_key": "bpl_status",
+          "operator": "EQ",
+          "expected_value": true,
+          "mandatory": true,
+          "rule_group": "B2",
+          "group_logic": "AND",
+          "eligibility_path_id": "B",
+          "path_logic": "OR",
+          "verification_status": "TEST_ONLY"
+        }
+      ]
+    },
+    {
+      "test_scheme_id": "TEST-BETWEEN-001",
+      "rule_logic": "BETWEEN is inclusive at both bounds.",
+      "rules": [
+        {
+          "rule_id": "TEST-BETWEEN-001-R1",
+          "attribute_key": "age",
+          "operator": "BETWEEN",
+          "expected_value": [
+            18,
+            25
+          ],
+          "mandatory": true,
+          "rule_group": "G1",
+          "group_logic": "AND",
+          "eligibility_path_id": "A",
+          "path_logic": "OR",
+          "verification_status": "TEST_ONLY"
+        }
+      ]
+    },
+    {
+      "test_scheme_id": "TEST-IN-001",
+      "rule_logic": "IN tests membership in the accepted values.",
+      "rules": [
+        {
+          "rule_id": "TEST-IN-001-R1",
+          "attribute_key": "social_category",
+          "operator": "IN",
+          "expected_value": [
+            "SC",
+            "ST",
+            "OBC"
+          ],
+          "mandatory": true,
+          "rule_group": "G1",
+          "group_logic": "AND",
+          "eligibility_path_id": "A",
+          "path_logic": "OR",
+          "verification_status": "TEST_ONLY"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "test_case_id": "TST-001",
+      "test_scheme_id": "TEST-AND-001",
+      "profile": {
+        "age": 18,
+        "annual_family_income": 250000
+      },
+      "expected_outcome": "MET",
+      "purpose": "Inclusive lower age and income upper boundary."
+    },
+    {
+      "test_case_id": "TST-002",
+      "test_scheme_id": "TEST-AND-001",
+      "profile": {
+        "age": 18,
+        "annual_family_income": 250001
+      },
+      "expected_outcome": "UNMET",
+      "purpose": "Income just above LTE threshold."
+    },
+    {
+      "test_case_id": "TST-003",
+      "test_scheme_id": "TEST-AND-001",
+      "profile": {
+        "age": 22,
+        "annual_family_income": null
+      },
+      "expected_outcome": "UNKNOWN",
+      "purpose": "Missing income is unknown, not automatic rejection."
+    },
+    {
+      "test_case_id": "TST-004",
+      "test_scheme_id": "TEST-OR-001",
+      "profile": {
+        "disability": true,
+        "disability_percentage": 40,
+        "age": 30,
+        "bpl_status": false
+      },
+      "expected_outcome": "MET",
+      "purpose": "Path A succeeds at disability boundary."
+    },
+    {
+      "test_case_id": "TST-005",
+      "test_scheme_id": "TEST-OR-001",
+      "profile": {
+        "disability": false,
+        "disability_percentage": 0,
+        "age": 60,
+        "bpl_status": true
+      },
+      "expected_outcome": "MET",
+      "purpose": "Path B succeeds at age boundary."
+    },
+    {
+      "test_case_id": "TST-006",
+      "test_scheme_id": "TEST-OR-001",
+      "profile": {
+        "disability": false,
+        "disability_percentage": 0,
+        "age": 45,
+        "bpl_status": false
+      },
+      "expected_outcome": "UNMET",
+      "purpose": "Both alternative paths fail with known values."
+    },
+    {
+      "test_case_id": "TST-007",
+      "test_scheme_id": "TEST-OR-001",
+      "profile": {
+        "disability": null,
+        "disability_percentage": null,
+        "age": 45,
+        "bpl_status": false
+      },
+      "expected_outcome": "UNKNOWN",
+      "purpose": "One path is unknown and the other fails; OR result remains unknown."
+    },
+    {
+      "test_case_id": "TST-008",
+      "test_scheme_id": "TEST-OR-001",
+      "profile": {
+        "disability": false,
+        "disability_percentage": 0,
+        "age": null,
+        "bpl_status": true
+      },
+      "expected_outcome": "UNKNOWN",
+      "purpose": "One path fails and the alternative path is incomplete."
+    },
+    {
+      "test_case_id": "TST-009",
+      "test_scheme_id": "TEST-BETWEEN-001",
+      "profile": {
+        "age": 18
+      },
+      "expected_outcome": "MET",
+      "purpose": "BETWEEN lower endpoint is inclusive."
+    },
+    {
+      "test_case_id": "TST-010",
+      "test_scheme_id": "TEST-BETWEEN-001",
+      "profile": {
+        "age": 25
+      },
+      "expected_outcome": "MET",
+      "purpose": "BETWEEN upper endpoint is inclusive."
+    },
+    {
+      "test_case_id": "TST-011",
+      "test_scheme_id": "TEST-BETWEEN-001",
+      "profile": {
+        "age": 26
+      },
+      "expected_outcome": "UNMET",
+      "purpose": "BETWEEN upper endpoint plus one."
+    },
+    {
+      "test_case_id": "TST-012",
+      "test_scheme_id": "TEST-IN-001",
+      "profile": {
+        "social_category": "ST"
+      },
+      "expected_outcome": "MET",
+      "purpose": "IN accepted member."
+    },
+    {
+      "test_case_id": "TST-013",
+      "test_scheme_id": "TEST-IN-001",
+      "profile": {
+        "social_category": "General"
+      },
+      "expected_outcome": "UNMET",
+      "purpose": "IN non-member."
+    },
+    {
+      "test_case_id": "TST-014",
+      "test_scheme_id": "TEST-AND-001",
+      "profile": {
+        "age": 18,
+        "annual_family_income": 250000,
+        "conflicts": [
+          "annual_family_income"
+        ]
+      },
+      "expected_outcome": "UNKNOWN",
+      "purpose": "Conflicting input should invalidate the affected attribute."
+    }
+  ]
+}
