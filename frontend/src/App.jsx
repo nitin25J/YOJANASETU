@@ -1,9 +1,13 @@
 import { useEffect, useRef } from "react";
 import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from "react-router-dom";
 import { ApplicationFooter, ApplicationHeader } from "./components/Layout";
+import { ChatbotWidget } from "./components/chatbot/ChatbotWidget";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { EmptyState } from "./components/States";
+import { AppPreferencesProvider } from "./context/AppPreferencesContext";
 import { DiscoveryPage } from "./pages/DiscoveryPage";
 import { DocumentTrackerPage } from "./pages/DocumentTrackerPage";
+import { HumanVerificationPage } from "./pages/HumanVerificationPage";
 import { LandingPage } from "./pages/LandingPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { ReadinessPage } from "./pages/ReadinessPage";
@@ -34,9 +38,11 @@ export function AppRoutes() {
     <div className="app-shell">
       <ApplicationHeader />
       <main id="main-content" ref={mainRef} tabIndex={-1} className="main-content">
+        <ErrorBoundary>
         <div key={location.pathname} className="route-transition" data-route-path={location.pathname}>
           <Routes location={location}>
             <Route path="/" element={<LandingPage />} />
+            <Route path="/human-verification" element={<HumanVerificationPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/discover" element={<DiscoveryPage />} />
             <Route path="/schemes/:schemeId" element={<SchemeDetailPage />} />
@@ -57,16 +63,20 @@ export function AppRoutes() {
             />
           </Routes>
         </div>
+        </ErrorBoundary>
       </main>
       <ApplicationFooter />
+      <ChatbotWidget />
     </div>
   );
 }
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <AppPreferencesProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </AppPreferencesProvider>
   );
 }

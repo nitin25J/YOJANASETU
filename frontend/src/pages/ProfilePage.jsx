@@ -9,6 +9,7 @@ import {
   SelectField,
 } from "../components/Controls";
 import { Disclaimer, SectionHeader, StatusBadge, VerificationNotice } from "../components/Display";
+import { useAppPreferences } from "../context/AppPreferencesContext";
 import { api } from "../lib/api";
 import {
   DISABILITY_OPTIONS,
@@ -152,7 +153,17 @@ function serializeForApi(form) {
 
 export function ProfilePage() {
   const navigate = useNavigate();
+  const { t } = useAppPreferences();
   const [step, setStep] = useState(0);
+  const steps = useMemo(
+    () => [
+      { id: "basics", label: t("citizenProfile.progress.basics") },
+      { id: "household", label: t("citizenProfile.progress.household") },
+      { id: "details", label: t("citizenProfile.progress.details") },
+      { id: "review", label: t("citizenProfile.progress.review") },
+    ],
+    [t],
+  );
   const [stepDirection, setStepDirection] = useState("forward");
   const [hasChangedStep, setHasChangedStep] = useState(false);
   const [form, setForm] = useState(() => hydrateSavedForm(loadProfile()));
@@ -305,6 +316,16 @@ export function ProfilePage() {
   }
 
   const stateOptions = INDIAN_STATES.map((s) => ({ value: s.code, label: `${s.name} (${s.code})` }));
+  const localizeOptLabel = (val) => {
+    const key = `citizenProfile.options.${val}`;
+    const translated = t(key);
+    return translated === key ? val : translated;
+  };
+  const localizeOptions = (opts) =>
+    opts.map((opt) => ({
+      value: typeof opt === "string" ? opt : opt.value,
+      label: localizeOptLabel(typeof opt === "string" ? opt : opt.label),
+    }));
 
   return (
     <>
@@ -312,15 +333,15 @@ export function ProfilePage() {
         <div className="container-profile">
           <SectionHeader
             as="h1"
-            eyebrow={`Step ${step + 1} of 4 · Citizen Profile`}
-            title="Tell us a little about yourself"
-            description="Age, residential state, and district help us discover schemes relevant to your circumstances. Your answers stay in this browser tab only."
+            eyebrow={`${t("citizenProfile.eyebrowPrefix")} ${step + 1} ${t("citizenProfile.eyebrowOf")}`}
+            title={t("citizenProfile.pageTitle")}
+            description={t("citizenProfile.pageDesc")}
           />
         </div>
       </div>
 
       <div className="container-profile">
-        <ProgressStepper steps={STEPS} currentStep={step} onStepClick={goToStep} />
+        <ProgressStepper steps={steps} currentStep={step} onStepClick={goToStep} />
 
         <div className="profile-card-shell">
           <span className="profile-card-side-glow" aria-hidden="true" />
@@ -341,42 +362,40 @@ export function ProfilePage() {
           {step === 0 && (
             <div>
               <div className="profile-section-head">
-                <h2>Basic &amp; residential details</h2>
-                <p>
-                  Residential state helps filter state-specific schemes without showing schemes meant for other states.
-                </p>
+                <h2>{t("citizenProfile.step1.title")}</h2>
+                <p>{t("citizenProfile.step1.desc")}</p>
               </div>
               <div className="form-grid">
                 <FormField
                   id="age"
-                  label="1. Age (completed years)"
+                  label={t("citizenProfile.step1.ageLabel")}
                   type="number"
                   min={0}
                   max={120}
                   step={1}
                   inputMode="numeric"
-                  placeholder="e.g., 35"
+                  placeholder={t("citizenProfile.step1.agePlaceholder")}
                   value={form.age}
                   onChange={(v) => updateField("age", v)}
-                  hint="Enter a whole number between 0 and 120."
-                  error={fieldErrors.age}
+                  hint={t("citizenProfile.step1.ageHint")}
+                  error={fieldErrors.age ? t("citizenProfile.validation.age") : undefined}
                   required
                   inputRef={ageRef}
                 />
                 <SelectField
                   id="state"
-                  label="2. Residential state / UT"
+                  label={t("citizenProfile.step1.stateLabel")}
                   value={form.state}
                   onChange={(v) => updateField("state", v)}
                   options={stateOptions}
-                  placeholder="Select state or UT"
-                  error={fieldErrors.state}
+                  placeholder={t("citizenProfile.step1.statePlaceholder")}
+                  error={fieldErrors.state ? t("citizenProfile.validation.state") : undefined}
                   required
                   inputRef={stateRef}
                 />
                 <SearchableDistrictField
                   id="district"
-                  label="3. District"
+                  label={t("citizenProfile.step1.districtLabel")}
                   districts={stateDistricts}
                   otherOption={OTHER_DISTRICT_OPTION}
                   value={form.district}
@@ -384,9 +403,9 @@ export function ProfilePage() {
                   disabled={!form.state || !VALID_STATE_CODES.has(form.state)}
                   onSelect={(v) => updateField("district", v)}
                   onOtherChange={(v) => updateField("district_other", v)}
-                  hint="Search official LGD districts alphabetically, or choose 'Other / Not listed'."
-                  error={fieldErrors.district}
-                  otherError={fieldErrors.district_other}
+                  hint={t("citizenProfile.step1.districtHint")}
+                  error={fieldErrors.district ? t("citizenProfile.validation.district") : undefined}
+                  otherError={fieldErrors.district_other ? t("citizenProfile.validation.district") : undefined}
                   fullWidth
                   required
                   inputRef={districtRef}
@@ -399,46 +418,45 @@ export function ProfilePage() {
           {step === 1 && (
             <div>
               <div className="profile-section-head">
-                <h2>Household &amp; occupation</h2>
-                <p>
-                  Used strictly for catalogue-level discovery. Income is stored in INR per year.
-                </p>
+                <h2>{t("citizenProfile.step2.title")}</h2>
+                <p>{t("citizenProfile.step2.desc")}</p>
               </div>
               <div className="form-grid">
                 <FormField
                   id="annual_family_income"
-                  label="4. Annual family income (INR)"
+                  label={t("citizenProfile.step2.incomeLabel")}
                   type="number"
                   min={0}
                   step="any"
                   inputMode="decimal"
-                  placeholder="e.g., 150000"
+                  placeholder={t("citizenProfile.step2.incomePlaceholder")}
                   value={form.annual_family_income}
                   onChange={(v) => updateField("annual_family_income", v)}
-                  hint="Total annual household income in Indian Rupees (non-negative)."
+                  hint={t("citizenProfile.step2.incomeHint")}
                   error={fieldErrors.annual_family_income}
                 />
                 <FormField
                   id="household_size"
-                  label="5. Household size"
+                  label={t("citizenProfile.step2.sizeLabel")}
                   type="number"
                   min={1}
                   max={50}
                   step={1}
                   inputMode="numeric"
-                  placeholder="e.g., 4"
+                  placeholder={t("citizenProfile.step2.sizePlaceholder")}
                   value={form.household_size}
                   onChange={(v) => updateField("household_size", v)}
-                  hint="Number of members living in your household (1–50)."
+                  hint={t("citizenProfile.step2.sizeHint")}
                   error={fieldErrors.household_size}
                 />
                 <SelectField
                   id="occupation"
-                  label="6. Occupation / employment status"
+                  label={t("citizenProfile.step2.occLabel")}
                   value={form.occupation}
                   onChange={(v) => updateField("occupation", v)}
-                  options={OCCUPATION_OPTIONS}
-                  hint="Used to surface relevant beneficiary groups from the scheme catalogue."
+                  options={localizeOptions(OCCUPATION_OPTIONS)}
+                  placeholder={t("citizenProfile.selectPlaceholder")}
+                  hint={t("citizenProfile.step2.occHint")}
                   error={fieldErrors.occupation}
                   fullWidth
                 />
@@ -449,43 +467,45 @@ export function ProfilePage() {
           {step === 2 && (
             <div>
               <div className="profile-section-head">
-                <h2>Additional details</h2>
-                <p>
-                  Select &lsquo;Prefer not to say&rsquo; whenever you prefer to keep a field private. Declined answers are preserved as Unknown.
-                </p>
+                <h2>{t("citizenProfile.step3.title")}</h2>
+                <p>{t("citizenProfile.step3.desc")}</p>
               </div>
               <div className="form-grid">
                 <SelectField
                   id="gender"
-                  label="7. Gender"
+                  label={t("citizenProfile.step3.genderLabel")}
                   value={form.gender}
                   onChange={(v) => updateField("gender", v)}
-                  options={GENDER_OPTIONS}
+                  options={localizeOptions(GENDER_OPTIONS)}
+                  placeholder={t("citizenProfile.selectPlaceholder")}
                   error={fieldErrors.gender}
                 />
                 <SelectField
                   id="marital_status"
-                  label="8. Marital status"
+                  label={t("citizenProfile.step3.maritalLabel")}
                   value={form.marital_status}
                   onChange={(v) => updateField("marital_status", v)}
-                  options={MARITAL_STATUS_OPTIONS}
+                  options={localizeOptions(MARITAL_STATUS_OPTIONS)}
+                  placeholder={t("citizenProfile.selectPlaceholder")}
                   error={fieldErrors.marital_status}
                 />
                 <SelectField
                   id="education_level"
-                  label="9. Highest education level"
+                  label={t("citizenProfile.step3.eduLabel")}
                   value={form.education_level}
                   onChange={(v) => updateField("education_level", v)}
-                  options={EDUCATION_OPTIONS}
+                  options={localizeOptions(EDUCATION_OPTIONS)}
+                  placeholder={t("citizenProfile.selectPlaceholder")}
                   error={fieldErrors.education_level}
                 />
                 <SelectField
                   id="disability_status"
-                  label="10. Disability status"
+                  label={t("citizenProfile.step3.disabilityLabel")}
                   value={form.disability_status}
                   onChange={(v) => updateField("disability_status", v)}
-                  options={DISABILITY_OPTIONS}
-                  hint="Leave blank or choose 'Prefer not to say' if you do not wish to share."
+                  options={localizeOptions(DISABILITY_OPTIONS)}
+                  placeholder={t("citizenProfile.selectPlaceholder")}
+                  hint={t("citizenProfile.step3.disabilityHint")}
                   error={fieldErrors.disability_status}
                 />
               </div>
@@ -495,31 +515,29 @@ export function ProfilePage() {
           {step === 3 && (
             <div>
               <div className="profile-section-head">
-                <h2>Review &amp; validate your profile</h2>
-                <p>
-                  Review your details below before exploring schemes.
-                </p>
+                <h2>{t("citizenProfile.step4.title")}</h2>
+                <p>{t("citizenProfile.step4.desc")}</p>
               </div>
 
               {apiError && (
                 <div style={{ marginBottom: 16 }}>
-                  <VerificationNotice tone="red" title="Validation service unavailable">
+                  <VerificationNotice tone="red" title={t("citizenProfile.step4.serviceUnavailable")}>
                     {apiError}
                   </VerificationNotice>
                 </div>
               )}
 
-              {validating && <p className="text-muted" style={{ marginBottom: 16 }}>Validating profile…</p>}
+              {validating && <p className="text-muted" style={{ marginBottom: 16 }}>{t("citizenProfile.step4.validating")}</p>}
 
               {validation && !validation.valid && (
                 <div className="notice-enter" style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 20 }}>
                   {validation.conflicts?.map((c, i) => (
-                    <VerificationNotice key={i} tone="red" title="Conflicting information found">
+                    <VerificationNotice key={i} tone="red" title={t("citizenProfile.step4.conflictTitle")}>
                       {c.message}
                     </VerificationNotice>
                   ))}
                   {validation.validation_errors?.map((e, i) => (
-                    <VerificationNotice key={i} tone="amber" title={`Please check: ${e.field}`}>
+                    <VerificationNotice key={i} tone="amber" title={`${t("citizenProfile.step4.checkFieldPrefix")} ${e.field}`}>
                       {e.message}
                     </VerificationNotice>
                   ))}
@@ -528,7 +546,7 @@ export function ProfilePage() {
 
               {validation && validation.valid && (
                 <div className="notice-enter" style={{ marginBottom: 20 }}>
-                  <VerificationNotice tone="teal" title="Profile validated">
+                  <VerificationNotice tone="teal" title={t("citizenProfile.step4.validatedTitle")}>
                     {validation.next_action}
                   </VerificationNotice>
                 </div>
@@ -536,21 +554,21 @@ export function ProfilePage() {
 
               <div className="review-grid">
                 {[
-                  ["Age", form.age ? `${form.age} years` : null],
-                  ["State", form.state ? formatStateCode(form.state) : null],
-                  ["District", getEffectiveDistrict(form) || null],
+                  [t("citizenProfile.step4.keys.age"), form.age ? `${form.age} ${t("citizenProfile.step4.yearsSuffix")}` : null],
+                  [t("citizenProfile.step4.keys.state"), form.state ? formatStateCode(form.state) : null],
+                  [t("citizenProfile.step4.keys.district"), getEffectiveDistrict(form) || null],
                   [
-                    "Annual family income",
+                    t("citizenProfile.step4.keys.annual_family_income"),
                     form.annual_family_income !== ""
-                      ? `INR ${Number(form.annual_family_income).toLocaleString("en-IN")} / year`
+                      ? `INR ${Number(form.annual_family_income).toLocaleString("en-IN")} / ${t("citizenProfile.step4.incomePerYear")}`
                       : null,
                   ],
-                  ["Household size", form.household_size || null],
-                  ["Occupation", form.occupation || null],
-                  ["Gender", form.gender || null],
-                  ["Marital status", form.marital_status || null],
-                  ["Education level", form.education_level || null],
-                  ["Disability status", form.disability_status || null],
+                  [t("citizenProfile.step4.keys.household_size"), form.household_size || null],
+                  [t("citizenProfile.step4.keys.occupation"), form.occupation ? localizeOptLabel(form.occupation) : null],
+                  [t("citizenProfile.step4.keys.gender"), form.gender ? localizeOptLabel(form.gender) : null],
+                  [t("citizenProfile.step4.keys.marital_status"), form.marital_status ? localizeOptLabel(form.marital_status) : null],
+                  [t("citizenProfile.step4.keys.education_level"), form.education_level ? localizeOptLabel(form.education_level) : null],
+                  [t("citizenProfile.step4.keys.disability_status"), form.disability_status ? localizeOptLabel(form.disability_status) : null],
                 ].map(([label, val]) => (
                   <div key={label} className="review-item">
                     <div className="review-key">{label}</div>
@@ -558,7 +576,7 @@ export function ProfilePage() {
                       {val ? (
                         val
                       ) : (
-                        <StatusBadge status="UNKNOWN" label="Unknown (not provided)" tone="neutral" />
+                        <StatusBadge status="UNKNOWN" label={t("citizenProfile.step4.unknownBadge")} tone="neutral" />
                       )}
                     </div>
                   </div>
@@ -572,20 +590,20 @@ export function ProfilePage() {
             <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
               {step > 0 ? (
                 <SecondaryButton onClick={() => { setConfirmClear(false); goToStep(step - 1); }}>
-                  Previous
+                  {t("citizenProfile.buttons.previous")}
                 </SecondaryButton>
               ) : confirmClear ? (
                 <>
                   <SecondaryButton size="sm" onClick={handleReset}>
-                    Confirm clear
+                    {t("citizenProfile.buttons.confirmClear")}
                   </SecondaryButton>
                   <SecondaryButton size="sm" variant="ghost" onClick={() => setConfirmClear(false)}>
-                    Cancel
+                    {t("citizenProfile.buttons.cancel")}
                   </SecondaryButton>
                 </>
               ) : (
                 <SecondaryButton variant="ghost" onClick={() => setConfirmClear(true)}>
-                  Clear answers
+                  {t("citizenProfile.buttons.clearAnswers")}
                 </SecondaryButton>
               )}
             </div>
@@ -593,29 +611,29 @@ export function ProfilePage() {
             <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
               {step < 3 ? (
                 <PrimaryButton type="submit">
-                  {step === 2 ? "Review profile" : "Continue"}
+                  {step === 2 ? t("citizenProfile.buttons.reviewProfile") : t("citizenProfile.buttons.continue")}
                 </PrimaryButton>
               ) : (
                 <>
                   {confirmClear ? (
                     <>
                       <SecondaryButton size="sm" onClick={handleReset}>
-                        Confirm clear
+                        {t("citizenProfile.buttons.confirmClear")}
                       </SecondaryButton>
                       <SecondaryButton size="sm" variant="ghost" onClick={() => setConfirmClear(false)}>
-                        Cancel
+                        {t("citizenProfile.buttons.cancel")}
                       </SecondaryButton>
                     </>
                   ) : (
                     <SecondaryButton onClick={() => setConfirmClear(true)} variant="ghost">
-                      Reset
+                      {t("citizenProfile.buttons.reset")}
                     </SecondaryButton>
                   )}
                   <PrimaryButton
                     type="submit"
                     disabled={validating || (validation && !validation.valid)}
                   >
-                    Discover schemes
+                    {t("citizenProfile.buttons.discoverSchemes")}
                   </PrimaryButton>
                 </>
               )}
@@ -624,10 +642,7 @@ export function ProfilePage() {
         </form>
         </div>
 
-        <Disclaimer>
-          Do not enter Aadhaar numbers, bank account details, or upload documents. Your profile
-          stays private inside this browser tab only.
-        </Disclaimer>
+        <Disclaimer>{t("citizenProfile.disclaimer")}</Disclaimer>
       </div>
     </>
   );

@@ -1,99 +1,64 @@
-/**
- * Browser sessionStorage helpers (strictly stateless MVP — no database persistence,
- * no Aadhaar, no bank details, no uploaded documents).
- */
+const PROFILE_KEY = "yojanasetu_profile";
+const DOC_PREFIX = "yojanasetu_docs_";
+const ELIG_PREFIX = "yojanasetu_elig_";
 
-const KEYS = {
-  PROFILE: "yojanasetu_profile_v1",
-  DOC_STATUSES: "yojanasetu_doc_statuses_v1",
-  ELIGIBILITY_CHECKLIST: "yojanasetu_v5_eligibility_v1",
-};
+function safeGet(key, fallback) {
+  try {
+    const raw = sessionStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function safeSet(key, value) {
+  try {
+    sessionStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function safeRemove(key) {
+  try {
+    sessionStorage.removeItem(key);
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export function loadProfile() {
-  try {
-    const raw = window.sessionStorage.getItem(KEYS.PROFILE);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
+  return safeGet(PROFILE_KEY, {});
 }
 
 export function saveProfile(profile) {
-  try {
-    window.sessionStorage.setItem(KEYS.PROFILE, JSON.stringify(profile));
-  } catch {
-    // Ignore storage quota errors gracefully
-  }
+  safeSet(PROFILE_KEY, profile || {});
 }
 
 export function clearProfile() {
-  try {
-    window.sessionStorage.removeItem(KEYS.PROFILE);
-  } catch {
-    // Ignore
-  }
+  safeRemove(PROFILE_KEY);
 }
 
 export function loadDocumentStatuses(schemeId) {
-  try {
-    const raw = window.sessionStorage.getItem(KEYS.DOC_STATUSES);
-    const all = raw ? JSON.parse(raw) : {};
-    return all[schemeId] || {};
-  } catch {
-    return {};
-  }
+  return safeGet(`${DOC_PREFIX}${schemeId}`, {});
 }
 
 export function saveDocumentStatuses(schemeId, statuses) {
-  try {
-    const raw = window.sessionStorage.getItem(KEYS.DOC_STATUSES);
-    const all = raw ? JSON.parse(raw) : {};
-    all[schemeId] = statuses;
-    window.sessionStorage.setItem(KEYS.DOC_STATUSES, JSON.stringify(all));
-  } catch {
-    // Ignore
-  }
+  safeSet(`${DOC_PREFIX}${schemeId}`, statuses || {});
 }
 
 export function clearDocumentStatuses(schemeId) {
-  try {
-    const raw = window.sessionStorage.getItem(KEYS.DOC_STATUSES);
-    const all = raw ? JSON.parse(raw) : {};
-    delete all[schemeId];
-    window.sessionStorage.setItem(KEYS.DOC_STATUSES, JSON.stringify(all));
-  } catch {
-    // Ignore
-  }
+  safeRemove(`${DOC_PREFIX}${schemeId}`);
 }
 
 export function loadEligibilityChecklist(schemeId) {
-  try {
-    const raw = window.sessionStorage.getItem(KEYS.ELIGIBILITY_CHECKLIST);
-    const all = raw ? JSON.parse(raw) : {};
-    return all[schemeId] && typeof all[schemeId] === "object" ? all[schemeId] : {};
-  } catch {
-    return {};
-  }
+  return safeGet(`${ELIG_PREFIX}${schemeId}`, {});
 }
 
 export function saveEligibilityChecklist(schemeId, checkedMap) {
-  try {
-    const raw = window.sessionStorage.getItem(KEYS.ELIGIBILITY_CHECKLIST);
-    const all = raw ? JSON.parse(raw) : {};
-    all[schemeId] = checkedMap;
-    window.sessionStorage.setItem(KEYS.ELIGIBILITY_CHECKLIST, JSON.stringify(all));
-  } catch {
-    // Ignore
-  }
+  safeSet(`${ELIG_PREFIX}${schemeId}`, checkedMap || {});
 }
 
 export function clearEligibilityChecklist(schemeId) {
-  try {
-    const raw = window.sessionStorage.getItem(KEYS.ELIGIBILITY_CHECKLIST);
-    const all = raw ? JSON.parse(raw) : {};
-    delete all[schemeId];
-    window.sessionStorage.setItem(KEYS.ELIGIBILITY_CHECKLIST, JSON.stringify(all));
-  } catch {
-    // Ignore
-  }
+  safeRemove(`${ELIG_PREFIX}${schemeId}`);
 }
