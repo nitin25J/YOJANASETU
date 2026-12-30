@@ -287,6 +287,74 @@
   cursor: not-allowed;
 }
 
+.ys-bot-cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ys-bot-cat-btn {
+  text-align: left;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 11px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.ys-bot-cat-btn:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+  transform: translateY(-1px);
+}
+
+.ys-bot-empty {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin: 4px 0;
+}
+
+.ys-bot-nav-footer {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.ys-bot-nav-btn {
+  flex: 1;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.ys-bot-nav-btn:hover {
+  border-color: var(--color-primary);
+}
+
+.ys-bot-nav-btn.primary {
+  background: #168747;
+  border-color: #168747;
+  color: #FFFFFF;
+}
+
+.ys-bot-nav-btn.primary:hover {
+  background: #0D7540;
+}
+
 /* Dark theme overrides */
 html[data-theme="dark"] .ys-bot-msg.bot .ys-bot-bubble {
   background: #1E3A2F;
