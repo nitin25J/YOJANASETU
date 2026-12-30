@@ -12,7 +12,78 @@ import {
 import { loadProfile } from "../lib/storage";
 import { v5Api } from "../lib/v5Api";
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 10;
+
+const OCCUPATION_CATEGORY_PRIORITY = {
+  student: ["education", "research", "award"],
+  farmer: ["agriculture"],
+  "self-employed": ["entrepreneurship", "employment"],
+  entrepreneur: ["entrepreneurship", "employment"],
+  business: ["entrepreneurship", "employment"],
+  "daily wage worker": ["employment", "social_welfare", "housing"],
+  unemployed: ["employment", "social_welfare", "entrepreneurship"],
+  retired: ["social_welfare", "health", "housing"],
+  salaried: ["health", "housing", "social_welfare"],
+};
+
+function getProfileRelevanceScore(scheme, profile) {
+  if (!profile) return 0;
+  let score = 0;
+  const occ = cleanText(profile.occupation).toLowerCase();
+  const cat = cleanText(scheme?.category).toLowerCase();
+  const name = cleanText(scheme?.scheme_name).toLowerCase();
+  const desc = cleanText(scheme?.description).toLowerCase();
+  const text = `${name} ${desc}`;
+
+  const preferredCats = OCCUPATION_CATEGORY_PRIORITY[occ] || [];
+  const catIdx = preferredCats.indexOf(cat);
+  if (catIdx >= 0) score += 100 - catIdx * 15;
+
+  const isScholarshipOrEdu =
+    cat === "education" ||
+    /scholarship|fellowship|student|tuition|hostel|stipend/.test(name);
+  const isAgriBusinessOrFarm =
+    cat === "agriculture" ||
+    /agri-clinics|agrisure|kisan|krishi|farmer|crop|farm fund|agri-entrepreneur/.test(name);
+
+  if (occ === "student") {
+    if (isScholarshipOrEdu) score += 60;
+    if (isAgriBusinessOrFarm && !isScholarshipOrEdu) score -= 50;
+  } else if (occ === "farmer") {
+    if (isAgriBusinessOrFarm) score += 50;
+  } else if (occ === "self-employed" || occ === "entrepreneur" || occ === "business") {
+    if (cat === "entrepreneurship" || /startup|enterprise|business|entrepreneur|loan|mudra/.test(text)) {
+      score += 50;
+    }
+  } else if (occ === "unemployed") {
+    if (cat === "employment" || /employment|job|skill|training|rozgar/.test(text)) {
+      score += 50;
+    }
+  }
+
+  const gender = cleanText(profile.gender).toLowerCase();
+  if (gender === "female" && (cat === "women_child" || /women|mahila|girl|maternal/.test(text))) {
+    score += 40;
+  }
+
+  const disability = cleanText(profile.disability_status).toLowerCase();
+  if (disability === "yes" && /disab|divyang|pwd|handicap/.test(text)) {
+    score += 45;
+  }
+
+  const age = Number(profile.age);
+  if (!Number.isNaN(age) && age > 0) {
+    if (age >= 60 && /senior|pension|old age|elderly|retired/.test(text)) score += 35;
+    if (age <= 25 && /youth|student|scholarship|fellowship/.test(text)) score += 20;
+  }
+
+  const income = Number(profile.annual_family_income);
+  if (!Number.isNaN(income) && income >= 0 && income <= 300000 && /low income|bpl|poor|ews|financial assistance|allowance/.test(text)) {
+    score += 15;
+  }
+
+  return score;
+}
 
 function SmallDocIcon() {
   return (
@@ -107,11 +178,12 @@ function V5SchemeCard({ scheme }) {
 }
 
 export function DiscoveryPage() {
-  const [savedState] = useState(() => cleanText(loadProfile()?.state));
-  const [hasProfile] = useState(() => {
-    const p = loadProfile() || {};
-    return Object.values(p).some((v) => cleanText(v) !== "");
-  });
+  const [savedProfile] = useState(() => loadProfile() || {});
+  const [savedState] = useState(() => cleanText(savedProfile?.state));
+  const [hasProfile] = useState(() =>
+    Object.values(savedProfile).some((v) => cleanText(v) !== ""),
+  );
+  const [hasOccupation] = useState(() => cleanText(savedProfile?.occupation) !== "");
 
   const [filtersOpen, setFiltersOpen] = useState(true);
   const [filters, setFilters] = useState({
@@ -155,8 +227,8 @@ export function DiscoveryPage() {
       state: filters.state,
       category: filters.category,
       verification: filters.verification,
-      page,
-      page_size: PAGE_SIZE,
+      page: 1,
+      page_size: 100,
     });
   }, [
     debouncedSearch,
@@ -164,7 +236,6 @@ export function DiscoveryPage() {
     filters.state,
     filters.category,
     filters.verification,
-    page,
     fetchSchemes,
   ]);
 
@@ -220,10 +291,21 @@ export function DiscoveryPage() {
     };
   }, [filters, debouncedSearch]);
 
-  const schemes = Array.isArray(data?.schemes) ? data.schemes : [];
-  const total = Number(data?.total) || 0;
-  const totalPages = Math.max(1, Number(data?.total_pages) || 1);
-  const currentPage = Number(data?.page) || page;
+  const allRankedSchemes = useMemo(() => {
+    const raw = Array.isArray(data?.schemes) ? data.schemes : [];
+    if (!hasProfile) return raw;
+    return [...raw].sort(
+      (a, b) => getProfileRelevanceScore(b, savedProfile) - getProfileRelevanceScore(a, savedProfile),
+    );
+  }, [data?.schemes, hasProfile, savedProfile]);
+
+  const total = allRankedSchemes.length || Number(data?.total) || 0;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const currentPage = Math.min(Math.max(1, page), totalPages);
+  const startIdx = (currentPage - 1) * PAGE_SIZE;
+  const endIdx = Math.min(startIdx + PAGE_SIZE, total);
+  const schemes = allRankedSchemes.slice(startIdx, startIdx + PAGE_SIZE);
+  const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
     <>
@@ -371,9 +453,29 @@ export function DiscoveryPage() {
 
         {!loading && !error && schemes.length > 0 && (
           <>
+            {hasOccupation && (
+              <div
+                style={{
+                  marginBottom: 14,
+                  padding: "12px 16px",
+                  borderRadius: 10,
+                  background: "var(--color-primary-tint)",
+                  border: "1px solid #C6EDD7",
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: "0.98rem", color: "var(--color-navy)" }}>
+                  Top 10 Schemes for Your Profile
+                </div>
+                <div style={{ fontSize: "0.84rem", color: "var(--color-text-secondary)", marginTop: 2 }}>
+                  These schemes are ranked according to your profile, including your age, income,
+                  occupation, education and other relevant details.
+                </div>
+              </div>
+            )}
+
             <div className="discovery-summary-row">
               <span>
-                Showing <strong>{schemes.length}</strong> of <strong>{total}</strong>{" "}
+                Showing <strong>{startIdx + 1}–{endIdx}</strong> of <strong>{total}</strong>{" "}
                 {resultContextLabel.qualifier ? `${resultContextLabel.qualifier} ` : ""}
                 {total === 1 ? "scheme" : "schemes"}
                 {resultContextLabel.tail ? ` ${resultContextLabel.tail}` : ""}
@@ -396,28 +498,42 @@ export function DiscoveryPage() {
 
             {totalPages > 1 && (
               <nav className="pagination discovery-pagination" aria-label="Pagination">
-                <span className="discovery-page-context">
-                  <span className="pagination-active-pill" aria-current="page">
-                    Page {currentPage}
-                  </span>
-                  <span className="text-muted">
-                    of {totalPages} · {total} total schemes
-                  </span>
-                </span>
-                <div style={{ display: "flex", gap: 8 }}>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
                   <SecondaryButton
                     size="sm"
                     disabled={currentPage <= 1}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                   >
-                    Previous
+                    ← Previous
                   </SecondaryButton>
+                  {pageNumbers.map((num) => (
+                    <button
+                      key={num}
+                      type="button"
+                      aria-current={num === currentPage ? "page" : undefined}
+                      onClick={() => setPage(num)}
+                      style={{
+                        minWidth: 34,
+                        height: 34,
+                        padding: "0 10px",
+                        borderRadius: 8,
+                        border: num === currentPage ? "1px solid #168747" : "1px solid var(--color-border)",
+                        background: num === currentPage ? "#168747" : "var(--color-surface)",
+                        color: num === currentPage ? "#FFFFFF" : "var(--color-text)",
+                        fontWeight: 600,
+                        fontSize: "0.85rem",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {num}
+                    </button>
+                  ))}
                   <SecondaryButton
                     size="sm"
                     disabled={currentPage >= totalPages}
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   >
-                    Next
+                    Next →
                   </SecondaryButton>
                 </div>
               </nav>

@@ -24,15 +24,16 @@ export const INDIAN_STATES = LGD_STATES.map((s) => ({
 }));
 
 export const SCHEME_CATEGORIES = [
-  "Agriculture, Rural & Environment",
-  "Banking, Financial Services and Insurance",
-  "Business & Entrepreneurship",
-  "Education & Learning",
-  "Health & Wellness",
-  "Housing & Shelter",
-  "Social Welfare & Empowerment",
-  "Skills & Employment",
-  "Women and Child",
+  "agriculture",
+  "award",
+  "education",
+  "employment",
+  "entrepreneurship",
+  "health",
+  "housing",
+  "research",
+  "social_welfare",
+  "women_child",
 ];
 
 export const GENDER_OPTIONS = [
