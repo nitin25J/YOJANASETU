@@ -1,59 +1,61 @@
 import { useEffect, useRef, useState } from "react";
 import { useAppPreferences } from "../../context/AppPreferencesContext";
-import {
-  getFollowUpSuggestions,
-  getSuggestedQuestions,
-  matchChatbotAnswer,
-} from "../../utils/chatbotMatcher";
+import knowledgeBase from "../../data/chatbotKnowledgeBase.json";
+import { getFollowUpSuggestions } from "../../utils/chatbotMatcher";
+
+const CATEGORIES = [
+  { id: "about", en: "About YOJANASETU", hi: "YOJANASETU के बारे में", mr: "YOJANASETU बद्दल" },
+  { id: "discovery", en: "Scheme Discovery", hi: "योजना खोज", mr: "योजना शोध" },
+  { id: "profile", en: "Citizen Profile", hi: "नागरिक प्रोफ़ाइल", mr: "नागरिक प्रोफाइल" },
+  { id: "eligibility", en: "Eligibility & Requirements", hi: "पात्रता और शर्तें", mr: "पात्रता आणि अटी" },
+  { id: "benefits", en: "Scheme Benefits", hi: "योजना लाभ", mr: "योजना लाभ" },
+  { id: "documents", en: "Documents & Preparation", hi: "दस्तावेज़ और तैयारी", mr: "कागदपत्रे आणि तयारी" },
+  { id: "application", en: "Application Guidance", hi: "आवेदन मार्गदर्शन", mr: "अर्ज मार्गदर्शन" },
+  { id: "info", en: "Privacy & Languages", hi: "गोपनीयता और भाषाएँ", mr: "गोपनीयता आणि भाषा" },
+];
 
 const UI_TEXT = {
   en: {
     title: "YOJANASETU Assistant",
     subtitle: "Your guide to government schemes.",
-    online: "Available",
     welcome:
-      "Hello! Welcome to YOJANASETU. I'm here to help you understand government schemes, eligibility requirements, benefits and application procedures. What would you like to know today?",
-    placeholder: "Ask a question about schemes…",
-    send: "Send",
+      "Hello! Welcome to YOJANASETU. I'm here to help you understand government schemes, eligibility requirements, benefits and application procedures. Choose a topic below to get started.",
+    chooseTopic: "Choose a topic",
+    followUpLabel: "You can also ask",
+    backToCategories: "Back to Categories",
+    home: "Home",
     clear: "Clear chat",
     close: "Close assistant",
     open: "Open YOJANASETU Assistant",
-    fallback:
-      "I'm sorry, I couldn't understand that question. Please try asking about scheme discovery, eligibility, benefits, documents or application procedures.",
-    suggestedLabel: "Suggested questions",
-    followUpLabel: "You can also ask",
+    emptyCategory: "No questions available in this category yet.",
   },
   hi: {
     title: "YOJANASETU सहायक",
     subtitle: "सरकारी योजनाओं के लिए आपका मार्गदर्शक।",
-    online: "उपलब्ध",
     welcome:
-      "नमस्ते! YOJANASETU में आपका स्वागत है। मैं सरकारी योजनाओं, पात्रता शर्तों, लाभों और आवेदन प्रक्रियाओं को समझने में आपकी मदद कर सकता हूँ। आज आप क्या जानना चाहते हैं?",
-    placeholder: "योजनाओं के बारे में प्रश्न पूछें…",
-    send: "भेजें",
+      "नमस्ते! YOJANASETU में आपका स्वागत है। मैं सरकारी योजनाओं, पात्रता शर्तों, लाभों और आवेदन प्रक्रियाओं को समझने में आपकी मदद करने के लिए यहाँ हूँ। शुरू करने के लिए नीचे कोई विषय चुनें।",
+    chooseTopic: "विषय चुनें",
+    followUpLabel: "आप यह भी पूछ सकते हैं",
+    backToCategories: "श्रेणियों पर वापस जाएँ",
+    home: "होम",
     clear: "चैट साफ़ करें",
     close: "सहायक बंद करें",
     open: "YOJANASETU सहायक खोलें",
-    fallback:
-      "क्षमा करें, मैं उस प्रश्न को समझ नहीं सका। कृपया योजना खोज, पात्रता, लाभ, दस्तावेज़ या आवेदन प्रक्रिया के बारे में पूछें।",
-    suggestedLabel: "सुझाए गए प्रश्न",
-    followUpLabel: "आप यह भी पूछ सकते हैं",
+    emptyCategory: "इस श्रेणी में अभी कोई प्रश्न उपलब्ध नहीं है।",
   },
   mr: {
     title: "YOJANASETU सहाय्यक",
     subtitle: "सरकारी योजनांसाठी तुमचे मार्गदर्शक.",
-    online: "उपलब्ध",
     welcome:
-      "नमस्कार! YOJANASETU मध्ये तुमचे स्वागत आहे. मी सरकारी योजना, पात्रता अटी, लाभ आणि अर्ज प्रक्रिया समजून घेण्यात मदत करू शकतो. आज तुम्हाला काय जाणून घ्यायचे आहे?",
-    placeholder: "योजनांबद्दल प्रश्न विचारा…",
-    send: "पाठवा",
+      "नमस्कार! YOJANASETU मध्ये तुमचे स्वागत आहे. मी सरकारी योजना, पात्रता अटी, लाभ आणि अर्ज प्रक्रिया समजून घेण्यात मदत करण्यासाठी येथे आहे. सुरू करण्यासाठी खालील विषय निवडा.",
+    chooseTopic: "विषय निवडा",
+    followUpLabel: "तुम्ही हेही विचारू शकता",
+    backToCategories: "श्रेण्यांकडे परत जा",
+    home: "होम",
     clear: "चॅट पुसा",
     close: "सहाय्यक बंद करा",
     open: "YOJANASETU सहाय्यक उघडा",
-    fallback:
-      "क्षमस्व, मला तो प्रश्न समजला नाही. कृपया योजना शोध, पात्रता, लाभ, कागदपत्रे किंवा अर्ज प्रक्रियेबद्दल विचारा.",
-    suggestedLabel: "सुचवलेले प्रश्न",
-    followUpLabel: "तुम्ही हेही विचारू शकता",
+    emptyCategory: "या श्रेणीत सध्या कोणतेही प्रश्न उपलब्ध नाहीत.",
   },
 };
 
@@ -84,11 +86,9 @@ export function ChatbotWidget() {
   const { language } = useAppPreferences();
   const lang = language === "hi" || language === "mr" ? language : "en";
   const ui = UI_TEXT[lang];
-  const suggested = getSuggestedQuestions(lang);
 
   const [open, setOpen] = useState(false);
-  const [input, setInput] = useState("");
-  const [typing, setTyping] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState(null);
   const [messages, setMessages] = useState([]);
   const [lastMatch, setLastMatch] = useState({ id: null, category: null });
   const endRef = useRef(null);
@@ -97,40 +97,34 @@ export function ChatbotWidget() {
     if (endRef.current && open) {
       endRef.current.scrollIntoView({ behavior: "smooth" });
     }
-  }, [messages, typing, open]);
+  }, [messages, selectedCategory, open]);
 
-  function sendQuestion(text, preset = null) {
-    const trimmed = String(text || "").trim();
-    if (!trimmed) return;
-
-    const userMsg = { id: `u-${Date.now()}`, role: "user", text: trimmed, time: nowTime() };
-    setMessages((prev) => [...prev, userMsg]);
-    setInput("");
-    setTyping(true);
-
-    setTimeout(() => {
-      const matched = preset || matchChatbotAnswer(trimmed, lang);
-      const answerText = matched?.a || ui.fallback;
-      setLastMatch({ id: matched?.id || null, category: matched?.category || null });
-      const botMsg = { id: `b-${Date.now()}`, role: "bot", text: answerText, time: nowTime() };
-      setMessages((prev) => [...prev, botMsg]);
-      setTyping(false);
-    }, 300);
+  function handleSelectQuestion(item) {
+    const loc = item[lang] || item.en;
+    const ts = nowTime();
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${Date.now()}`, role: "user", text: loc.q, time: ts },
+      { id: `b-${Date.now() + 1}`, role: "bot", text: loc.a, time: ts },
+    ]);
+    setLastMatch({ id: item.id, category: item.category });
+    setSelectedCategory(null);
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    sendQuestion(input);
-  }
-
-  function handleClear() {
+  function handleHome() {
+    setSelectedCategory(null);
     setMessages([]);
     setLastMatch({ id: null, category: null });
-    setTyping(false);
   }
 
+  const categoryQuestions = selectedCategory
+    ? knowledgeBase.filter((item) => item.category === selectedCategory)
+    : [];
+
+  const activeCategoryMeta = CATEGORIES.find((c) => c.id === selectedCategory);
+
   const followUps =
-    messages.length > 0 && !typing
+    messages.length > 0 && !selectedCategory
       ? getFollowUpSuggestions(lastMatch.id, lastMatch.category, lang, 3)
       : [];
 
@@ -158,7 +152,7 @@ export function ChatbotWidget() {
                   className="ys-bot-icon-btn"
                   title={ui.clear}
                   aria-label={ui.clear}
-                  onClick={handleClear}
+                  onClick={handleHome}
                 >
                   ↺
                 </button>
@@ -176,74 +170,98 @@ export function ChatbotWidget() {
           </div>
 
           <div className="ys-bot-body">
-            <div className="ys-bot-msg bot">
-              <div className="ys-bot-bubble">{ui.welcome}</div>
-            </div>
-
-            {messages.length === 0 && (
-              <div className="ys-bot-suggested">
-                <div className="ys-bot-suggested-label">{ui.suggestedLabel}</div>
-                {suggested.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="ys-bot-chip"
-                    onClick={() => sendQuestion(item.q, item)}
-                  >
-                    {item.q}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {messages.map((m) => (
-              <div key={m.id} className={`ys-bot-msg ${m.role}`}>
-                <div className="ys-bot-bubble">{m.text}</div>
-                <span className="ys-bot-time">{m.time}</span>
-              </div>
-            ))}
-
-            {typing && (
-              <div className="ys-bot-msg bot">
-                <div className="ys-bot-bubble ys-bot-typing">
-                  <span />
-                  <span />
-                  <span />
+            {messages.length === 0 && !selectedCategory && (
+              <>
+                <div className="ys-bot-msg bot">
+                  <div className="ys-bot-bubble">{ui.welcome}</div>
                 </div>
+                <div className="ys-bot-suggested">
+                  <div className="ys-bot-suggested-label">{ui.chooseTopic}</div>
+                  <div className="ys-bot-cat-grid">
+                    {CATEGORIES.map((cat) => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        className="ys-bot-cat-btn"
+                        onClick={() => setSelectedCategory(cat.id)}
+                      >
+                        {cat[lang] || cat.en}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {selectedCategory && (
+              <div className="ys-bot-suggested">
+                <div className="ys-bot-suggested-label">
+                  {activeCategoryMeta ? activeCategoryMeta[lang] || activeCategoryMeta.en : ""}
+                </div>
+                {categoryQuestions.length > 0 ? (
+                  categoryQuestions.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="ys-bot-chip"
+                      onClick={() => handleSelectQuestion(item)}
+                    >
+                      {(item[lang] || item.en).q}
+                    </button>
+                  ))
+                ) : (
+                  <p className="ys-bot-empty">{ui.emptyCategory}</p>
+                )}
               </div>
             )}
+
+            {!selectedCategory &&
+              messages.map((m) => (
+                <div key={m.id} className={`ys-bot-msg ${m.role}`}>
+                  <div className="ys-bot-bubble">{m.text}</div>
+                  <span className="ys-bot-time">{m.time}</span>
+                </div>
+              ))}
 
             {followUps.length > 0 && (
               <div className="ys-bot-suggested">
                 <div className="ys-bot-suggested-label">{ui.followUpLabel}</div>
-                {followUps.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="ys-bot-chip"
-                    onClick={() => sendQuestion(item.q, item)}
-                  >
-                    {item.q}
-                  </button>
-                ))}
+                {followUps.map((item) => {
+                  const full = knowledgeBase.find((k) => k.id === item.id);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="ys-bot-chip"
+                      onClick={() => full && handleSelectQuestion(full)}
+                    >
+                      {item.q}
+                    </button>
+                  );
+                })}
               </div>
             )}
 
             <div ref={endRef} />
           </div>
 
-          <form className="ys-bot-footer" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              className="ys-bot-input"
-              placeholder={ui.placeholder}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-            />
-            <button type="submit" className="ys-bot-send" disabled={!input.trim()}>
-              {ui.send}
+          {/* Compact persistent navigation footer (NO text input or Send button) */}
+          <div className="ys-bot-nav-footer">
+            <button
+              type="button"
+              className="ys-bot-nav-btn"
+              onClick={() => setSelectedCategory(null)}
+            >
+              {ui.backToCategories}
             </button>
-          </form>
+            <button
+              type="button"
+              className="ys-bot-nav-btn primary"
+              onClick={handleHome}
+            >
+              {ui.home}
+            </button>
+          </div>
         </div>
       )}
 

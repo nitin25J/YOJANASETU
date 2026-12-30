@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppPreferences } from "../context/AppPreferencesContext";
+import { apiUrl } from "../lib/apiConfig";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 const POLL_INTERVAL_MS = 45000;
-const REQUEST_TIMEOUT_MS = 6000;
+const REQUEST_TIMEOUT_MS = 10000;
 
 function formatTime(date) {
   if (!date) return "—";
@@ -30,7 +30,7 @@ export function BackendStatusIndicator() {
     const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
     try {
-      const res = await fetch(`${API_BASE}/health`, {
+      const res = await fetch(apiUrl("/health"), {
         method: "GET",
         signal: controller.signal,
         headers: { Accept: "application/json" },
