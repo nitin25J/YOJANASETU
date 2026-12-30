@@ -1,0 +1,614 @@
+[
+  {
+    "id": "about-1",
+    "category": "about",
+    "keywords": ["what is yojanasetu", "about yojanasetu", "yojanasetu", "क्या है", "काय आहे"],
+    "en": {
+      "q": "What is YOJANASETU?",
+      "a": "YOJANASETU is a plain-language government scheme discovery and application-readiness assistant. It helps citizens explore Central and State schemes, understand listed requirements, and organise documents before applying on official portals."
+    },
+    "hi": {
+      "q": "YOJANASETU क्या है?",
+      "a": "YOJANASETU एक सरल-भाषा सरकारी योजना खोज और आवेदन-तैयारी सहायक है जो नागरिकों को केंद्र व राज्य की योजनाएँ खोजने, आवश्यकताएँ समझने और आधिकारिक पोर्टल पर आवेदन से पहले तैयारी करने में मदद करता है।"
+    },
+    "mr": {
+      "q": "YOJANASETU म्हणजे काय?",
+      "a": "YOJANASETU हे सोप्या भाषेतील सरकारी योजना शोध आणि अर्ज-तयारी सहाय्यक आहे जे नागरिकांना केंद्र व राज्य योजना शोधण्यास आणि अधिकृत पोर्टलवर अर्जापूर्वी तयारी करण्यास मदत करते."
+    }
+  },
+  {
+    "id": "about-2",
+    "category": "about",
+    "keywords": ["purpose", "goal", "why yojanasetu", "उद्देश्य", "उद्दिष्ट"],
+    "en": {
+      "q": "What is the purpose of YOJANASETU?",
+      "a": "Its purpose is to reduce confusion around welfare schemes by presenting clear guidance on discovery, eligibility self-checks, and document preparation without making misleading claims."
+    },
+    "hi": {
+      "q": "YOJANASETU का उद्देश्य क्या है?",
+      "a": "इसका उद्देश्य बिना भ्रामक दावों के योजना खोज, पात्रता स्व-जाँच और दस्तावेज़ तैयारी पर स्पष्ट मार्गदर्शन देकर नागरिकों का समय और भ्रम कम करना है।"
+    },
+    "mr": {
+      "q": "YOJANASETU चे उद्दिष्ट काय आहे?",
+      "a": "भ्रामक दाव्यांशिवाय योजना शोध, पात्रता स्व-तपासणी आणि कागदपत्र तयारीबाबत स्पष्ट मार्गदर्शन देऊन नागरिकांचा गोंधळ कमी करणे हे याचे उद्दिष्ट आहे."
+    }
+  },
+  {
+    "id": "about-3",
+    "category": "about",
+    "keywords": ["how does yojanasetu work", "how it works", "steps", "कैसे काम", "कसे कार्य"],
+    "en": {
+      "q": "How does YOJANASETU work?",
+      "a": "Follow 3 simple steps: (1) Build your basic Citizen Profile in this browser tab, (2) Discover relevant Central and State schemes, and (3) Review eligibility items, prepare documents, and visit the official application portal."
+    },
+    "hi": {
+      "q": "YOJANASETU कैसे काम करता है?",
+      "a": "तीन सरल चरण हैं: (1) इस ब्राउज़र टैब में बुनियादी नागरिक प्रोफ़ाइल बनाएँ, (2) उपयुक्त केंद्र और राज्य योजनाएँ खोजें, और (3) पात्रता व दस्तावेज़ तैयार कर आधिकारिक पोर्टल पर आवेदन करें।"
+    },
+    "mr": {
+      "q": "YOJANASETU कसे कार्य करते?",
+      "a": "तीन सोप्या पायऱ्या आहेत: (1) या ब्राउझर टॅबमध्ये नागरिक प्रोफाइल तयार करा, (2) योग्य केंद्र व राज्य योजना शोधा, आणि (3) पात्रता व कागदपत्रे तयार करून अधिकृत पोर्टलवर अर्ज करा."
+    }
+  },
+  {
+    "id": "about-4",
+    "category": "about",
+    "keywords": ["which states", "states covered", "coverage", "कौन से राज्य", "कोणती राज्ये"],
+    "en": {
+      "q": "Which states are currently covered?",
+      "a": "Currently, YOJANASETU covers Central Government schemes alongside selected Maharashtra (MH) and Madhya Pradesh (MP) state schemes."
+    },
+    "hi": {
+      "q": "वर्तमान में कौन से राज्य शामिल हैं?",
+      "a": "वर्तमान में YOJANASETU में केंद्र सरकार की योजनाओं के साथ महाराष्ट्र (MH) और मध्य प्रदेश (MP) की चयनित राज्य योजनाएँ शामिल हैं।"
+    },
+    "mr": {
+      "q": "सध्या कोणती राज्ये समाविष्ट आहेत?",
+      "a": "सध्या YOJANASETU मध्ये केंद्र सरकारच्या योजनांसह महाराष्ट्र (MH) आणि मध्य प्रदेश (MP) मधील निवडक राज्य योजना समाविष्ट आहेत."
+    }
+  },
+  {
+    "id": "about-5",
+    "category": "about",
+    "keywords": ["government website", "official portal", "student prototype", "सरकारी वेबसाइट"],
+    "en": {
+      "q": "Is YOJANASETU a government website?",
+      "a": "No. YOJANASETU is a student prototype and guidance interface. Always confirm current scheme rules and submit applications directly on official government portals."
+    },
+    "hi": {
+      "q": "क्या YOJANASETU एक सरकारी वेबसाइट है?",
+      "a": "नहीं। YOJANASETU एक छात्र प्रोटोटाइप और मार्गदर्शन इंटरफ़ेस है। हमेशा आधिकारिक सरकारी पोर्टल पर नियमों की पुष्टि करें और वहीं से आवेदन करें।"
+    },
+    "mr": {
+      "q": "YOJANASETU ही सरकारी वेबसाइट आहे का?",
+      "a": "नाही. YOJANASETU हा विद्यार्थी प्रोटोटाइप आणि मार्गदर्शन इंटरफेस आहे. अंतिम नियमांची खात्री आणि अर्ज नेहमी अधिकृत सरकारी पोर्टलवरूनच करा."
+    }
+  },
+  {
+    "id": "about-6",
+    "category": "about",
+    "keywords": ["schemes available", "what schemes", "catalogue", "कौन सी योजनाएँ", "कोणत्या योजना"],
+    "en": {
+      "q": "Which government schemes are available?",
+      "a": "The catalogue includes 83 scheme records across Agriculture, Education, Health, Social Welfare, Housing, Skills, Women & Child, and Financial Inclusion."
+    },
+    "hi": {
+      "q": "कौन सी सरकारी योजनाएँ उपलब्ध हैं?",
+      "a": "इस सूची में कृषि, शिक्षा, स्वास्थ्य, सामाजिक कल्याण, आवास, कौशल, महिला एवं बाल विकास और वित्तीय समावेशन से जुड़ी 83 योजनाएँ शामिल हैं।"
+    },
+    "mr": {
+      "q": "कोणत्या सरकारी योजना उपलब्ध आहेत?",
+      "a": "या सूचीमध्ये कृषी, शिक्षण, आरोग्य, सामाजिक कल्याण, गृहनिर्माण, कौशल्य, महिला व बालविकास आणि आर्थिक समावेशनातील 83 योजना समाविष्ट आहेत."
+    }
+  },
+  {
+    "id": "disc-1",
+    "category": "discovery",
+    "keywords": ["find scheme", "discover scheme", "how can i find", "show me schemes", "योजना कैसे खोजें", "योजना कशी शोधावी"],
+    "en": {
+      "q": "How can I find government schemes?",
+      "a": "Click 'Discover Schemes' in the top navigation bar or fill out the 4-step Citizen Profile so you can filter schemes by Central/State level, state, and category."
+    },
+    "hi": {
+      "q": "मैं सरकारी योजनाएँ कैसे खोज सकता हूँ?",
+      "a": "शीर्ष नेविगेशन में 'योजनाएँ खोजें' पर क्लिक करें या 4-चरणीय नागरिक प्रोफ़ाइल भरें ताकि आप स्तर, राज्य और श्रेणी के अनुसार योजनाएँ देख सकें।"
+    },
+    "mr": {
+      "q": "मी सरकारी योजना कशा शोधू शकतो?",
+      "a": "वरील नेव्हिगेशनमधील 'योजना शोधा' वर क्लिक करा किंवा 4-पायऱ्यांचे नागरिक प्रोफाइल भरा ज्यामुळे तुम्ही स्तर, राज्य व श्रेणीनुसार योजना पाहू शकाल."
+    }
+  },
+  {
+    "id": "disc-2",
+    "category": "discovery",
+    "keywords": ["search particular scheme", "search by name", "keyword search", "नाम से खोजें"],
+    "en": {
+      "q": "How do I search for a particular scheme?",
+      "a": "Open the Discover Schemes page and type the scheme name or keyword into the search bar to narrow the list quickly."
+    },
+    "hi": {
+      "q": "मैं किसी विशेष योजना को कैसे खोजूँ?",
+      "a": "योजनाएँ खोजें पृष्ठ खोलें और खोज बॉक्स में योजना का नाम या मुख्य शब्द टाइप करें।"
+    },
+    "mr": {
+      "q": "मी एखादी विशिष्ट योजना कशी शोधू?",
+      "a": "योजना शोधा पृष्ठ उघडा आणि शोध बॉक्समध्ये योजनेचे नाव किंवा कीवर्ड टाइप करा."
+    }
+  },
+  {
+    "id": "disc-3",
+    "category": "discovery",
+    "keywords": ["central government", "central scheme", "केंद्र सरकार", "केंद्रीय योजना"],
+    "en": {
+      "q": "What are Central Government schemes?",
+      "a": "Central Government schemes are national welfare programmes launched by Government of India ministries and are typically applicable across all states or selected states."
+    },
+    "hi": {
+      "q": "केंद्र सरकार की योजनाएँ क्या होती हैं?",
+      "a": "केंद्र सरकार की योजनाएँ भारत सरकार के मंत्रालयों द्वारा शुरू की गई राष्ट्रीय कल्याणकारी योजनाएँ हैं जो पूरे देश या चयनित राज्यों में लागू होती हैं।"
+    },
+    "mr": {
+      "q": "केंद्र सरकारच्या योजना म्हणजे काय?",
+      "a": "केंद्र सरकारच्या योजना या भारत सरकारच्या मंत्रालयांनी सुरू केलेल्या राष्ट्रीय कल्याणकारी योजना असून त्या देशभरात किंवा निवडक राज्यांमध्ये लागू होतात."
+    }
+  },
+  {
+    "id": "disc-4",
+    "category": "discovery",
+    "keywords": ["state government", "state scheme", "राज्य सरकार", "राज्य योजना"],
+    "en": {
+      "q": "What are State Government schemes?",
+      "a": "State Government schemes are programmes funded and managed by an individual state (such as Maharashtra or Madhya Pradesh) for eligible residents of that state."
+    },
+    "hi": {
+      "q": "राज्य सरकार की योजनाएँ क्या होती हैं?",
+      "a": "राज्य सरकार की योजनाएँ किसी विशेष राज्य (जैसे महाराष्ट्र या मध्य प्रदेश) द्वारा उस राज्य के पात्र निवासियों के लिए चलाई जाती हैं।"
+    },
+    "mr": {
+      "q": "राज्य सरकारच्या योजना म्हणजे काय?",
+      "a": "राज्य सरकारच्या योजना या विशिष्ट राज्याकडून (उदा. महाराष्ट्र किंवा मध्य प्रदेश) त्या राज्यातील पात्र रहिवाशांसाठी राबवल्या जातात."
+    }
+  },
+  {
+    "id": "disc-5",
+    "category": "discovery",
+    "keywords": ["maharashtra", "mh scheme", "महाराष्ट्र"],
+    "en": {
+      "q": "How can I find Maharashtra schemes?",
+      "a": "Go to Discover Schemes and select Maharashtra (MH) in the state filter, or click the Maharashtra card under the States tab on the landing page."
+    },
+    "hi": {
+      "q": "मैं महाराष्ट्र की योजनाएँ कैसे खोजूँ?",
+      "a": "योजनाएँ खोजें पृष्ठ पर राज्य फ़िल्टर में महाराष्ट्र (MH) चुनें, या होमपेज पर राज्य टैब के अंतर्गत महाराष्ट्र कार्ड पर क्लिक करें।"
+    },
+    "mr": {
+      "q": "मी महाराष्ट्रातील योजना कशा शोधू?",
+      "a": "योजना शोधा पृष्ठावर राज्य फिल्टरमध्ये महाराष्ट्र (MH) निवडा किंवा मुख्य पृष्ठावरील राज्य टॅबमधील महाराष्ट्र कार्डवर क्लिक करा."
+    }
+  },
+  {
+    "id": "disc-6",
+    "category": "discovery",
+    "keywords": ["madhya pradesh", "mp scheme", "मध्य प्रदेश"],
+    "en": {
+      "q": "How can I find Madhya Pradesh schemes?",
+      "a": "Go to Discover Schemes and choose Madhya Pradesh (MP) in the state filter, or click the Madhya Pradesh card under the States tab on the landing page."
+    },
+    "hi": {
+      "q": "मैं मध्य प्रदेश की योजनाएँ कैसे खोजूँ?",
+      "a": "योजनाएँ खोजें पृष्ठ पर राज्य फ़िल्टर में मध्य प्रदेश (MP) चुनें, या होमपेज पर राज्य टैब के अंतर्गत मध्य प्रदेश कार्ड पर क्लिक करें।"
+    },
+    "mr": {
+      "q": "मी मध्य प्रदेशातील योजना कशा शोधू?",
+      "a": "योजना शोधा पृष्ठावर राज्य फिल्टरमध्ये मध्य प्रदेश (MP) निवडा किंवा मुख्य पृष्ठावरील राज्य टॅबमधील मध्य प्रदेश कार्डवर क्लिक करा."
+    }
+  },
+  {
+    "id": "disc-7",
+    "category": "discovery",
+    "keywords": ["category", "filter", "search by category", "श्रेणी", "श्रेणींनुसार"],
+    "en": {
+      "q": "Can I search by scheme category?",
+      "a": "Yes. Use the Categories tab on the landing page or the category filter in Discover Schemes (e.g., Agriculture, Education, Health, Social Welfare)."
+    },
+    "hi": {
+      "q": "क्या मैं योजना श्रेणी के अनुसार खोज सकता हूँ?",
+      "a": "हाँ। होमपेज पर श्रेणियाँ टैब या योजनाएँ खोजें पृष्ठ पर श्रेणी फ़िल्टर (जैसे कृषि, शिक्षा, स्वास्थ्य, सामाजिक कल्याण) का उपयोग करें।"
+    },
+    "mr": {
+      "q": "मी योजनेच्या श्रेणीनुसार शोधू शकतो का?",
+      "a": "होय. मुख्य पृष्ठावरील श्रेण्या टॅब किंवा योजना शोधा पृष्ठावरील श्रेणी फिल्टर (कृषी, शिक्षण, आरोग्य, सामाजिक कल्याण) वापरा."
+    }
+  },
+  {
+    "id": "elig-1",
+    "category": "eligibility",
+    "keywords": ["check eligibility", "am i eligible", "eligibility check", "पात्रता कैसे जाँचें", "पात्रता कशी तपासावी"],
+    "en": {
+      "q": "How do I check my eligibility?",
+      "a": "Open any scheme's detail page to review its listed eligibility criteria and complete the self-check checklist. Remember, final eligibility is decided only by the official authority."
+    },
+    "hi": {
+      "q": "मैं अपनी पात्रता कैसे जाँच सकता हूँ?",
+      "a": "किसी भी योजना का विवरण पृष्ठ खोलें, सूचीबद्ध पात्रता शर्तें देखें और स्व-जाँच चेकलिस्ट पूरी करें। अंतिम निर्णय केवल संबंधित सरकारी प्राधिकरण करता है।"
+    },
+    "mr": {
+      "q": "मी माझी पात्रता कशी तपासू शकतो?",
+      "a": "कोणत्याही योजनेचे तपशील पृष्ठ उघडा, दिलेल्या पात्रता अटी पहा आणि स्व-तपासणी चेकलिस्ट पूर्ण करा. अंतिम निर्णय फक्त संबंधित सरकारी प्राधिकरण घेते."
+    }
+  },
+  {
+    "id": "elig-2",
+    "category": "eligibility",
+    "keywords": ["information required", "profile details", "what info", "कौन सी जानकारी", "कोणती माहिती"],
+    "en": {
+      "q": "What information is required to check eligibility?",
+      "a": "The core Citizen Profile asks for basic details: age, state, district, annual family income, household size, occupation, gender, marital status, education level, and disability status (optional)."
+    },
+    "hi": {
+      "q": "पात्रता जाँचने के लिए कौन सी जानकारी चाहिए?",
+      "a": "नागरिक प्रोफ़ाइल में बुनियादी जानकारी ली जाती है: आयु, राज्य, जिला, वार्षिक पारिवारिक आय, परिवार का आकार, व्यवसाय, लिंग, वैवाहिक स्थिति, शिक्षा स्तर और दिव्यांगता स्थिति (वैकल्पिक)।"
+    },
+    "mr": {
+      "q": "पात्रता तपासण्यासाठी कोणती माहिती लागते?",
+      "a": "नागरिक प्रोफाइलमध्ये वय, राज्य, जिल्हा, वार्षिक कौटुंबिक उत्पन्न, कुटुंबाचा आकार, व्यवसाय, लिंग, वैवाहिक स्थिती, शिक्षण स्तर आणि दिव्यांगत्व स्थिती (ऐच्छिक) विचारली जाते."
+    }
+  },
+  {
+    "id": "elig-3",
+    "category": "eligibility",
+    "keywords": ["not verified", "unverified", "source unavailable", "असत्यापित", "पडताळणी नाही"],
+    "en": {
+      "q": "What does 'not yet verified' mean?",
+      "a": "It means the scheme's rules or details have not yet been verified against an official live source in this prototype. Do not treat unverified entries as official decisions."
+    },
+    "hi": {
+      "q": "'अभी सत्यापित नहीं' का क्या अर्थ है?",
+      "a": "इसका अर्थ है कि इस प्रोटोटाइप में योजना के नियमों की अभी किसी आधिकारिक लाइव स्रोत से पुष्टि नहीं हुई है। इसे आधिकारिक निर्णय न मानें।"
+    },
+    "mr": {
+      "q": "'अद्याप पडताळणी नाही' म्हणजे काय?",
+      "a": "याचा अर्थ या प्रोटोटाइपमध्ये योजनेच्या नियमांची अद्याप अधिकृत लाइव स्रोतावरून पडताळणी झालेली नाही. याला अधिकृत निर्णय समजू नका."
+    }
+  },
+  {
+    "id": "elig-4",
+    "category": "eligibility",
+    "keywords": ["unknown eligibility", "unknown", "अज्ञात पात्रता", "अज्ञात"],
+    "en": {
+      "q": "What does UNKNOWN eligibility mean?",
+      "a": "UNKNOWN means there is not enough verified profile or scheme data to evaluate a condition. Missing information is never treated as an automatic rejection."
+    },
+    "hi": {
+      "q": "UNKNOWN (अज्ञात) पात्रता का क्या अर्थ है?",
+      "a": "UNKNOWN का अर्थ है कि किसी शर्त का मूल्यांकन करने के लिए पर्याप्त जानकारी उपलब्ध नहीं है। अधूरी जानकारी को कभी भी अस्वीकृति नहीं माना जाता।"
+    },
+    "mr": {
+      "q": "UNKNOWN (अज्ञात) पात्रता म्हणजे काय?",
+      "a": "UNKNOWN म्हणजे अटीचे मूल्यांकन करण्यासाठी पुरेशी माहिती उपलब्ध नाही. अपूर्ण माहितीला कधीही नकार मानले जात नाही."
+    }
+  },
+  {
+    "id": "elig-5",
+    "category": "eligibility",
+    "keywords": ["additional questions", "follow up", "extra questions", "अतिरिक्त प्रश्न"],
+    "en": {
+      "q": "Why does a scheme require additional questions?",
+      "a": "Some schemes depend on specific facts not covered by the 10 core profile questions (such as land ownership or hostel residency). Extra questions are only shown when needed."
+    },
+    "hi": {
+      "q": "कुछ योजनाओं में अतिरिक्त प्रश्न क्यों पूछे जाते हैं?",
+      "a": "कुछ योजनाएँ ऐसी विशेष शर्तों पर निर्भर करती हैं जो 10 मुख्य प्रश्नों में शामिल नहीं होतीं (जैसे कृषि भूमि या छात्रावास निवास)।"
+    },
+    "mr": {
+      "q": "काही योजनांसाठी अतिरिक्त प्रश्न का विचारले जातात?",
+      "a": "काही योजना अशा विशिष्ट अटींवर अवलंबून असतात ज्या 10 मुख्य प्रश्नांमध्ये समाविष्ट नसतात (उदा. शेतजमीन किंवा वसतिगृह निवास)।"
+    }
+  },
+  {
+    "id": "elig-6",
+    "category": "eligibility",
+    "keywords": ["do not meet", "unmet", "ineligible", "नहीं मिलती", "पात्र नाही"],
+    "en": {
+      "q": "What happens if I do not meet an eligibility condition?",
+      "a": "If a mandatory condition is not met (and no alternative OR path applies), the scheme may not suit your current profile—still verify with the official department notice."
+    },
+    "hi": {
+      "q": "यदि मैं किसी पात्रता शर्त को पूरा नहीं करता तो क्या होगा?",
+      "a": "यदि कोई अनिवार्य शर्त पूरी नहीं होती है (और कोई वैकल्पिक OR शर्त भी नहीं है), तो योजना उपयुक्त नहीं हो सकती—फिर भी आधिकारिक अधिसूचना की जाँच करें।"
+    },
+    "mr": {
+      "q": "मी एखादी पात्रता अट पूर्ण करत नसल्यास काय होईल?",
+      "a": "जर एखादी अनिवार्य अट पूर्ण होत नसेल (आणि पर्यायी OR अट नसेल), तर योजना उपयुक्त नसू शकते—तरीही अधिकृत अधिसूचना तपासा."
+    }
+  },
+  {
+    "id": "elig-7",
+    "category": "eligibility",
+    "keywords": ["guaranteed approval", "official approval", "guarantee", "गारंटी", "मंजुरी"],
+    "en": {
+      "q": "Are eligibility results guaranteed government approvals?",
+      "a": "No. YOJANASETU provides self-assessment and guidance only. Final verification, sanction, and benefit approval rest solely with the government authority."
+    },
+    "hi": {
+      "q": "क्या पात्रता परिणाम सरकारी स्वीकृति की गारंटी हैं?",
+      "a": "नहीं। YOJANASETU केवल स्व-आकलन और मार्गदर्शन देता है। अंतिम सत्यापन और स्वीकृति केवल संबंधित सरकारी प्राधिकरण करता है।"
+    },
+    "mr": {
+      "q": "पात्रता परिणाम ही सरकारी मंजुरीची हमी आहे का?",
+      "a": "नाही. YOJANASETU फक्त स्व-मूल्यमापन आणि मार्गदर्शन देते. अंतिम पडताळणी आणि मंजुरी फक्त संबंधित सरकारी प्राधिकरण देते."
+    }
+  },
+  {
+    "id": "doc-1",
+    "category": "documents",
+    "keywords": ["documents required", "required documents", "which documents", "दस्तावेज़", "कागदपत्रे"],
+    "en": {
+      "q": "What documents are generally required?",
+      "a": "Common documents often include identity proof, address/domicile proof, income certificate, caste/category certificate (if applicable), bank passbook, and passport photos. Always check each scheme's official list, as requirements vary."
+    },
+    "hi": {
+      "q": "आमतौर पर कौन से दस्तावेज़ आवश्यक होते हैं?",
+      "a": "सामान्य दस्तावेज़ों में पहचान प्रमाण, निवास/मूल निवासी प्रमाणपत्र, आय प्रमाणपत्र, जाति प्रमाणपत्र (यदि लागू हो), बैंक पासबुक और फोटो शामिल हो सकते हैं। हर योजना की आधिकारिक सूची अलग होती है।"
+    },
+    "mr": {
+      "q": "सामान्यतः कोणती कागदपत्रे आवश्यक असतात?",
+      "a": "सामान्य कागदपत्रांमध्ये ओळखपत्र, रहिवासी/अधिवास प्रमाणपत्र, उत्पन्न प्रमाणपत्र, जात प्रमाणपत्र (लागू असल्यास), बँक पासबुक आणि पासपोर्ट फोटो यांचा समावेश असू शकतो. प्रत्येक योजनेची अधिकृत यादी तपासा."
+    }
+  },
+  {
+    "id": "doc-2",
+    "category": "documents",
+    "keywords": ["income certificate", "आय प्रमाणपत्र", "उत्पन्न प्रमाणपत्र"],
+    "en": {
+      "q": "What is an income certificate?",
+      "a": "An income certificate is an official document issued by a state revenue authority certifying a household's annual income, often required for income-capped schemes."
+    },
+    "hi": {
+      "q": "आय प्रमाणपत्र क्या होता है?",
+      "a": "आय प्रमाणपत्र राज्य राजस्व प्राधिकरण द्वारा जारी आधिकारिक दस्तावेज़ है जो परिवार की वार्षिक आय को प्रमाणित करता है।"
+    },
+    "mr": {
+      "q": "उत्पन्न प्रमाणपत्र म्हणजे काय?",
+      "a": "उत्पन्न प्रमाणपत्र हे राज्य महसूल प्राधिकरणाने दिलेले अधिकृत कागदपत्र आहे जे कुटुंबाचे वार्षिक उत्पन्न प्रमाणित करते."
+    }
+  },
+  {
+    "id": "doc-3",
+    "category": "documents",
+    "keywords": ["caste certificate", "जाति प्रमाणपत्र", "जात प्रमाणपत्र"],
+    "en": {
+      "q": "What is a caste certificate?",
+      "a": "A caste/category certificate officially confirms belonging to a recognised category (such as SC, ST, or OBC) when applying for category-specific schemes or scholarships."
+    },
+    "hi": {
+      "q": "जाति प्रमाणपत्र क्या होता है?",
+      "a": "जाति प्रमाणपत्र यह आधिकारिक रूप से प्रमाणित करता है कि आवेदक किसी मान्यता प्राप्त श्रेणी (SC, ST, OBC आदि) से संबंधित है।"
+    },
+    "mr": {
+      "q": "जात प्रमाणपत्र म्हणजे काय?",
+      "a": "जात प्रमाणपत्र हे अर्जदार मान्यताप्राप्त प्रवर्गातील (SC, ST, OBC इ.) असल्याचे अधिकृतपणे प्रमाणित करते."
+    }
+  },
+  {
+    "id": "doc-4",
+    "category": "documents",
+    "keywords": ["aadhaar", "aadhar", "आधार"],
+    "en": {
+      "q": "Why is Aadhaar sometimes required?",
+      "a": "Some government portals use Aadhaar for identity verification and Direct Benefit Transfer (DBT). Never enter your Aadhaar number into YOJANASETU itself."
+    },
+    "hi": {
+      "q": "कभी-कभी आधार की आवश्यकता क्यों होती है?",
+      "a": "कुछ सरकारी पोर्टल पहचान सत्यापन और डायरेक्ट बेनिफिट ट्रांसफर (DBT) के लिए आधार का उपयोग करते हैं। YOJANASETU में कभी भी आधार संख्या दर्ज न करें।"
+    },
+    "mr": {
+      "q": "कधीकधी आधार का आवश्यक असते?",
+      "a": "काही सरकारी पोर्टल ओळख पडताळणी आणि थेट लाभ हस्तांतरणासाठी (DBT) आधार वापरतात. YOJANASETU मध्ये कधीही आधार क्रमांक टाकू नका."
+    }
+  },
+  {
+    "id": "doc-5",
+    "category": "documents",
+    "keywords": ["domicile certificate", "residence proof", "निवास प्रमाणपत्र", "अधिवास प्रमाणपत्र"],
+    "en": {
+      "q": "What is a domicile certificate?",
+      "a": "A domicile certificate verifies that a citizen is a permanent resident of a particular state or UT, often required for state-level welfare schemes."
+    },
+    "hi": {
+      "q": "मूल निवासी (डोमिसाइल) प्रमाणपत्र क्या होता है?",
+      "a": "यह प्रमाणित करता है कि नागरिक किसी विशेष राज्य या केंद्र शासित प्रदेश का स्थायी निवासी है।"
+    },
+    "mr": {
+      "q": "अधिवास (डोमिसाइल) प्रमाणपत्र म्हणजे काय?",
+      "a": "हे प्रमाणपत्र नागरिक विशिष्ट राज्य किंवा केंद्रशासित प्रदेशाचा कायमचा रहिवासी असल्याचे सिद्ध करते."
+    }
+  },
+  {
+    "id": "doc-6",
+    "category": "documents",
+    "keywords": ["prepare documents", "document tracker", "तैयारी कैसे करें", "तयारी कशी करावी"],
+    "en": {
+      "q": "How can I prepare my documents?",
+      "a": "Use the Document Tracker on any scheme page to self-declare each item as 'Have it', 'Need to obtain', or 'Not sure'. Progress stays private in your browser tab."
+    },
+    "hi": {
+      "q": "मैं अपने दस्तावेज़ कैसे तैयार करूँ?",
+      "a": "किसी भी योजना पृष्ठ पर दस्तावेज़ ट्रैकर का उपयोग करके हर दस्तावेज़ को 'मेरे पास है', 'प्राप्त करना है' या 'निश्चित नहीं' चिह्नित करें।"
+    },
+    "mr": {
+      "q": "मी माझी कागदपत्रे कशी तयार करू?",
+      "a": "कोणत्याही योजना पृष्ठावरील कागदपत्र ट्रॅकर वापरून प्रत्येक कागदपत्र 'माझ्याकडे आहे', 'मिळवायचे आहे' किंवा 'निश्चित नाही' असे चिन्हांकित करा."
+    }
+  },
+  {
+    "id": "doc-7",
+    "category": "documents",
+    "keywords": ["document unavailable", "empty documents", "no documents", "दस्तावेज़ उपलब्ध नहीं"],
+    "en": {
+      "q": "What if required document information is unavailable?",
+      "a": "An empty or missing document list does NOT mean no documents are required. Always check the official scheme notification or portal before applying."
+    },
+    "hi": {
+      "q": "यदि दस्तावेज़ जानकारी उपलब्ध न हो तो क्या करें?",
+      "a": "खाली दस्तावेज़ सूची का अर्थ यह नहीं है कि कोई दस्तावेज़ आवश्यक नहीं है। आवेदन से पहले हमेशा आधिकारिक अधिसूचना देखें।"
+    },
+    "mr": {
+      "q": "आवश्यक कागदपत्रांची माहिती उपलब्ध नसल्यास काय करावे?",
+      "a": "रिकाम्या कागदपत्र यादीचा अर्थ कागदपत्रे लागत नाहीत असा होत नाही. अर्जापूर्वी नेहमी अधिकृत अधिसूचना पहा."
+    }
+  },
+  {
+    "id": "app-1",
+    "category": "application",
+    "keywords": ["how to apply", "apply for scheme", "आवेदन कैसे करें", "अर्ज कसा करावा"],
+    "en": {
+      "q": "How do I apply for a government scheme?",
+      "a": "After checking requirements and preparing documents on YOJANASETU, click the official portal link on the scheme page and submit your application directly on the government website."
+    },
+    "hi": {
+      "q": "मैं सरकारी योजना के लिए आवेदन कैसे करूँ?",
+      "a": "YOJANASETU पर शर्तें और दस्तावेज़ तैयार करने के बाद योजना पृष्ठ पर दिए गए आधिकारिक पोर्टल लिंक पर जाकर सीधे आवेदन जमा करें।"
+    },
+    "mr": {
+      "q": "मी सरकारी योजनेसाठी अर्ज कसा करू?",
+      "a": "YOJANASETU वर अटी व कागदपत्रे तयार केल्यानंतर योजना पृष्ठावरील अधिकृत पोर्टल लिंकवर जाऊन थेट अर्ज सादर करा."
+    }
+  },
+  {
+    "id": "app-2",
+    "category": "application",
+    "keywords": ["apply directly", "through yojanasetu", "सीधे आवेदन", "थेट अर्ज"],
+    "en": {
+      "q": "Can I apply directly through YOJANASETU?",
+      "a": "No. YOJANASETU never submits applications or uploads documents on your behalf. Applications must always be submitted on official government portals."
+    },
+    "hi": {
+      "q": "क्या मैं सीधे YOJANASETU से आवेदन कर सकता हूँ?",
+      "a": "नहीं। YOJANASETU आपकी ओर से आवेदन जमा नहीं करता। आवेदन हमेशा आधिकारिक सरकारी पोर्टल पर ही करना होता है।"
+    },
+    "mr": {
+      "q": "मी थेट YOJANASETU वरून अर्ज करू शकतो का?",
+      "a": "नाही. YOJANASETU तुमच्या वतीने अर्ज सादर करत नाही. अर्ज नेहमी अधिकृत सरकारी पोर्टलवरच करावा लागतो."
+    }
+  },
+  {
+    "id": "app-3",
+    "category": "application",
+    "keywords": ["submit application", "where to apply", "कहाँ जमा करें", "कोठे सादर करू"],
+    "en": {
+      "q": "Where can I submit my application?",
+      "a": "Submit your application on the official department portal, myScheme linked application page, or authorised service centre listed in the scheme guidelines."
+    },
+    "hi": {
+      "q": "मैं अपना आवेदन कहाँ जमा कर सकता हूँ?",
+      "a": "योजना दिशानिर्देशों में सूचीबद्ध आधिकारिक विभागीय पोर्टल, myScheme लिंक या अधिकृत सेवा केंद्र पर आवेदन जमा करें।"
+    },
+    "mr": {
+      "q": "मी माझा अर्ज कोठे सादर करू शकतो?",
+      "a": "योजनेच्या मार्गदर्शक तत्त्वांनुसार अधिकृत विभागीय पोर्टल, myScheme लिंक किंवा अधिकृत सेवा केंद्रावर अर्ज सादर करा."
+    }
+  },
+  {
+    "id": "app-4",
+    "category": "application",
+    "keywords": ["offline apply", "offline", "ऑफ़लाइन", "ऑफलाइन"],
+    "en": {
+      "q": "Can I apply offline?",
+      "a": "Some schemes allow offline applications at district offices, Gram Panchayats, or Common Service Centres (CSCs). Always confirm the permitted mode in the official scheme guidelines."
+    },
+    "hi": {
+      "q": "क्या मैं ऑफ़लाइन आवेदन कर सकता हूँ?",
+      "a": "कुछ योजनाओं में जिला कार्यालय, ग्राम पंचायत या CSC केंद्र पर ऑफ़लाइन आवेदन संभव होता है। हमेशा आधिकारिक दिशानिर्देशों की पुष्टि करें।"
+    },
+    "mr": {
+      "q": "मी ऑफलाइन अर्ज करू शकतो का?",
+      "a": "काही योजनांसाठी जिल्हा कार्यालय, ग्रामपंचायत किंवा CSC केंद्रावर ऑफलाइन अर्ज करता येतो. नेहमी अधिकृत मार्गदर्शक तत्त्वे तपासा."
+    }
+  },
+  {
+    "id": "app-5",
+    "category": "application",
+    "keywords": ["track readiness", "application readiness", "तैयारी कैसे ट्रैक", "तयारी कशी तपासावी"],
+    "en": {
+      "q": "How do I track application readiness?",
+      "a": "Open the Readiness page for a scheme to review your profile completion, self-check items, and self-declared document checklist progress."
+    },
+    "hi": {
+      "q": "मैं आवेदन की तैयारी कैसे ट्रैक करूँ?",
+      "a": "किसी योजना के तैयारी (Readiness) पृष्ठ पर जाकर अपनी प्रोफ़ाइल पूर्णता, स्व-जाँच और दस्तावेज़ प्रगति की समीक्षा करें।"
+    },
+    "mr": {
+      "q": "मी अर्जाची तयारी कशी ट्रॅक करू?",
+      "a": "कोणत्याही योजनेचे तयारी (Readiness) पृष्ठ उघडून तुमची प्रोफाइल पूर्णता, स्व-तपासणी आणि कागदपत्र प्रगती पहा."
+    }
+  },
+  {
+    "id": "info-1",
+    "category": "info",
+    "keywords": ["benefits", "financial assistance", "लाभ", "आर्थिक मदत"],
+    "en": {
+      "q": "How can I understand scheme benefits?",
+      "a": "Each scheme's detail page summarises available financial or service benefits based on published records. When benefit details are missing, check the official source link."
+    },
+    "hi": {
+      "q": "मैं योजना के लाभ कैसे समझ सकता हूँ?",
+      "a": "हर योजना के विवरण पृष्ठ पर प्रकाशित रिकॉर्ड के आधार पर उपलब्ध वित्तीय या सेवा लाभ दिखाए जाते हैं। जानकारी न होने पर आधिकारिक स्रोत देखें।"
+    },
+    "mr": {
+      "q": "मी योजनेचे लाभ कसे समजू शकतो?",
+      "a": "प्रत्येक योजनेच्या तपशील पृष्ठावर उपलब्ध आर्थिक किंवा सेवा लाभ दाखवले जातात. माहिती नसल्यास अधिकृत स्रोत लिंक पहा."
+    }
+  },
+  {
+    "id": "info-2",
+    "category": "info",
+    "keywords": ["official source", "source url", "आधिकारिक स्रोत", "अधिकृत स्रोत"],
+    "en": {
+      "q": "Where can I find official scheme information?",
+      "a": "Every scheme links directly to its official information source (such as myScheme or the relevant ministry/state department portal)."
+    },
+    "hi": {
+      "q": "मुझे आधिकारिक योजना जानकारी कहाँ मिलेगी?",
+      "a": "हर योजना अपने आधिकारिक जानकारी स्रोत (जैसे myScheme या संबंधित मंत्रालय/राज्य विभाग पोर्टल) से सीधे जुड़ी होती है।"
+    },
+    "mr": {
+      "q": "मला अधिकृत योजना माहिती कोठे मिळेल?",
+      "a": "प्रत्येक योजना तिच्या अधिकृत माहिती स्रोताशी (उदा. myScheme किंवा संबंधित मंत्रालय/राज्य विभाग पोर्टल) थेट जोडलेली आहे."
+    }
+  },
+  {
+    "id": "info-3",
+    "category": "info",
+    "keywords": ["verification status", "status mean", "सत्यापन स्थिति", "पडताळणी स्थिती"],
+    "en": {
+      "q": "What does scheme verification status mean?",
+      "a": "It honestly tells you whether a record has been checked against an official source (e.g., VERIFIED_MATCH, PARTIALLY_VERIFIED, or SOURCE_UNAVAILABLE)."
+    },
+    "hi": {
+      "q": "योजना सत्यापन स्थिति का क्या अर्थ है?",
+      "a": "यह ईमानदारी से बताता है कि रिकॉर्ड की आधिकारिक स्रोत से पुष्टि हुई है या नहीं (जैसे VERIFIED_MATCH, PARTIALLY_VERIFIED, या SOURCE_UNAVAILABLE)।"
+    },
+    "mr": {
+      "q": "योजना पडताळणी स्थिती म्हणजे काय?",
+      "a": "हे स्पष्टपणे दर्शवते की नोंदीची अधिकृत स्रोतावरून पडताळणी झाली आहे की नाही (उदा. VERIFIED_MATCH, PARTIALLY_VERIFIED किंवा SOURCE_UNAVAILABLE)."
+    }
+  },
+  {
+    "id": "info-4",
+    "category": "info",
+    "keywords": ["conflict", "conflicting information", "गलत जानकारी", "विरोधाभास"],
+    "en": {
+      "q": "What should I do when scheme information conflicts?",
+      "a": "Always trust the latest official government notification or guideline over any summary, and verify directly with the implementing department."
+    },
+    "hi": {
+      "q": "जब योजना की जानकारी में विरोधाभास हो तो क्या करें?",
+      "a": "हमेशा नवीनतम आधिकारिक सरकारी अधिसूचना या दिशानिर्देश पर भरोसा करें और संबंधित विभाग से सीधे पुष्टि करें।"
+    },
+    "mr": {
+      "q": "योजनेच्या माहितीत विरोधाभास असल्यास काय करावे?",
+      "a": "नेहमी अद्ययावत अधिकृत सरकारी अधिसूचनेवर किंवा मार्गदर्शक तत्त्वांवर विश्वास ठेवा आणि संबंधित विभागाशी थेट खात्री करा."
+    }
+  }
+]

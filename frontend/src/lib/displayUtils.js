@@ -1,145 +1,98 @@
-/**
- * Null-free, placeholder-free display helpers for YOJANASETU V5 UI.
- * Never renders null, undefined, NULL, None, N/A, or Not Required as content.
- */
-
-import { formatCategory, getStateName } from "./constants";
-
-const PLACEHOLDER_SET = new Set([
-  "",
-  "null",
-  "undefined",
-  "none",
-  "n/a",
-  "na",
-  "not required",
-  "not applicable",
-  "not_verified",
-  "not verified",
-  "not_researched",
-  "not researched",
-  "unknown_unresearched",
-  "nil",
-  "-",
-]);
-
 export function cleanText(value) {
   if (value === null || value === undefined) return "";
-  const text = String(value).trim();
-  if (PLACEHOLDER_SET.has(text.toLowerCase())) return "";
-  return text;
+  return String(value).replace(/\s+/g, " ").trim();
 }
 
-export function isUsableText(value) {
-  return cleanText(value).length > 0;
+export function formatGovLevel(level) {
+  const v = cleanText(level).toUpperCase();
+  if (v === "CENTRAL") return "Central Government";
+  if (v === "STATE") return "State Government";
+  return v || "Government";
+}
+
+export function formatSchemeCategory(cat) {
+  return cleanText(cat).replace(/_/g, " ") || "General";
+}
+
+export function formatApplicableStates(states) {
+  if (!states) return "All India";
+  if (Array.isArray(states)) {
+    if (states.length === 0) return "Not specified";
+    return states.join(", ");
+  }
+  return cleanText(states);
+}
+
+export function formatBenefitAmount(benefitOrAmount, unitArg) {
+  if (benefitOrAmount === null || benefitOrAmount === undefined || benefitOrAmount === "") {
+    return "";
+  }
+  if (typeof benefitOrAmount === "object") {
+    const amount = benefitOrAmount.amount ?? benefitOrAmount.benefit_amount ?? benefitOrAmount.value;
+    if (amount === null || amount === undefined || amount === "") return "";
+    const unit = benefitOrAmount.unit ? ` ${benefitOrAmount.unit}` : "";
+    return `${amount}${unit}`;
+  }
+  const unit = unitArg ? ` ${cleanText(unitArg)}` : "";
+  return `${benefitOrAmount}${unit}`;
+}
+
+export function formatRequirementLabel(flag) {
+  if (flag === true || String(flag).toLowerCase() === "mandatory" || String(flag).toLowerCase() === "required") {
+    return "Required";
+  }
+  if (flag === false || String(flag).toLowerCase() === "optional" || String(flag).toLowerCase() === "conditional") {
+    return "Conditional / Optional";
+  }
+  return "Check official guidelines";
 }
 
 export function isSafeHttpUrl(url) {
-  const cleaned = cleanText(url);
-  if (!cleaned) return false;
+  if (!url) return false;
   try {
-    const parsed = new URL(cleaned);
+    const parsed = new URL(String(url).trim());
     return parsed.protocol === "https:" || parsed.protocol === "http:";
   } catch {
     return false;
   }
 }
 
-export function formatGovLevel(level, applicableStates) {
-  const norm = cleanText(level).toUpperCase();
-  if (norm === "CENTRAL") return "Central Government";
-  if (norm === "STATE") {
-    const states = Array.isArray(applicableStates)
-      ? applicableStates.map(cleanText).filter((s) => s && s.toUpperCase() !== "ALL")
-      : [];
-    if (states.length === 1) {
-      return `State · ${getStateName(states[0])}`;
-    }
-    return "State Government";
-  }
-  return "";
-}
-
-export function formatApplicableStates(applicableStates) {
-  if (!Array.isArray(applicableStates) || applicableStates.length === 0) return "";
-  const cleaned = applicableStates.map(cleanText).filter(Boolean);
-  if (cleaned.length === 0) return "";
-  if (cleaned.some((s) => s.toUpperCase() === "ALL")) return "All India";
-  return cleaned.map((code) => getStateName(code)).join(", ");
-}
-
-export function formatSchemeCategory(category) {
-  const cleaned = cleanText(category);
-  if (!cleaned) return "";
-  return formatCategory(cleaned);
-}
-
-const SOURCE_LABELS = {
-  official_information_url: "Official Scheme Information",
-  official_guidelines_url: "Official Guidelines",
-  official_application_url: "Official Application Portal",
-  verification_source_url: "Official Reference Document",
-};
-
-export function extractOfficialSources(officialSources) {
-  if (!officialSources || typeof officialSources !== "object" || Array.isArray(officialSources)) {
-    return [];
-  }
-  const seen = new Set();
-  const links = [];
-  for (const [key, rawUrl] of Object.entries(officialSources)) {
-    if (!isSafeHttpUrl(rawUrl)) continue;
-    const url = cleanText(rawUrl);
-    if (seen.has(url)) continue;
-    seen.add(url);
-    let label = SOURCE_LABELS[key];
-    if (!label) {
-      try {
-        label = `Official Reference (${new URL(url).hostname})`;
-      } catch {
-        label = "Official Reference";
+export function extractOfficialSources(input) {
+  if (!input) return [];
+  const sources = [];
+  if (Array.isArray(input)) {
+    for (const s of input) {
+      if (typeof s === "string" && isSafeHttpUrl(s)) {
+        sources.push({ label: "Official Source", url: s });
+      } else if (s && typeof s === "object") {
+        const url = s.url || s.source_url || s.href;
+        if (isSafeHttpUrl(url)) {
+          sources.push({ label: cleanText(s.label || s.title || s.name) || "Official Source", url });
+        }
       }
     }
-    links.push({ key, label, url });
+    return sources;
   }
-  return links;
-}
-
-export function formatRequirementLabel(reqType) {
-  const norm = cleanText(reqType).toUpperCase();
-  if (norm === "MANDATORY") return { label: "Required", tone: "navy" };
-  if (norm === "CONDITIONAL") return { label: "If applicable", tone: "teal" };
-  if (norm === "OPTIONAL") return { label: "Optional", tone: "neutral" };
-  if (norm === "INFO") return { label: "Information", tone: "neutral" };
-  return null;
-}
-
-export function formatBenefitAmount(amount, unit) {
-  const cleanAmt = cleanText(amount);
-  if (!cleanAmt) return "";
-  const cleanUnit = cleanText(unit);
-  return cleanUnit ? `${cleanUnit} ${cleanAmt}` : cleanAmt;
-}
-
-/**
- * When multiple documents share the exact same scheme-level `applicableCondition`
- * or `issuingAuthority`, return it once so the UI displays a clean shared note
- * instead of repeating identical paragraphs under every row.
- */
-export function extractSharedDocumentNotes(documents) {
-  const list = Array.isArray(documents) ? documents : [];
-  if (list.length < 2) {
-    return { sharedCondition: "", sharedAuthority: "" };
+  if (typeof input === "object") {
+    if (isSafeHttpUrl(input.official_information_url)) {
+      sources.push({ label: "Official Information", url: input.official_information_url });
+    }
+    if (isSafeHttpUrl(input.official_guidelines_url)) {
+      sources.push({ label: "Official Guidelines", url: input.official_guidelines_url });
+    }
+    if (isSafeHttpUrl(input.official_application_url)) {
+      sources.push({ label: "Official Application Portal", url: input.official_application_url });
+    }
+    if (Array.isArray(input.official_sources)) {
+      return [...sources, ...extractOfficialSources(input.official_sources)];
+    }
   }
-  const conditions = list.map((d) => cleanText(d?.applicableCondition ?? d?.applicable_condition));
-  const nonEmptyConds = new Set(conditions.filter(Boolean));
-  const sharedCondition =
-    nonEmptyConds.size === 1 && conditions.every(Boolean) ? [...nonEmptyConds][0] : "";
+  return sources;
+}
 
-  const authorities = list.map((d) => cleanText(d?.issuingAuthority ?? d?.issuing_authority));
-  const nonEmptyAuths = new Set(authorities.filter(Boolean));
-  const sharedAuthority =
-    nonEmptyAuths.size === 1 && authorities.every(Boolean) ? [...nonEmptyAuths][0] : "";
-
-  return { sharedCondition, sharedAuthority };
+export function extractSharedDocumentNotes(scheme) {
+  if (!scheme) return [];
+  if (Array.isArray(scheme.shared_document_notes)) return scheme.shared_document_notes;
+  if (scheme.document_notes) return [cleanText(scheme.document_notes)].filter(Boolean);
+  return [];
 }
