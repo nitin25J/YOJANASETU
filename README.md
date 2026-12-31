@@ -18,21 +18,21 @@ flowchart TB
 
     CITIZEN(["👤 Citizen"])
 
-    subgraph FRONTEND["🌐 FRONTEND — VERCEL"]
+    subgraph FRONTEND["FRONTEND — VERCEL"]
         direction TB
 
-        APP["⚛️ React + Vite Application"]
+        APP["React + Vite Application"]
 
-        subgraph FEATURES["Citizen Services"]
+        subgraph FEATURES["CITIZEN SERVICES"]
             direction LR
-            DISC["🔎 Scheme<br/>Discovery"]
-            PROFILE["👤 Citizen<br/>Profile"]
-            READY["📊 Readiness<br/>Summary"]
-            ELIG["☑️ Eligibility<br/>Self-Assessment"]
-            DOCS["📁 Document<br/>Tracker"]
+            DISC["Scheme Discovery"]
+            PROFILE["Citizen Profile"]
+            READY["Readiness Summary"]
+            ELIG["Eligibility Self-Assessment"]
+            DOCS["Document Tracker"]
         end
 
-        STORAGE[("💾 Browser Session Storage<br/>Profile & User Selections")]
+        STORAGE[("Browser Session Storage<br/>Profile & User Selections")]
 
         APP --> DISC
         APP --> PROFILE
@@ -40,22 +40,22 @@ flowchart TB
         APP --> ELIG
         APP --> DOCS
 
-        PROFILE <-->|"Save / Restore"| STORAGE
-        ELIG <-->|"Save / Restore"| STORAGE
-        DOCS <-->|"Save / Restore"| STORAGE
-        READY <-->|"Read Selections"| STORAGE
+        PROFILE <-->|Save / Restore| STORAGE
+        ELIG <-->|Save / Restore| STORAGE
+        DOCS <-->|Save / Restore| STORAGE
+        READY <-->|Read Selections| STORAGE
     end
 
-    subgraph BACKEND["⚙️ BACKEND — RENDER"]
+    subgraph BACKEND["BACKEND — RENDER"]
         direction TB
 
-        API["🚀 FastAPI REST API"]
+        API["FastAPI REST API"]
 
-        subgraph SERVICES["V5 API Services"]
+        subgraph SERVICES["V5 API SERVICES"]
             direction LR
             SCHEME_API["Scheme Discovery<br/>& Details API"]
-            ELIG_API["Eligibility<br/>Criteria API"]
-            DOC_API["Required Documents<br/>API"]
+            ELIG_API["Eligibility Criteria API"]
+            DOC_API["Required Documents API"]
         end
 
         API --> SCHEME_API
@@ -63,7 +63,7 @@ flowchart TB
         API --> DOC_API
     end
 
-    subgraph DATABASE["🗄️ DATABASE — SUPABASE POSTGRESQL"]
+    subgraph DATABASE["DATABASE — SUPABASE POSTGRESQL"]
         direction LR
 
         MASTER[("scheme_master_v5")]
@@ -73,48 +73,47 @@ flowchart TB
 
     CITIZEN --> APP
 
-    DISC -->|"HTTPS / REST"| API
-    PROFILE -->|"Profile validation"| API
-    READY -->|"Fetch scheme data"| API
-    ELIG -->|"Fetch criteria"| ELIG_API
-    DOCS -->|"Fetch documents"| DOC_API
+    DISC --> API
+    PROFILE --> API
+    READY --> API
+    ELIG --> ELIG_API
+    DOCS --> DOC_API
 
     SCHEME_API --> MASTER
     ELIG_API --> ELIG_TABLE
     DOC_API --> DOC_TABLE
 
-    classDef citizen fill:#142B3B,stroke:#53C7B0,color:#FFFFFF,stroke-width:2px;
-    classDef app fill:#167C78,stroke:#0D5F5B,color:#FFFFFF,stroke-width:2px;
-    classDef feature fill:#FFFFFF,stroke:#55A99B,color:#142B3B,stroke-width:1.5px;
-    classDef storage fill:#E5F4EF,stroke:#167C78,color:#142B3B,stroke-width:2px;
-    classDef api fill:#183E5A,stroke:#68B6D5,color:#FFFFFF,stroke-width:2px;
-    classDef service fill:#EAF3FA,stroke:#4F91B5,color:#183E5A,stroke-width:1.5px;
-    classDef database fill:#E8F1E8,stroke:#568A63,color:#173D29,stroke-width:2px;
+    classDef dark fill:#102A43,stroke:#071B2E,color:#FFFFFF,stroke-width:2px;
+    classDef primary fill:#174A78,stroke:#0E3559,color:#FFFFFF,stroke-width:2px;
+    classDef medium fill:#28689E,stroke:#174A78,color:#FFFFFF,stroke-width:1.5px;
+    classDef light fill:#DCEAF7,stroke:#5284B4,color:#102A43,stroke-width:1.5px;
+    classDef storage fill:#BBD4EC,stroke:#28689E,color:#102A43,stroke-width:2px;
+    classDef database fill:#C8DDF0,stroke:#28689E,color:#102A43,stroke-width:2px;
 
-    class CITIZEN citizen;
-    class APP app;
-    class DISC,PROFILE,READY,ELIG,DOCS feature;
+    class CITIZEN dark;
+    class APP primary;
+    class DISC,PROFILE,READY,ELIG,DOCS light;
     class STORAGE storage;
-    class API api;
-    class SCHEME_API,ELIG_API,DOC_API service;
+    class API primary;
+    class SCHEME_API,ELIG_API,DOC_API medium;
     class MASTER,ELIG_TABLE,DOC_TABLE database;
 
-    style FRONTEND fill:#EDF7F3,stroke:#167C78,stroke-width:2px,color:#142B3B
-    style FEATURES fill:#F7FBF9,stroke:#88BFAF,stroke-width:1px,color:#142B3B
-    style BACKEND fill:#EAF1F8,stroke:#315F80,stroke-width:2px,color:#142B3B
-    style SERVICES fill:#F5F9FC,stroke:#8BAEC8,stroke-width:1px,color:#142B3B
-    style DATABASE fill:#F0F6EF,stroke:#568A63,stroke-width:2px,color:#142B3B
+    style FRONTEND fill:#EAF2FA,stroke:#28689E,stroke-width:2px,color:#102A43
+    style FEATURES fill:#F3F7FC,stroke:#5284B4,stroke-width:1px,color:#102A43
+    style BACKEND fill:#DCEAF7,stroke:#174A78,stroke-width:2px,color:#102A43
+    style SERVICES fill:#EAF2FA,stroke:#5284B4,stroke-width:1px,color:#102A43
+    style DATABASE fill:#EAF2FA,stroke:#174A78,stroke-width:2px,color:#102A43
 ```
 
-### Deployment
+## Technology Stack
 
-| Layer | Technology | Platform |
+| Layer | Technology | Deployment |
 |---|---|---|
 | Frontend | React, TypeScript, Vite | Vercel |
 | Backend | Python, FastAPI | Render |
 | Database | PostgreSQL | Supabase |
-| Data Storage | Browser Session Storage | Client-side |
-| Version Control | Git & GitHub | GitHub |
+| Client Storage | Browser Session Storage | Browser |
+| Version Control | Git, GitHub | GitHub |
 
 **Live Application:** https://yojanasetu-phi.vercel.app
 
