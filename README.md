@@ -253,3 +253,92 @@ flowchart TD
 - Interactive checklists for eligibility self-assessment and document tracking.
 - Scheme-specific browser session storage for user selections.
 - Clear distinction between preparation guidance and official government decisions.
+
+## Technology Stack
+
+YOJANASETU is built using a modern full-stack architecture with a React-based frontend, Python FastAPI backend, and Supabase PostgreSQL database.
+
+### Frontend
+
+| Technology | Purpose |
+|---|---|
+| React | Component-based user interface |
+| TypeScript / JavaScript | Frontend application logic |
+| Vite | Development server and production build |
+| Browser Session Storage | Stores profile and scheme-specific user selections during the session |
+| Vercel | Frontend hosting and deployment |
+
+### Backend
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming language |
+| FastAPI | REST API development |
+| Uvicorn | ASGI server |
+| Render | Backend hosting and deployment |
+
+### Database
+
+| Technology | Purpose |
+|---|---|
+| PostgreSQL | Relational database |
+| Supabase | Managed PostgreSQL database platform |
+
+### V5 Database Structure
+
+The V5 application uses three primary database tables:
+
+| Table | Responsibility |
+|---|---|
+| `scheme_master_v5` | Stores scheme details, benefits, application steps, and master information |
+| `scheme_eligibility_v5` | Stores scheme eligibility criteria |
+| `scheme_documents_v5` | Stores required document information and checklist data |
+
+## Technology Architecture
+
+```mermaid
+flowchart TB
+    USER["Citizen"]
+
+    subgraph FRONTEND["Frontend — Vercel"]
+        REACT["React Application"]
+        VITE["Vite"]
+        SESSION["Browser Session Storage"]
+        REACT --> VITE
+        REACT <--> SESSION
+    end
+
+    subgraph BACKEND["Backend — Render"]
+        FASTAPI["Python FastAPI"]
+        UVICORN["Uvicorn ASGI Server"]
+        FASTAPI --> UVICORN
+    end
+
+    subgraph DATABASE["Database — Supabase"]
+        POSTGRES[("PostgreSQL")]
+        MASTER[("scheme_master_v5")]
+        ELIGIBILITY[("scheme_eligibility_v5")]
+        DOCUMENTS[("scheme_documents_v5")]
+
+        POSTGRES --> MASTER
+        POSTGRES --> ELIGIBILITY
+        POSTGRES --> DOCUMENTS
+    end
+
+    USER --> REACT
+    REACT <-->|REST API Requests| FASTAPI
+    FASTAPI <--> POSTGRES
+
+    classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
+    class USER,REACT,VITE,SESSION,FASTAPI,UVICORN,POSTGRES,MASTER,ELIGIBILITY,DOCUMENTS blueBlock;
+
+    style FRONTEND fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+    style BACKEND fill:#D5E5F5,stroke:#174A78,stroke-width:2px,color:#102A43
+    style DATABASE fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+```
+
+### Deployment Links
+
+- **Frontend:** [YOJANASETU Web Application](https://yojanasetu-phi.vercel.app)
+- **Backend:** [YOJANASETU API](https://yojanasetu-backend-ps0d.onrender.com)
+- **GitHub:** [Source Code Repository](https://github.com/nitin25J/YOJANASETU)
