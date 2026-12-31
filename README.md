@@ -515,3 +515,85 @@ flowchart TB
 2. **Consistent Retrieval:** Dedicated backend services retrieve the relevant scheme information.
 3. **Migration Safety:** V5 data is kept separate from the legacy V4.1 database structure.
 4. **User Selection Separation:** Profile and checklist selections are maintained in browser session storage rather than being treated as official government records.
+
+
+## Testing & Quality Assurance
+
+YOJANASETU underwent backend, frontend, integration, and responsive user-interface testing to verify the functionality and reliability of the V5 application.
+
+### 1. Backend Testing
+
+- **108 backend tests passed.**
+- Validated V5 repository and API functionality.
+- Tested scheme details, eligibility criteria, and document retrieval.
+- Checked citizen-facing responses for null values, empty strings, placeholders, and internal metadata leakage.
+
+### 2. Frontend Testing
+
+- **17 frontend tests passed.**
+- Tested scheme discovery and filtering.
+- Tested scheme overview and interactive eligibility checklists.
+- Tested document status tracking and readiness summary.
+- Verified scheme-specific session storage behavior.
+
+### 3. End-to-End Testing
+
+- **8 out of 8 Chrome end-to-end scenarios passed.**
+- Verified key user journeys across scheme discovery and application preparation.
+- Tested interactions between the frontend and backend APIs.
+
+### 4. API & Data Validation
+
+The complete V5 catalogue was checked through automated HTTP validation.
+
+| Validation Area | Result |
+|---|---:|
+| Schemes covered | 83 |
+| HTTP requests checked | 269 |
+| Failed checks | 0 |
+| Duplicate issues | 0 |
+| Invalid URL issues | 0 |
+| Citizen-facing data leakage issues | 0 |
+
+### 5. Responsive UI Testing
+
+The application was checked across desktop, tablet, and mobile viewport sizes.
+
+| Device Category | Viewport |
+|---|---|
+| Desktop | 1440 × 900 |
+| Tablet | 768 × 1024 |
+| Mobile | 390 × 844 |
+
+**Responsive validation:** 18 out of 18 checks passed, with no horizontal overflow or browser errors reported.
+
+### Quality Assurance Summary
+
+```mermaid id="qaflow"
+flowchart TD
+    A["YOJANASETU Quality Assurance"]
+    B["Backend Testing<br/>108 Tests Passed"]
+    C["Frontend Testing<br/>17 Tests Passed"]
+    D["Chrome End-to-End<br/>8 of 8 Passed"]
+    E["API & Data Validation<br/>269 Requests Checked"]
+    F["Responsive UI Testing<br/>18 of 18 Passed"]
+    G["Production Build Verification"]
+    H["QA Validation Completed"]
+
+    A --> B
+    A --> C
+    A --> D
+    A --> E
+    A --> F
+    B --> G
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+    G --> H
+
+    classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
+    class A,B,C,D,E,F,G,H blueBlock;
+```
+
+**Build Verification:** The frontend production build completed successfully, and the project passed the recorded backend, frontend, end-to-end, and responsive validation checks.
