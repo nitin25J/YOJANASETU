@@ -106,6 +106,9 @@ export function BackendStatusIndicator() {
           <span className={`ys-status-dot ys-dot-${status}`} aria-hidden="true" />
           <strong className="ys-strip-badge">{label}</strong>
           <span className="ys-strip-msg">{supportMsg}</span>
+          {status !== "connected" && (
+            <span className="ys-strip-msg">{t("backendStatus.retryHint")}</span>
+          )}
         </button>
 
         {open && (

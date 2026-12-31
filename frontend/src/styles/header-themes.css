@@ -142,7 +142,7 @@
 
 .ys-status-text-connected { color: #168747; }
 .ys-status-text-starting { color: #B45309; }
-.ys-status-text-offline { color: #B91C1C; }
+.ys-status-text-offline { color: #B45309; }
 
 .ys-status-notice {
   background: #FFF7ED;
@@ -575,9 +575,9 @@ body,
 }
 
 .ys-strip-offline {
-  background: #FEF2F2;
-  color: #991B1B;
-  border-bottom-color: #FECACA;
+  background: #FFF7ED;
+  color: #92400E;
+  border-bottom-color: #FED7AA;
 }
 
 .ys-dot-connected {
@@ -592,8 +592,8 @@ body,
 }
 
 .ys-dot-offline {
-  background: #DC2626;
-  box-shadow: 0 0 8px rgba(220, 38, 38, 0.65);
+  background: #F59E0B;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.65);
 }
 
 .ys-strip-popover {
@@ -616,9 +616,9 @@ html[data-theme="dark"] .ys-strip-starting {
 }
 
 html[data-theme="dark"] .ys-strip-offline {
-  background: #2E171A;
-  color: #FCA5A5;
-  border-bottom-color: #5E262C;
+  background: #2C2214;
+  color: #FBBF24;
+  border-bottom-color: #5C431C;
 }
 
 /* Mobile & tablet navigation (matches enhanced header breakpoint) */
