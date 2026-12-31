@@ -597,3 +597,78 @@ flowchart TD
 ```
 
 **Build Verification:** The frontend production build completed successfully, and the project passed the recorded backend, frontend, end-to-end, and responsive validation checks.
+
+## Security & Data Handling
+
+YOJANASETU follows security-conscious practices for database access, environment configuration, and user-session data handling.
+
+### 1. Database Access Control
+
+- V5 database tables are protected using PostgreSQL Row Level Security (RLS).
+- Direct privileges for `PUBLIC`, `anon`, and `authenticated` roles are revoked on the V5 tables.
+- Database access is handled through the backend rather than exposing database credentials in the frontend.
+- V4.1 legacy tables remain separate from the V5 application data structure.
+
+### 2. Environment Variable Management
+
+- Database connection details are configured through environment variables.
+- Local credentials are maintained in `backend/.env`.
+- Environment files containing secrets are excluded from version control.
+- Sensitive configuration values are not hardcoded into frontend source code.
+- Production configuration is maintained through the hosting platform's environment settings.
+
+### 3. User Data Handling
+
+YOJANASETU stores profile information and user checklist selections in browser `sessionStorage`.
+
+This includes:
+- Citizen profile selections.
+- Eligibility self-assessment selections.
+- Scheme-specific document statuses.
+
+These selections are maintained separately for each scheme and are intended for the active browser session. They are not stored as official government records.
+
+### 4. Responsible Eligibility Handling
+
+- Eligibility criteria are presented for citizen-led self-assessment.
+- The platform does not automatically declare a citizen eligible or ineligible.
+- Readiness summaries reflect the information and selections provided by the citizen.
+- Final eligibility decisions and application approvals remain with the respective government authorities.
+
+## Security & Data Flow
+
+```mermaid
+flowchart TD
+    USER["Citizen"]
+    
+    subgraph FRONTEND["Frontend Application"]
+        UI["React User Interface"]
+        SESSION[("Browser Session Storage<br/>Profile & Checklist Selections")]
+        UI <--> SESSION
+    end
+
+    subgraph BACKEND["Backend Application"]
+        API["FastAPI REST API"]
+        CONFIG["Environment-Based Configuration"]
+    end
+
+    subgraph DATABASE["Supabase PostgreSQL"]
+        RLS["Row Level Security"]
+        TABLES[("V5 Scheme Tables")]
+        RLS --> TABLES
+    end
+
+    USER --> UI
+    UI <-->|API Requests| API
+    CONFIG --> API
+    API <--> RLS
+
+    classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
+    class USER,UI,SESSION,API,CONFIG,RLS,TABLES blueBlock;
+
+    style FRONTEND fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+    style BACKEND fill:#D5E5F5,stroke:#174A78,stroke-width:2px,color:#102A43
+    style DATABASE fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+```
+
+**Security Objective:** Keep database credentials on the backend, restrict direct access to V5 database tables, and keep citizen preparation selections separate from official government records.
