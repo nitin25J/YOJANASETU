@@ -672,3 +672,70 @@ flowchart TD
 ```
 
 **Security Objective:** Keep database credentials on the backend, restrict direct access to V5 database tables, and keep citizen preparation selections separate from official government records.
+
+## Future Enhancements
+
+YOJANASETU provides a foundation for improving access to government scheme information and application preparation. The following enhancements represent potential future development directions.
+
+### 1. User Authentication & Persistent Profiles
+- Introduce secure citizen account registration and login.
+- Enable profile information to persist across sessions.
+- Allow citizens to revisit their saved scheme preparation progress.
+
+### 2. Multilingual Support
+- Introduce regional language support.
+- Make scheme descriptions, eligibility criteria, and document guidance easier to understand.
+- Improve accessibility for citizens across different parts of India.
+
+### 3. Advanced Scheme Discovery
+- Improve search and filtering capabilities.
+- Introduce more personalized scheme discovery based on citizen-provided profile information.
+- Provide improved navigation across Central and State Government schemes.
+
+### 4. Document Management
+- Explore secure document upload and organization.
+- Enable citizens to manage document availability across multiple schemes.
+- Improve document preparation and tracking workflows.
+
+### 5. Accessibility & User Experience
+- Improve accessibility for users with different needs.
+- Continue refining mobile responsiveness and navigation.
+- Make scheme information easier to understand through clearer explanations and guidance.
+
+### 6. Government Data Integration
+- Explore integrations with official government information sources and APIs where available.
+- Improve the process of keeping scheme information updated.
+- Provide clearer source references for scheme details.
+
+## Future Development Roadmap
+
+```mermaid id="future-roadmap"
+flowchart TD
+    A["YOJANASETU Current Platform"]
+    B["Persistent Citizen Profiles"]
+    C["Multilingual Experience"]
+    D["Advanced Scheme Discovery"]
+    E["Improved Document Management"]
+    F["Accessibility Enhancements"]
+    G["Official Government Data Integration"]
+    H["Expanded Citizen-Centric Platform"]
+
+    A --> B
+    A --> C
+    A --> D
+    A --> E
+    A --> F
+    A --> G
+
+    B --> H
+    C --> H
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+
+    classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
+    class A,B,C,D,E,F,G,H blueBlock;
+```
+
+**Note:** These are proposed enhancements and are not represented as currently implemented features.
