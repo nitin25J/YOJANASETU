@@ -342,3 +342,104 @@ flowchart TB
 - **Frontend:** [YOJANASETU Web Application](https://yojanasetu-phi.vercel.app)
 - **Backend:** [YOJANASETU API](https://yojanasetu-backend-ps0d.onrender.com)
 - **GitHub:** [Source Code Repository](https://github.com/nitin25J/YOJANASETU)
+
+
+## Backend API Reference
+
+YOJANASETU uses a REST API developed with FastAPI to retrieve government scheme information from the V5 database.
+
+The frontend communicates with the backend through HTTP requests. The API provides separate endpoints for scheme discovery, scheme details, eligibility criteria, and required documents.
+
+### Base URL
+
+**Production Backend:**
+
+`https://yojanasetu-backend-ps0d.onrender.com`
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Checks backend service health. |
+| GET | `/api/v1/v5/schemes` | Retrieves the V5 scheme catalogue. |
+| GET | `/api/v1/v5/schemes/{scheme_id}` | Retrieves details of a specific scheme. |
+| GET | `/api/v1/v5/schemes/{scheme_id}/eligibility` | Retrieves eligibility criteria for a scheme. |
+| GET | `/api/v1/v5/schemes/{scheme_id}/documents` | Retrieves required documents for a scheme. |
+
+### Endpoint Details
+
+**1. Scheme Catalogue**
+
+`GET /api/v1/v5/schemes`
+
+Retrieves the available V5 government scheme catalogue for the discovery interface.
+
+**2. Scheme Details**
+
+`GET /api/v1/v5/schemes/{scheme_id}`
+
+Retrieves the detailed information associated with a selected scheme, including its available overview information, benefits, and application steps.
+
+**3. Eligibility Criteria**
+
+`GET /api/v1/v5/schemes/{scheme_id}/eligibility`
+
+Retrieves the eligibility criteria associated with a particular scheme for citizen-led self-assessment.
+
+**4. Required Documents**
+
+`GET /api/v1/v5/schemes/{scheme_id}/documents`
+
+Retrieves the required document information used by the scheme-wise document tracker.
+
+**5. Health Check**
+
+`GET /health`
+
+Provides a health-check endpoint for monitoring the backend service.
+
+## API Request Flow
+
+```mermaid id="apiflow"
+flowchart TD
+    A["YOJANASETU Frontend"]
+    B["FastAPI Backend"]
+    C["Scheme Catalogue API"]
+    D["Scheme Details API"]
+    E["Eligibility Criteria API"]
+    F["Required Documents API"]
+    G[("Supabase PostgreSQL V5")]
+
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    B --> F
+
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+
+    G --> C
+    G --> D
+    G --> E
+    G --> F
+
+    C --> A
+    D --> A
+    E --> A
+    F --> A
+
+    classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
+    class A,B,C,D,E,F,G blueBlock;
+```
+
+### API Documentation
+
+FastAPI provides interactive API documentation for exploring available backend routes.
+
+- **Swagger UI:** [Open API Documentation](https://yojanasetu-backend-ps0d.onrender.com/docs)
+- **ReDoc:** [View API Reference](https://yojanasetu-backend-ps0d.onrender.com/redoc)
+
+**API Design Note:** The V5 endpoints retrieve scheme information and support the platform's discovery and preparation workflows. Eligibility is not automatically evaluated, and the API does not issue official eligibility decisions or application approvals.
