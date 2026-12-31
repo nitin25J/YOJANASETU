@@ -156,3 +156,100 @@ flowchart TB
 **Project Objective:** To make government scheme information easier to discover and understand while helping citizens systematically review eligibility requirements, organize documents, and assess their application preparation status.
 
 **Important:** YOJANASETU is an informational and application-readiness platform. Its eligibility checklist is a citizen-led self-assessment, not an official eligibility decision. Final eligibility and application approval remain with the respective government authorities.
+
+
+## Key Features
+
+YOJANASETU combines scheme discovery and application preparation tools into one platform.
+
+### 1. Government Scheme Discovery
+
+Explore Central and State Government schemes through a unified discovery interface.
+
+- Browse the complete scheme catalogue.
+- Search schemes using keywords.
+- Filter by government level, state, category, and verification status.
+- Open individual scheme details.
+
+### 2. Citizen Profile
+
+Maintain a citizen profile to organize information relevant to scheme exploration and application preparation.
+
+- Enter profile information through the platform.
+- Use the profile as a reference while reviewing scheme requirements.
+- Reset profile information through the available reset option.
+
+### 3. Interactive Eligibility Self-Assessment
+
+Review scheme-specific eligibility criteria through an interactive checklist.
+
+- View eligibility conditions for individual schemes.
+- Mark criteria during self-assessment.
+- Support criteria grouped using AND/OR relationships.
+- Preserve selections separately for each scheme during the browser session.
+
+The checklist helps citizens review requirements; it does not produce an official eligible or ineligible decision.
+
+### 4. Document Tracker
+
+Track the preparation status of documents required by individual schemes.
+
+Each document can be assigned one of three statuses:
+
+| Status | Meaning |
+|---|---|
+| HAVE_IT | The document is already available. |
+| NEED_TO_OBTAIN | The document still needs to be obtained. |
+| NOT_SURE | The citizen is unsure whether the document is available. |
+
+Document selections are maintained separately for each scheme during the browser session.
+
+### 5. Application Readiness Summary
+
+Get a consolidated view of application preparation for a selected scheme.
+
+- Review profile information.
+- Review eligibility self-assessment selections.
+- Check required document statuses.
+- Identify documents that still need attention.
+- View a preparation summary based on the information entered.
+
+The readiness summary is a preparation aid, not a government-issued eligibility certificate or approval.
+
+## Feature Workflow
+
+```mermaid
+flowchart TD
+    A["Citizen Opens YOJANASETU"]
+    B["Discover Government Schemes"]
+    C["Select a Scheme"]
+    D["View Scheme Overview"]
+    E["Review Eligibility Criteria"]
+    F["Complete Self-Assessment"]
+    G["Review Required Documents"]
+    H["Update Document Status"]
+    I["View Application Readiness Summary"]
+    J["Continue Through Official Government Channel"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+
+    classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
+
+    class A,B,C,D,E,F,G,H,I,J blueBlock;
+```
+
+## User Experience Highlights
+
+- Clean and responsive interface for desktop, tablet, and mobile screens.
+- Unified scheme discovery and detailed scheme information.
+- Interactive checklists for eligibility self-assessment and document tracking.
+- Scheme-specific browser session storage for user selections.
+- Clear distinction between preparation guidance and official government decisions.
