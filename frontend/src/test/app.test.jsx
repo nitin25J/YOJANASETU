@@ -1,8 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useNavigate } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppRoutes } from "../App";
+import { AppPreferencesProvider } from "../context/AppPreferencesContext";
 
 function mockJson(body, ok = true, status = 200) {
   return Promise.resolve({
@@ -12,35 +13,65 @@ function mockJson(body, ok = true, status = 200) {
   });
 }
 
+function mockFetchWithHealth(apiHandler) {
+  global.fetch.mockImplementation((url, options) => {
+    if (String(url).endsWith("/health")) {
+      return mockJson({ status: "ok" });
+    }
+    return apiHandler ? apiHandler(url, options) : mockJson({});
+  });
+}
+
+function renderApp(initialEntries = ["/"], extra = null) {
+  return render(
+    <AppPreferencesProvider>
+      <MemoryRouter initialEntries={initialEntries}>
+        {extra}
+        <AppRoutes />
+      </MemoryRouter>
+    </AppPreferencesProvider>,
+  );
+}
+
 describe("YOJANASETU Frontend", () => {
   beforeEach(() => {
     window.sessionStorage.clear();
-    vi.stubGlobal("fetch", vi.fn());
+    window.localStorage.clear();
+    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.removeAttribute("lang");
+    vi.stubGlobal("fetch", vi.fn(() => mockJson({ status: "ok" })));
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
   });
 
-  it("renders redesigned landing page hero, interactive How-it-works cards, and trust principles", () => {
-    render(
-      <MemoryRouter initialEntries={["/"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+  it("renders redesigned landing page hero, device showcase, browse tabs, How-it-works cards, FAQ, and trust principles", async () => {
+    const user = userEvent.setup();
+    renderApp(["/"]);
+    await waitFor(() => {
+      expect(screen.getByText("BACKEND ONLINE")).toBeInTheDocument();
+    });
     expect(
-      screen.getByRole("heading", { name: /Government schemes, made easier\./i }),
+      screen.getByRole("heading", { name: /Find the schemes that fit your life\./i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Build Your Profile" })).toHaveAttribute("href", "/profile");
-    expect(screen.getByRole("link", { name: "Explore Schemes" })).toHaveAttribute("href", "/discover");
+    expect(screen.getByRole("link", { name: /Find Schemes For Me/i })).toHaveAttribute("href", "/profile");
+    expect(screen.getByRole("link", { name: /Browse All Schemes/i })).toHaveAttribute("href", "/discover");
 
-    // How-it-works section & exactly 3 linked rectangular cards
+    // Browse tabs switch cleanly
+    expect(screen.getByText("Agriculture & Rural")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "States" }));
+    expect(screen.getByText("Maharashtra")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Central Ministries" }));
+    expect(screen.getByText("Agriculture & Farmers Welfare")).toBeInTheDocument();
+
+    // How-it-works section & 3 linked cards
     expect(
       screen.getByRole("heading", { name: /Easy steps to discover and prepare for Government Schemes/i }),
     ).toBeInTheDocument();
     const card1 = screen.getByRole("link", { name: /Enter Details/i });
     const card2 = screen.getByRole("link", { name: /Search & Discover/i });
-    const card3 = screen.getByRole("link", { name: /Select & Apply/i });
+    const card3 = screen.getByRole("link", { name: /Select & Prepare/i });
     expect(card1).toHaveAttribute("href", "/profile");
     expect(card2).toHaveAttribute("href", "/discover");
     expect(card3).toHaveAttribute("href", "/discover");
@@ -48,11 +79,19 @@ describe("YOJANASETU Frontend", () => {
     // Preserved trust principles
     expect(screen.getByText(/No silent eligibility guesses/i)).toBeInTheDocument();
     expect(screen.getByText(/Private by design/i)).toBeInTheDocument();
+
+    // FAQ accordion opens & toggles
+    const q1 = screen.getByRole("button", { name: "What is YOJANASETU?" });
+    expect(q1).toHaveAttribute("aria-expanded", "true");
+    const q2 = screen.getByRole("button", { name: "How does scheme discovery work?" });
+    await user.click(q2);
+    expect(q2).toHaveAttribute("aria-expanded", "true");
+    expect(q1).toHaveAttribute("aria-expanded", "false");
   });
 
   it("supports multi-step profile flow, sessionStorage persistence, and validation feedback", async () => {
     const user = userEvent.setup();
-    global.fetch.mockImplementationOnce(() =>
+    mockFetchWithHealth(() =>
       mockJson({
         valid: false,
         normalized_profile: { state: "MH", district: "Bhopal", income_currency: "INR", income_period: "ANNUAL" },
@@ -70,13 +109,9 @@ describe("YOJANASETU Frontend", () => {
       }),
     );
 
-    render(
-      <MemoryRouter initialEntries={["/profile"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/profile"]);
 
-    await user.type(screen.getByLabelText(/Age/i), "30");
+    await user.type(screen.getByLabelText(/1\. Age/i), "30");
     await user.selectOptions(screen.getByLabelText(/Residential state/i), "MH");
     // Enter a conflicting district via "Other / Not listed" to confirm backend conflict handling still works
     await user.click(screen.getByRole("combobox", { name: /District/i }));
@@ -92,13 +127,55 @@ describe("YOJANASETU Frontend", () => {
     expect(JSON.parse(window.sessionStorage.getItem("yojanasetu_profile_v1")).state).toBe("MH");
   });
 
-  it("loads V5 Scheme Discovery exclusively and renders null-free cards without diagnostics", async () => {
+  it("loads V5 Scheme Discovery exclusively and renders null-free cards with client-side pagination", async () => {
     const user = userEvent.setup();
     window.sessionStorage.setItem(
       "yojanasetu_profile_v1",
       JSON.stringify({ state: "MH" }),
     );
-    global.fetch.mockImplementation((url) => {
+    const fullList = [
+      {
+        scheme_id: "CEN-0038",
+        scheme_name: "Pradhan Mantri Kisan Samman Nidhi",
+        level: "CENTRAL",
+        applicable_states: ["ALL"],
+        category: "agriculture",
+        description: "Direct income support for farmer families.",
+        verified: true,
+        benefit_count: 2,
+      },
+      {
+        scheme_id: "CEN-0042",
+        scheme_name: "Paramparagat Krishi Vikas Yojana",
+        level: "CENTRAL",
+        applicable_states: ["ALL"],
+        category: "agriculture",
+        description: "Organic farming promotion programme.",
+        verified: false,
+        benefit_count: 0,
+      },
+      ...Array.from({ length: 8 }, (_, idx) => ({
+        scheme_id: `CEN-010${idx}`,
+        scheme_name: `Central Support Scheme ${idx + 1}`,
+        level: "CENTRAL",
+        applicable_states: ["ALL"],
+        category: "social_welfare",
+        description: "Support programme.",
+        verified: false,
+        benefit_count: 1,
+      })),
+      {
+        scheme_id: "MH-0001",
+        scheme_name: "Maharashtra State Scholarship",
+        level: "STATE",
+        applicable_states: ["MH"],
+        category: "education",
+        description: "Higher education tuition support.",
+        verified: true,
+        benefit_count: 2,
+      },
+    ];
+    mockFetchWithHealth((url) => {
       if (String(url).includes("search=kisan")) {
         return mockJson({
           schemes: [
@@ -115,75 +192,33 @@ describe("YOJANASETU Frontend", () => {
           ],
           total: 1,
           page: 1,
-          page_size: 12,
+          page_size: 100,
           total_pages: 1,
         });
       }
-      if (String(url).includes("page=2")) {
-        return mockJson({
-          schemes: [
-            {
-              scheme_id: "MH-0001",
-              scheme_name: "Maharashtra State Scholarship",
-              level: "STATE",
-              applicable_states: ["MH"],
-              category: "education",
-              description: "Higher education tuition support.",
-              verified: true,
-              benefit_count: 2,
-            },
-          ],
-          total: 13,
-          page: 2,
-          page_size: 12,
-          total_pages: 2,
-        });
-      }
       return mockJson({
-        schemes: [
-          {
-            scheme_id: "CEN-0038",
-            scheme_name: "Pradhan Mantri Kisan Samman Nidhi",
-            level: "CENTRAL",
-            applicable_states: ["ALL"],
-            category: "agriculture",
-            description: "Direct income support for farmer families.",
-            verified: true,
-            benefit_count: 2,
-          },
-          {
-            scheme_id: "CEN-0042",
-            scheme_name: "Paramparagat Krishi Vikas Yojana",
-            level: "CENTRAL",
-            applicable_states: ["ALL"],
-            category: "agriculture",
-            description: "Organic farming promotion programme.",
-            verified: false,
-            benefit_count: 0,
-          },
-        ],
-        total: 13,
+        schemes: fullList,
+        total: fullList.length,
         page: 1,
-        page_size: 12,
-        total_pages: 2,
+        page_size: 100,
+        total_pages: 1,
       });
     });
 
-    render(
-      <MemoryRouter initialEntries={["/discover"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/discover"]);
 
     await waitFor(() => {
       expect(screen.getByText("Pradhan Mantri Kisan Samman Nidhi")).toBeInTheDocument();
     });
 
-    // Exclusively V5 endpoint with profile state pre-populated
-    const firstUrl = String(global.fetch.mock.calls[0][0]);
-    expect(firstUrl).toContain("/api/v1/v5/schemes");
-    expect(firstUrl).toContain("state=MH");
-    expect(firstUrl).not.toContain("/discovery");
+    // Exclusively V5 endpoint with profile state pre-populated (ignoring /health poll)
+    const apiCalls = global.fetch.mock.calls
+      .map(([u]) => String(u))
+      .filter((u) => !u.endsWith("/health"));
+    expect(apiCalls[0]).toContain("/api/v1/v5/schemes");
+    expect(apiCalls[0]).toContain("state=MH");
+    expect(apiCalls[0]).toContain("page_size=100");
+    expect(apiCalls[0]).not.toContain("/discovery");
 
     // Card content: verified badge only when verified === true; no NOT_VERIFIED / % / diagnostics
     expect(screen.getByText("CEN-0038")).toBeInTheDocument();
@@ -195,12 +230,13 @@ describe("YOJANASETU Frontend", () => {
     expect(screen.queryByText(/N\/A/)).not.toBeInTheDocument();
     expect(screen.queryByText(/%/)).not.toBeInTheDocument();
 
-    // Pagination Next -> page 2
-    await user.click(screen.getByRole("button", { name: "Next" }));
+    // Client-side pagination Next -> page 2 (10 per page)
+    await user.click(screen.getByRole("button", { name: "Next →" }));
     await waitFor(() => {
       expect(screen.getByText("Maharashtra State Scholarship")).toBeInTheDocument();
     });
     expect(screen.getByText("State · Maharashtra")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "2" })).toHaveAttribute("aria-current", "page");
 
     // All 5 filters pass clean V5 query params
     await user.selectOptions(screen.getByLabelText("Level"), "CENTRAL");
@@ -218,7 +254,8 @@ describe("YOJANASETU Frontend", () => {
             s.includes("level=CENTRAL") &&
             s.includes("category=agriculture") &&
             s.includes("verification=verified") &&
-            s.includes("page=1")
+            s.includes("page=1") &&
+            s.includes("page_size=100")
           );
         }),
       ).toBe(true);
@@ -240,19 +277,18 @@ describe("YOJANASETU Frontend", () => {
     );
   });
 
-  it("shows empty and retryable error states on V5 Scheme Discovery", async () => {
+  it("shows empty and retryable error states on V5 Scheme Discovery and retries with page_size=100", async () => {
     const user = userEvent.setup();
-    global.fetch
-      .mockImplementationOnce(() => mockJson({ detail: "boom" }, false, 500))
-      .mockImplementationOnce(() =>
-        mockJson({ schemes: [], total: 0, page: 1, page_size: 12, total_pages: 0 }),
-      );
+    let apiCount = 0;
+    mockFetchWithHealth(() => {
+      apiCount += 1;
+      if (apiCount === 1) {
+        return mockJson({ detail: "boom" }, false, 500);
+      }
+      return mockJson({ schemes: [], total: 0, page: 1, page_size: 100, total_pages: 0 });
+    });
 
-    render(
-      <MemoryRouter initialEntries={["/discover"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/discover"]);
 
     await waitFor(() => {
       expect(screen.getByText("Unable to load schemes")).toBeInTheDocument();
@@ -263,11 +299,17 @@ describe("YOJANASETU Frontend", () => {
     await waitFor(() => {
       expect(screen.getByText("No schemes match these filters")).toBeInTheDocument();
     });
+    const retryUrl = global.fetch.mock.calls
+      .map(([u]) => String(u))
+      .filter((u) => u.includes("/api/v1/v5/schemes"))
+      .at(-1);
+    expect(retryUrl).toContain("page=1");
+    expect(retryUrl).toContain("page_size=100");
   });
 
   it("renders V5 Scheme Overview with benefits, AND/OR interactive checklist persistence, docs preview, steps, and official links", async () => {
     const user = userEvent.setup();
-    global.fetch.mockImplementation((url) => {
+    mockFetchWithHealth((url) => {
       const s = String(url);
       if (s.endsWith("/api/v1/v5/schemes/CEN-0006/eligibility")) {
         return mockJson({
@@ -392,18 +434,15 @@ describe("YOJANASETU Frontend", () => {
       });
     });
 
-    const { unmount } = render(
-      <MemoryRouter initialEntries={["/schemes/CEN-0006"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const { unmount } = renderApp(["/schemes/CEN-0006"]);
 
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: "Post-Matric Scholarship" })).toBeInTheDocument();
     });
 
-    // Only V5 endpoints hit
+    // Only V5 endpoints hit (ignoring /health poll)
     for (const [calledUrl] of global.fetch.mock.calls) {
+      if (String(calledUrl).endsWith("/health")) continue;
       expect(String(calledUrl)).toContain("/api/v1/v5/schemes/CEN-0006");
     }
 
@@ -470,11 +509,7 @@ describe("YOJANASETU Frontend", () => {
 
     // Remount confirms sessionStorage persistence per scheme
     unmount();
-    render(
-      <MemoryRouter initialEntries={["/schemes/CEN-0006"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/schemes/CEN-0006"]);
     await waitFor(() => {
       expect(screen.getByLabelText(/Are you a resident of India\?/i)).toBeChecked();
     });
@@ -491,7 +526,7 @@ describe("YOJANASETU Frontend", () => {
   it("handles zero criteria, empty documents, and partial API failure gracefully on V5 Overview", async () => {
     const user = userEvent.setup();
     let eligCallCount = 0;
-    global.fetch.mockImplementation((url) => {
+    mockFetchWithHealth((url) => {
       const s = String(url);
       if (s.endsWith("/eligibility")) {
         eligCallCount += 1;
@@ -530,11 +565,7 @@ describe("YOJANASETU Frontend", () => {
       });
     });
 
-    render(
-      <MemoryRouter initialEntries={["/schemes/MP-0001"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/schemes/MP-0001"]);
 
     // Overview still renders cleanly even when /eligibility failed
     await waitFor(() => {
@@ -565,7 +596,7 @@ describe("YOJANASETU Frontend", () => {
 
   it("renders V5 Document Tracker with HAVE_IT / NEED_TO_OBTAIN / NOT_SURE, conditional labels, persistence, and cross-scheme isolation", async () => {
     const user = userEvent.setup();
-    global.fetch.mockImplementation((url) => {
+    mockFetchWithHealth((url) => {
       const s = String(url);
       if (s.includes("/CEN-0038/documents")) {
         return mockJson({
@@ -627,18 +658,15 @@ describe("YOJANASETU Frontend", () => {
       });
     });
 
-    const first = render(
-      <MemoryRouter initialEntries={["/schemes/CEN-0038/documents"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const first = renderApp(["/schemes/CEN-0038/documents"]);
 
     await waitFor(() => {
       expect(screen.getByText("Aadhaar Card")).toBeInTheDocument();
     });
 
-    // Exclusively V5 endpoints called
+    // Exclusively V5 endpoints called (ignoring /health poll)
     for (const [calledUrl] of global.fetch.mock.calls) {
+      if (String(calledUrl).endsWith("/health")) continue;
       expect(String(calledUrl)).toContain("/api/v1/v5/schemes/");
     }
 
@@ -676,11 +704,7 @@ describe("YOJANASETU Frontend", () => {
 
     // Remount (simulate refresh) restores selections
     first.unmount();
-    const second = render(
-      <MemoryRouter initialEntries={["/schemes/CEN-0038/documents"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const second = renderApp(["/schemes/CEN-0038/documents"]);
     await waitFor(() => {
       expect(screen.getByText("Aadhaar Card")).toBeInTheDocument();
     });
@@ -696,11 +720,7 @@ describe("YOJANASETU Frontend", () => {
     second.unmount();
 
     // Switch to another scheme and mark/reset without erasing CEN-0038
-    render(
-      <MemoryRouter initialEntries={["/schemes/CEN-0006/documents"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/schemes/CEN-0006/documents"]);
     await waitFor(() => {
       expect(screen.getByText("Income Certificate")).toBeInTheDocument();
     });
@@ -743,7 +763,7 @@ describe("YOJANASETU Frontend", () => {
       }),
     );
 
-    global.fetch.mockImplementation((url) => {
+    mockFetchWithHealth((url) => {
       const s = String(url);
       if (s.endsWith("/api/v1/v5/schemes/CEN-0006/eligibility")) {
         return mockJson({
@@ -781,18 +801,15 @@ describe("YOJANASETU Frontend", () => {
       });
     });
 
-    render(
-      <MemoryRouter initialEntries={["/schemes/CEN-0006/readiness"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/schemes/CEN-0006/readiness"]);
 
     await waitFor(() => {
       expect(screen.getByText(/Readiness summary · Post-Matric Scholarship/i)).toBeInTheDocument();
     });
 
-    // Exclusively V5 endpoints called (never old /readiness/check or /eligibility/evaluate)
+    // Exclusively V5 endpoints called (never old /readiness/check or /eligibility/evaluate; ignore /health)
     for (const [calledUrl] of global.fetch.mock.calls) {
+      if (String(calledUrl).endsWith("/health")) continue;
       expect(String(calledUrl)).toContain("/api/v1/v5/schemes/CEN-0006");
       expect(String(calledUrl)).not.toContain("/readiness/check");
       expect(String(calledUrl)).not.toContain("/eligibility/evaluate");
@@ -842,7 +859,7 @@ describe("YOJANASETU Frontend", () => {
         disability_status: "No",
       }),
     );
-    global.fetch.mockImplementation((url) => {
+    mockFetchWithHealth((url) => {
       const s = String(url);
       if (s.endsWith("/documents")) {
         return mockJson({ scheme_id: "MP-0001", scheme_name: "MP Empty Scheme", documents: [] });
@@ -858,11 +875,7 @@ describe("YOJANASETU Frontend", () => {
       });
     });
 
-    const docView = render(
-      <MemoryRouter initialEntries={["/schemes/MP-0001/documents"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const docView = renderApp(["/schemes/MP-0001/documents"]);
     await waitFor(() => {
       expect(
         screen.getByText(
@@ -876,11 +889,7 @@ describe("YOJANASETU Frontend", () => {
     );
     docView.unmount();
 
-    render(
-      <MemoryRouter initialEntries={["/schemes/MP-0001/readiness"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/schemes/MP-0001/readiness"]);
     await waitFor(() => {
       expect(screen.getByText(/Readiness summary · MP Empty Scheme/i)).toBeInTheDocument();
     });
@@ -901,13 +910,9 @@ describe("YOJANASETU Frontend", () => {
 
   it("preserves questionnaire state across animated forward/back step transitions", async () => {
     const user = userEvent.setup();
-    render(
-      <MemoryRouter initialEntries={["/profile"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/profile"]);
 
-    await user.type(screen.getByLabelText(/Age/i), "34");
+    await user.type(screen.getByLabelText(/1\. Age/i), "34");
     await user.selectOptions(screen.getByLabelText(/Residential state/i), "MP");
     const mpDistrict = screen.getByRole("combobox", { name: /District/i });
     await user.click(mpDistrict);
@@ -919,17 +924,13 @@ describe("YOJANASETU Frontend", () => {
     await user.type(screen.getByLabelText(/Annual family income/i), "180000");
     await user.click(screen.getByRole("button", { name: "Previous" }));
 
-    expect(screen.getByLabelText(/Age/i)).toHaveValue(34);
+    expect(screen.getByLabelText(/1\. Age/i)).toHaveValue(34);
     expect(screen.getByLabelText(/Residential state/i)).toHaveValue("MP");
   });
 
   it("toggles mobile navigation menu accessibly without layout crash", async () => {
     const user = userEvent.setup();
-    render(
-      <MemoryRouter initialEntries={["/"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/"]);
 
     const toggle = screen.getByRole("button", { name: /Toggle navigation menu/i });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -952,7 +953,7 @@ describe("YOJANASETU Frontend", () => {
       "yojanasetu_doc_statuses_v1",
       JSON.stringify({ "SYN-V5-001": { d1: "HAVE_IT", d2: "HAVE_IT" } }),
     );
-    global.fetch.mockImplementation((url) => {
+    mockFetchWithHealth((url) => {
       const s = String(url);
       if (s.endsWith("/eligibility")) {
         return mockJson({
@@ -979,11 +980,7 @@ describe("YOJANASETU Frontend", () => {
       });
     });
 
-    render(
-      <MemoryRouter initialEntries={["/schemes/SYN-V5-001/readiness"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    renderApp(["/schemes/SYN-V5-001/readiness"]);
 
     await waitFor(() => {
       expect(screen.getAllByText("Document checklist completed").length).toBeGreaterThanOrEqual(1);
@@ -997,11 +994,7 @@ describe("YOJANASETU Frontend", () => {
   });
 
   it("mounts a single centralized .route-transition wrapper on initial load without nested .page-enter", () => {
-    const { container } = render(
-      <MemoryRouter initialEntries={["/"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const { container } = renderApp(["/"]);
 
     const wrappers = container.querySelectorAll(".route-transition");
     expect(wrappers).toHaveLength(1);
@@ -1023,19 +1016,14 @@ describe("YOJANASETU Frontend", () => {
       );
     }
 
-    const { container } = render(
-      <MemoryRouter initialEntries={["/"]}>
-        <HistoryControls />
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const { container } = renderApp(["/"], <HistoryControls />);
 
     const landingNode = container.querySelector(".route-transition");
     expect(landingNode).toHaveAttribute("data-route-path", "/");
     expect(scrollSpy).not.toHaveBeenCalled();
 
     // Forward PUSH navigation -> new wrapper + scrollTo(0)
-    await user.click(screen.getByRole("link", { name: "Build Your Profile" }));
+    await user.click(screen.getByRole("link", { name: /Find Schemes For Me/i }));
     const profileNode = container.querySelector(".route-transition");
     expect(profileNode).not.toBe(landingNode);
     expect(profileNode).toHaveAttribute("data-route-path", "/profile");
@@ -1061,28 +1049,24 @@ describe("YOJANASETU Frontend", () => {
 
   it("does not replay .route-transition or double-animate on local profile & discovery interactions", async () => {
     const user = userEvent.setup();
-    global.fetch.mockImplementation(() =>
+    mockFetchWithHealth(() =>
       mockJson({
         schemes: [],
         total: 0,
         page: 1,
-        page_size: 12,
+        page_size: 100,
         total_pages: 1,
       }),
     );
 
     // Profile local state: no step-panel-forward on initial mount, same wrapper across edits/steps
-    const { container, unmount } = render(
-      <MemoryRouter initialEntries={["/profile"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const { container, unmount } = renderApp(["/profile"]);
 
     const profileWrapper = container.querySelector(".route-transition");
     expect(container.querySelector(".step-panel-forward")).toBeNull();
     expect(container.querySelector(".step-panel-back")).toBeNull();
 
-    await user.type(screen.getByLabelText(/Age/i), "29");
+    await user.type(screen.getByLabelText(/1\. Age/i), "29");
     await user.selectOptions(screen.getByLabelText(/Residential state/i), "MH");
     const mhDistrict = screen.getByRole("combobox", { name: /District/i });
     await user.click(mhDistrict);
@@ -1101,11 +1085,7 @@ describe("YOJANASETU Frontend", () => {
 
     // Discovery local state: same wrapper across filter toggles and input
     window.sessionStorage.clear();
-    const discovery = render(
-      <MemoryRouter initialEntries={["/discover"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const discovery = renderApp(["/discover"]);
     const discoveryWrapper = discovery.container.querySelector(".route-transition");
 
     await waitFor(() => {
@@ -1120,7 +1100,7 @@ describe("YOJANASETU Frontend", () => {
 
   it("keeps the same .route-transition wrapper when toggling V5 Document Tracker statuses", async () => {
     const user = userEvent.setup();
-    global.fetch.mockImplementation((url) => {
+    mockFetchWithHealth((url) => {
       if (String(url).endsWith("/documents")) {
         return mockJson({
           scheme_id: "CEN-0038",
@@ -1143,11 +1123,7 @@ describe("YOJANASETU Frontend", () => {
       });
     });
 
-    const { container } = render(
-      <MemoryRouter initialEntries={["/schemes/CEN-0038/documents"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const { container } = renderApp(["/schemes/CEN-0038/documents"]);
 
     const docWrapper = container.querySelector(".route-transition");
     await waitFor(() => {
@@ -1159,11 +1135,7 @@ describe("YOJANASETU Frontend", () => {
 
   it("blocks Step 0 navigation when compulsory Basic & Residential fields are missing or invalid", async () => {
     const user = userEvent.setup();
-    const { unmount } = render(
-      <MemoryRouter initialEntries={["/profile"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
+    const { unmount } = renderApp(["/profile"]);
 
     // Placeholder must not say "optional" and old MH/MP helper text must be gone
     expect(screen.getByRole("option", { name: "Select state or UT" })).toBeInTheDocument();
@@ -1172,7 +1144,7 @@ describe("YOJANASETU Frontend", () => {
       screen.queryByText(/Maharashtra \(MH\) and Madhya Pradesh \(MP\) have state-specific schemes/i),
     ).not.toBeInTheDocument();
 
-    const ageInput = screen.getByLabelText(/Age/i);
+    const ageInput = screen.getByLabelText(/1\. Age/i);
     const stateSelect = screen.getByLabelText(/Residential state/i);
     const districtInput = screen.getByRole("combobox", { name: /District/i });
 
@@ -1261,15 +1233,102 @@ describe("YOJANASETU Frontend", () => {
 
     // 5. Simulate page refresh (remount) -> saved answers restored from sessionStorage
     unmount();
-    render(
-      <MemoryRouter initialEntries={["/profile"]}>
-        <AppRoutes />
-      </MemoryRouter>,
-    );
-    expect(screen.getByLabelText(/Age/i)).toHaveValue(32);
+    renderApp(["/profile"]);
+    expect(screen.getByLabelText(/1\. Age/i)).toHaveValue(32);
     expect(screen.getByLabelText(/Residential state/i)).toHaveValue("MP");
     expect(screen.getByRole("combobox", { name: /District/i })).toHaveValue("Other / Not listed");
     expect(screen.getByLabelText(/Enter your district name/i)).toHaveValue("Custom Test District");
+  });
+
+  it("supports EN/HI/MR language toggle, Dark/Light theme toggle, offline Chatbot widget, and /human-verification route", async () => {
+    const user = userEvent.setup();
+    renderApp(["/"]);
+
+    // Language toggle: EN -> HI -> MR -> EN
+    await user.click(screen.getByRole("button", { name: "हिन्दी" }));
+    expect(document.documentElement).toHaveAttribute("lang", "hi");
+    expect(window.localStorage.getItem("yojanasetu_language")).toBe("hi");
+    await user.click(screen.getByRole("button", { name: "मराठी" }));
+    expect(document.documentElement).toHaveAttribute("lang", "mr");
+    await user.click(screen.getByRole("button", { name: "EN" }));
+    expect(document.documentElement).toHaveAttribute("lang", "en");
+
+    // Theme toggle: light -> dark -> light
+    await user.click(screen.getByRole("button", { name: /Switch to dark theme/i }));
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(window.localStorage.getItem("yojanasetu_theme")).toBe("dark");
+    await user.click(screen.getByRole("button", { name: /Switch to light theme/i }));
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+
+    // Chatbot widget: opens, category -> question -> answer -> Home (NO text input)
+    await user.click(screen.getByRole("button", { name: /Open YOJANASETU Assistant/i }));
+    const dialog = screen.getByRole("dialog", { name: "YOJANASETU Assistant" });
+    expect(dialog.querySelector("input[type='text'], textarea")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "About YOJANASETU" }));
+    const firstQuestion = screen.getAllByRole("button").find((b) => b.className.includes("ys-bot-chip"));
+    expect(firstQuestion).toBeTruthy();
+    await user.click(firstQuestion);
+    expect(screen.getByText("You can also ask")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Home" }));
+    expect(screen.getByText("Choose a topic")).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Close assistant" }));
+
+    // Sign In -> /human-verification gate
+    await user.click(screen.getByRole("link", { name: "Sign In" }));
+    expect(screen.getByRole("heading", { name: "Human Verification" })).toBeInTheDocument();
+    const contBtn = screen.getByRole("button", { name: "OK / Continue" });
+    expect(contBtn).toBeDisabled();
+    await user.click(screen.getByRole("checkbox", { name: /I'm not a robot/i }));
+    expect(screen.getByText("Human verification completed successfully.")).toBeInTheDocument();
+    expect(contBtn).not.toBeDisabled();
+    await user.click(contBtn);
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /Find the schemes that fit your life\./i })).toBeInTheDocument();
+    });
+  });
+
+  it("ranks schemes by profile relevance and shows Top 10 banner when occupation is saved", async () => {
+    window.sessionStorage.setItem(
+      "yojanasetu_profile_v1",
+      JSON.stringify({ state: "MH", occupation: "Student", age: "20" }),
+    );
+    mockFetchWithHealth(() =>
+      mockJson({
+        schemes: [
+          {
+            scheme_id: "CEN-0038",
+            scheme_name: "PM-KISAN Farmer Scheme",
+            level: "CENTRAL",
+            applicable_states: ["ALL"],
+            category: "agriculture",
+            description: "Direct income support for farmers.",
+            verified: true,
+            benefit_count: 1,
+          },
+          {
+            scheme_id: "CEN-0006",
+            scheme_name: "Post-Matric Scholarship for Students",
+            level: "CENTRAL",
+            applicable_states: ["ALL"],
+            category: "education",
+            description: "Scholarship stipend for college students.",
+            verified: true,
+            benefit_count: 2,
+          },
+        ],
+        total: 2,
+        page: 1,
+        page_size: 100,
+        total_pages: 1,
+      }),
+    );
+
+    renderApp(["/discover"]);
+    await waitFor(() => {
+      expect(screen.getByText("Top 10 Schemes for Your Profile")).toBeInTheDocument();
+    });
+    const titles = screen.getAllByRole("link").filter((a) => a.className.includes("discovery-card-title"));
+    expect(titles[0]).toHaveTextContent("Post-Matric Scholarship for Students");
   });
 
 

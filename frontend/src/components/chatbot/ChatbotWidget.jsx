@@ -94,7 +94,7 @@ export function ChatbotWidget() {
   const endRef = useRef(null);
 
   useEffect(() => {
-    if (endRef.current && open) {
+    if (endRef.current && open && (messages.length > 0 || selectedCategory)) {
       endRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, selectedCategory, open]);

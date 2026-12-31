@@ -1,27 +1,92 @@
-import geography from "@geography";
+import lgdGeography from "@geography";
 
-export const VERIFICATION_LABELS = {
-  VERIFIED_MATCH: { label: "Verified match", tone: "positive" },
-  VERIFIED: { label: "Verified", tone: "positive" },
-  PARTIALLY_VERIFIED: { label: "Partially verified", tone: "warning" },
-  NEEDS_REVIEW: { label: "Needs review", tone: "warning" },
-  CATALOGUE_ONLY: { label: "Catalogue only", tone: "neutral" },
-  SOURCE_UNAVAILABLE: { label: "Source unavailable", tone: "neutral" },
-  NOT_FOUND_ON_MYSCHEME: { label: "Not found on myScheme", tone: "warning" },
-  AMBIGUOUS_MATCH: { label: "Ambiguous match", tone: "warning" },
-  CONFLICT_FOUND: { label: "Conflict found", tone: "negative" },
-  ACTIVE: { label: "Active", tone: "positive" },
-  INACTIVE: { label: "Inactive", tone: "negative" },
-  UNKNOWN: { label: "Unknown", tone: "neutral" },
+export const OTHER_DISTRICT_OPTION = "Other / Not listed";
+
+export const GEOGRAPHY_META = {
+  dataset_version: lgdGeography.dataset_version,
+  snapshot_date: lgdGeography.snapshot_date,
+  downloaded_at: lgdGeography.downloaded_at,
+  primary_source_url: lgdGeography.primary_source_url,
+  total_states_and_uts: lgdGeography.total_states_and_uts,
+  total_districts: lgdGeography.total_districts,
 };
 
-const LGD_STATES = Array.isArray(geography?.states) ? geography.states : [];
-
-export const INDIAN_STATES = LGD_STATES.map((s) => ({
+// Single source of truth derived directly from data/geography/india_lgd_districts.json
+export const INDIAN_STATES = lgdGeography.states.map((s) => ({
   code: s.code,
   name: s.name,
+  lgd_code: s.lgd_code,
   type: s.type,
 }));
+
+const DISTRICTS_BY_STATE = new Map(
+  lgdGeography.states.map((s) => [s.code, s.districts]),
+);
+
+export function getDistrictsForState(stateCode) {
+  if (!stateCode) return [];
+  return DISTRICTS_BY_STATE.get(String(stateCode).trim().toUpperCase()) || [];
+}
+
+export function isListedDistrict(stateCode, districtName) {
+  const target = String(districtName ?? "").trim().toLowerCase();
+  if (!target) return false;
+  return getDistrictsForState(stateCode).some((d) => d.name.toLowerCase() === target);
+}
+
+export function getStateName(code) {
+  if (!code) return "";
+  const match = INDIAN_STATES.find((s) => s.code === String(code).trim().toUpperCase());
+  return match ? match.name : String(code);
+}
+
+export const OCCUPATION_OPTIONS = [
+  "Farmer",
+  "Student",
+  "Salaried",
+  "Self-employed",
+  "Business",
+  "Daily wage worker",
+  "Construction worker",
+  "Artisan",
+  "Homemaker",
+  "Researcher",
+  "Retired",
+  "Unemployed",
+  "Other / Not listed",
+];
+
+export const GENDER_OPTIONS = [
+  "Female",
+  "Male",
+  "Transgender",
+  "Other / Not listed",
+  "Prefer not to say",
+];
+
+export const MARITAL_STATUS_OPTIONS = [
+  "Unmarried",
+  "Married",
+  "Widowed",
+  "Divorced",
+  "Separated",
+  "Other / Not listed",
+  "Prefer not to say",
+];
+
+export const EDUCATION_OPTIONS = [
+  "No formal education",
+  "Primary",
+  "Secondary",
+  "Higher Secondary",
+  "Diploma / Vocational",
+  "Undergraduate",
+  "Postgraduate",
+  "Doctorate",
+  "Other / Not listed",
+];
+
+export const DISABILITY_OPTIONS = ["Yes", "No", "Prefer not to say"];
 
 export const SCHEME_CATEGORIES = [
   "agriculture",
@@ -36,86 +101,52 @@ export const SCHEME_CATEGORIES = [
   "women_child",
 ];
 
-export const GENDER_OPTIONS = [
-  { value: "Female", label: "Female" },
-  { value: "Male", label: "Male" },
-  { value: "Other", label: "Other" },
-  { value: "Prefer not to say", label: "Prefer not to say" },
-];
+export const VERIFICATION_LABELS = {
+  VERIFIED: { label: "Verified", tone: "ok" },
+  PARTIALLY_VERIFIED: { label: "Partially verified", tone: "teal" },
+  NEEDS_REVIEW: { label: "Needs review", tone: "amber" },
+  SOURCE_UNAVAILABLE: { label: "Source unavailable", tone: "neutral" },
+  CONFLICT_FOUND: { label: "Conflict found", tone: "red" },
+  UNKNOWN: { label: "Unknown", tone: "neutral" },
+  ACTIVE: { label: "Active", tone: "ok" },
+  INACTIVE: { label: "Inactive", tone: "red" },
+  DISCONTINUED: { label: "Discontinued", tone: "red" },
+  NOT_EVALUATED: { label: "Not evaluated", tone: "amber" },
+  READY: { label: "Ready (self-reported)", tone: "ok" },
+  PARTIAL: { label: "Partial readiness", tone: "amber" },
+  UNAVAILABLE: { label: "Unavailable", tone: "neutral" },
+  CATALOGUE_ONLY: { label: "Catalogue only", tone: "neutral" },
+  UNKNOWN_NULL: { label: "Not yet available", tone: "amber" },
+  UNKNOWN_UNRESEARCHED: { label: "Not yet available", tone: "amber" },
+  VERIFIED_EMPTY: { label: "Confirmed none", tone: "ok" },
+  POPULATED: { label: "Catalogued", tone: "teal" },
+  VERIFIED_GRAPH: { label: "Verified order", tone: "ok" },
+  INVALID_GRAPH: { label: "Invalid graph", tone: "red" },
+};
 
-export const MARITAL_STATUS_OPTIONS = [
-  { value: "Unmarried", label: "Unmarried" },
-  { value: "Married", label: "Married" },
-  { value: "Widowed", label: "Widowed" },
-  { value: "Divorced", label: "Divorced" },
-  { value: "Prefer not to say", label: "Prefer not to say" },
-];
-
-export const OCCUPATION_OPTIONS = [
-  { value: "Student", label: "Student" },
-  { value: "Farmer", label: "Farmer" },
-  { value: "Salaried", label: "Salaried" },
-  { value: "Self-employed", label: "Self-employed" },
-  { value: "Daily wage worker", label: "Daily wage worker" },
-  { value: "Unemployed", label: "Unemployed" },
-  { value: "Retired", label: "Retired" },
-  { value: "Other", label: "Other" },
-];
-
-export const EDUCATION_OPTIONS = [
-  { value: "No formal education", label: "No formal education" },
-  { value: "Primary", label: "Primary" },
-  { value: "Secondary", label: "Secondary" },
-  { value: "Higher Secondary", label: "Higher Secondary" },
-  { value: "Undergraduate", label: "Undergraduate" },
-  { value: "Postgraduate", label: "Postgraduate" },
-  { value: "Doctorate", label: "Doctorate" },
-];
-
-export const DISABILITY_OPTIONS = [
-  { value: "No", label: "No" },
-  { value: "Yes", label: "Yes" },
-  { value: "Prefer not to say", label: "Prefer not to say" },
-];
-
-export const OTHER_DISTRICT_OPTION = "Other / Not listed";
-
-const DISTRICTS_BY_STATE = Object.fromEntries(
-  LGD_STATES.map((s) => [
-    s.code,
-    Array.isArray(s.districts)
-      ? s.districts
-          .map((d, idx) =>
-            typeof d === "string"
-              ? { code: String(idx), name: d }
-              : { code: String(d.code ?? idx), name: String(d.name ?? "") },
-          )
-          .filter((d) => d.name)
-          .sort((a, b) => a.name.localeCompare(b.name))
-      : [],
-  ]),
-);
-
-export function getDistrictsForState(stateCode) {
-  return DISTRICTS_BY_STATE[stateCode] || [];
-}
-
-export function isListedDistrict(stateCode, district) {
-  if (!district || district === OTHER_DISTRICT_OPTION) return false;
-  const target = String(typeof district === "string" ? district : district.name || "").trim().toLowerCase();
-  return (DISTRICTS_BY_STATE[stateCode] || []).some((d) => d.name.toLowerCase() === target);
-}
-
-export function getStateName(code) {
-  const found = INDIAN_STATES.find((s) => s.code === code);
-  return found ? found.name : code || "All India";
+export function formatCategory(cat) {
+  if (!cat) return "";
+  return cat
+    .split("_")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" & ");
 }
 
 export function formatStateCode(code) {
-  return String(code || "").trim().toUpperCase();
+  if (!code) return "Unknown";
+  const match = INDIAN_STATES.find((s) => s.code === code);
+  return match ? `${match.name} (${match.code})` : code;
 }
 
-export function formatCategory(cat) {
-  if (!cat) return "General";
-  return String(cat).replace(/_/g, " ").trim();
+export function isGenericMySchemeHome(url) {
+  if (!url) return false;
+  try {
+    const u = new URL(url);
+    return (
+      (u.hostname === "www.myscheme.gov.in" || u.hostname === "myscheme.gov.in") &&
+      (u.pathname === "/" || u.pathname === "")
+    );
+  } catch {
+    return false;
+  }
 }

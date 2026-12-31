@@ -299,7 +299,7 @@
     "starting": "BACKEND STARTING",
     "offline": "BACKEND OFFLINE",
     "tooltipLive": "YOJANASETU backend is connected and responding successfully.",
-    "noticeStarting": "Backend activation may take up to 30 minutes. Connection status will update automatically.",
+    "noticeStarting": "Please wait up to 2 minutes for the backend to come online.",
     "noticeOffline": "Unable to establish a connection with the YOJANASETU backend. Retrying automatically.",
     "connectedMsg": "Backend connection established successfully.",
     "panelTitle": "YOJANASETU SYSTEM STATUS",

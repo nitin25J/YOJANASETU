@@ -435,8 +435,8 @@ export function DiscoveryPage() {
                 state: filters.state,
                 category: filters.category,
                 verification: filters.verification,
-                page,
-                page_size: PAGE_SIZE,
+                page: 1,
+                page_size: 100,
               })
             }
           />

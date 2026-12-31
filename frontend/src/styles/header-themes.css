@@ -432,6 +432,39 @@ html[data-theme="dark"] .ys-verify-card {
   border-color: #374151;
 }
 
+/* Keep light-framed hero mockup & floating badges legible in dark mode */
+html[data-theme="dark"] .ys-device-stage {
+  --color-navy: #29263F;
+  --color-text: #29263F;
+  --color-text-body: #4B5563;
+  --color-primary: #168747;
+  --color-primary-hover: #0D7540;
+  --color-primary-tint: #F0FBF5;
+  color: #29263F;
+}
+
+/* Dark mode form inputs, active filter state & active nav contrast */
+html[data-theme="dark"] .filter-field-active .input,
+html[data-theme="dark"] .filter-field-active .select {
+  background-color: var(--color-primary-tint);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+html[data-theme="dark"] .filter-field-active .field-label {
+  color: #4ADE80;
+}
+
+html[data-theme="dark"] .nav-link.active {
+  color: #4ADE80;
+  background: var(--color-primary-tint);
+  border-bottom-color: #4ADE80;
+}
+
+html[data-theme="dark"] .app-header {
+  z-index: 45;
+}
+
 /* Smooth theme transition */
 body,
 .app-header,
@@ -588,8 +621,33 @@ html[data-theme="dark"] .ys-strip-offline {
   border-bottom-color: #5E262C;
 }
 
-/* Mobile navigation */
+/* Mobile & tablet navigation (matches enhanced header breakpoint) */
 @media (max-width: 1024px) {
+  .app-header {
+    z-index: 45;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 12px 28px rgba(17, 24, 39, 0.14);
+    padding: 12px var(--space-4);
+    z-index: 45;
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
   .ys-nav-enhanced {
     flex-direction: column;
     align-items: stretch;
