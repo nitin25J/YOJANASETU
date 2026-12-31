@@ -443,3 +443,75 @@ FastAPI provides interactive API documentation for exploring available backend r
 - **ReDoc:** [View API Reference](https://yojanasetu-backend-ps0d.onrender.com/redoc)
 
 **API Design Note:** The V5 endpoints retrieve scheme information and support the platform's discovery and preparation workflows. Eligibility is not automatically evaluated, and the API does not issue official eligibility decisions or application approvals.
+
+
+## Database Design & Data Management
+
+YOJANASETU uses a structured V5 database design to organize government scheme information into three dedicated PostgreSQL tables. This separation keeps scheme details, eligibility criteria, and document requirements organized for the frontend and backend services.
+
+### V5 Database Tables
+
+| Database Table | Stored Information |
+|---|---|
+| `scheme_master_v5` | Scheme identity, descriptions, benefits, application steps, and other scheme details |
+| `scheme_eligibility_v5` | Scheme-specific eligibility information and normalized criteria |
+| `scheme_documents_v5` | Scheme-specific document information and checklist items |
+
+### V5 Dataset Overview
+
+The imported V5 dataset contains:
+
+| Data Component | Imported Records / Items |
+|---|---:|
+| Government schemes | 83 |
+| Central Government schemes | 54 |
+| State Government schemes | 29 |
+| Benefit items | 182 |
+| Application steps | 249 |
+| Normalized eligibility criteria | 1,134 |
+| Document checklist items | 637 |
+
+The catalogue contains both Central and State Government schemes, allowing citizens to explore scheme information through a single interface.
+
+### Data Organization
+
+```mermaid id="dbdesign"
+flowchart TB
+    SOURCE["V5 Excel Dataset"]
+
+    subgraph DATABASE["Supabase PostgreSQL — V5"]
+        MASTER[("scheme_master_v5<br/>Scheme Details")]
+        ELIGIBILITY[("scheme_eligibility_v5<br/>Eligibility Criteria")]
+        DOCUMENTS[("scheme_documents_v5<br/>Required Documents")]
+    end
+
+    SOURCE --> MASTER
+    SOURCE --> ELIGIBILITY
+    SOURCE --> DOCUMENTS
+
+    MASTER --> API["FastAPI Backend"]
+    ELIGIBILITY --> API
+    DOCUMENTS --> API
+
+    API --> FRONTEND["YOJANASETU Frontend"]
+
+    classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
+    class SOURCE,MASTER,ELIGIBILITY,DOCUMENTS,API,FRONTEND blueBlock;
+
+    style DATABASE fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+```
+
+### Data Import & Integrity
+
+- V5 data is imported into dedicated V5 database tables.
+- The import process supports repeat execution without creating duplicate imported records.
+- The existing V4.1 database tables are retained separately and were not modified during the V5 migration.
+- The backend retrieves V5 information through dedicated repository and API layers.
+- Scheme information is organized to support discovery, eligibility self-assessment, and document tracking.
+
+### Data Handling Principles
+
+1. **Structured Storage:** Scheme details, eligibility information, and document requirements are maintained in separate tables.
+2. **Consistent Retrieval:** Dedicated backend services retrieve the relevant scheme information.
+3. **Migration Safety:** V5 data is kept separate from the legacy V4.1 database structure.
+4. **User Selection Separation:** Profile and checklist selections are maintained in browser session storage rather than being treated as official government records.
