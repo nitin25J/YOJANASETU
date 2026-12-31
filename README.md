@@ -1,18 +1,20 @@
-# YOJANASETU 🇮🇳
+# YOJANASETU
+
 ### Government Scheme Discovery & Application Readiness Platform
 
 **Discover the right schemes. Understand the requirements. Prepare with confidence.**
 
-YOJANASETU is a citizen-centric GovTech platform designed to simplify government scheme discovery in India. It helps citizens explore relevant Central and State Government schemes, understand their benefits, review eligibility criteria through interactive self-assessment, track required documents, and monitor application readiness.
+YOJANASETU is a citizen-centric GovTech platform that simplifies government scheme discovery in India. It helps citizens explore relevant Central and State Government schemes, understand their benefits, review eligibility criteria through interactive self-assessment, track required documents, and monitor application readiness.
 
-By bringing essential scheme information into one unified platform, YOJANASETU makes it easier for citizens to understand available opportunities and prepare for government scheme applications.
+Instead of navigating scattered scheme information, citizens get a unified and easy-to-understand experience to prepare for government scheme applications.
 
-> **Disclaimer:** YOJANASETU provides scheme discovery and application-readiness guidance. Final eligibility decisions and application approvals remain with the respective government authorities. Applications are completed through official government channels.
+> **Note:** YOJANASETU is a guidance and application-readiness platform. Final eligibility and application approval remain with the respective government authorities. Applications are completed through official government channels.
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
+```mermaid
 flowchart TB
     U["Citizen"]
 
@@ -72,17 +74,10 @@ flowchart TB
     style FRONTEND fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
     style BACKEND fill:#D5E5F5,stroke:#174A78,stroke-width:2px,color:#102A43
     style DATABASE fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+```
 
-## Technology Stack
+---
 
-| Layer | Technology | Deployment |
-|---|---|---|
-| Frontend | React, TypeScript, Vite | Vercel |
-| Backend | Python, FastAPI | Render |
-| Database | PostgreSQL | Supabase |
-| Client Storage | Browser Session Storage | Browser |
-| Version Control | Git, GitHub | GitHub |
+**Live Application:** [https://yojanasetu-phi.vercel.app](https://yojanasetu-phi.vercel.app)
 
-**Live Application:** https://yojanasetu-phi.vercel.app
-
-**GitHub Repository:** https://github.com/nitin25J/YOJANASETU
+**GitHub Repository:** [https://github.com/nitin25J/YOJANASETU](https://github.com/nitin25J/YOJANASETU)
