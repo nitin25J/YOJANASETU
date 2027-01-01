@@ -15,6 +15,7 @@ Instead of navigating scattered scheme information, citizens get a unified and e
 ## System Architecture
 
 ```mermaid
+%%{init: {"theme":"dark","themeVariables":{"background":"#0D1117","primaryColor":"#174A78","primaryTextColor":"#FFFFFF","primaryBorderColor":"#0D2F50","lineColor":"#B8C1CC","secondaryColor":"#174A78","tertiaryColor":"#0D1117","clusterBkg":"#0D1117","clusterBorder":"#0D1117"}}}%%
 flowchart TB
     U["Citizen"]
 
@@ -71,9 +72,11 @@ flowchart TB
 
     class U,UI,DISC,PROFILE,ELIG,DOC,READY,STORE,API,MASTER,ELIGAPI,DOCAPI,SM,SE,SD blueBlock;
 
-    style FRONTEND fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
-    style BACKEND fill:#D5E5F5,stroke:#174A78,stroke-width:2px,color:#102A43
-    style DATABASE fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+    style FRONTEND fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+    style BACKEND fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+    style DATABASE fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+
+    linkStyle default stroke:#B8C1CC,stroke-width:1.5px;
 ```
 
 ---
@@ -115,6 +118,7 @@ It brings scheme information, eligibility self-assessment, document tracking, an
 ## Problem-to-Solution Workflow
 
 ```mermaid
+%%{init: {"theme":"dark","themeVariables":{"background":"#0D1117","primaryColor":"#174A78","primaryTextColor":"#FFFFFF","primaryBorderColor":"#0D2F50","lineColor":"#B8C1CC","secondaryColor":"#174A78","tertiaryColor":"#0D1117","clusterBkg":"#0D1117","clusterBorder":"#0D1117"}}}%%
 flowchart TB
     subgraph PROBLEM["Existing Challenges"]
         P1["Scattered Government Scheme Information"]
@@ -149,8 +153,10 @@ flowchart TB
     classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
     class P1,P2,P3,P4,P5,SOLUTION,S1,S2,S3,S4,S5 blueBlock;
 
-    style PROBLEM fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
-    style PLATFORM fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+    style PROBLEM fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+    style PLATFORM fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+
+    linkStyle default stroke:#B8C1CC,stroke-width:1.5px;
 ```
 
 **Project Objective:** To make government scheme information easier to discover and understand while helping citizens systematically review eligibility requirements, organize documents, and assess their application preparation status.
@@ -219,6 +225,7 @@ The readiness summary is a preparation aid, not a government-issued eligibility 
 ## Feature Workflow
 
 ```mermaid
+%%{init: {"theme":"dark","themeVariables":{"background":"#0D1117","primaryColor":"#174A78","primaryTextColor":"#FFFFFF","primaryBorderColor":"#0D2F50","lineColor":"#B8C1CC","secondaryColor":"#174A78","tertiaryColor":"#0D1117","clusterBkg":"#0D1117","clusterBorder":"#0D1117"}}}%%
 flowchart TD
     A["Citizen Opens YOJANASETU"]
     B["Discover Government Schemes"]
@@ -244,6 +251,8 @@ flowchart TD
     classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
 
     class A,B,C,D,E,F,G,H,I,J blueBlock;
+
+    linkStyle default stroke:#B8C1CC,stroke-width:1.5px;
 ```
 
 ## User Experience Highlights
@@ -297,6 +306,7 @@ The V5 application uses three primary database tables:
 ## Technology Architecture
 
 ```mermaid
+%%{init: {"theme":"dark","themeVariables":{"background":"#0D1117","primaryColor":"#174A78","primaryTextColor":"#FFFFFF","primaryBorderColor":"#0D2F50","lineColor":"#B8C1CC","secondaryColor":"#174A78","tertiaryColor":"#0D1117","clusterBkg":"#0D1117","clusterBorder":"#0D1117"}}}%%
 flowchart TB
     USER["Citizen"]
 
@@ -332,9 +342,11 @@ flowchart TB
     classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
     class USER,REACT,VITE,SESSION,FASTAPI,UVICORN,POSTGRES,MASTER,ELIGIBILITY,DOCUMENTS blueBlock;
 
-    style FRONTEND fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
-    style BACKEND fill:#D5E5F5,stroke:#174A78,stroke-width:2px,color:#102A43
-    style DATABASE fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+    style FRONTEND fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+    style BACKEND fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+    style DATABASE fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+
+    linkStyle default stroke:#B8C1CC,stroke-width:1.5px;
 ```
 
 ### Deployment Links
@@ -401,6 +413,7 @@ Provides a health-check endpoint for monitoring the backend service.
 ## API Request Flow
 
 ```mermaid id="apiflow"
+%%{init: {"theme":"dark","themeVariables":{"background":"#0D1117","primaryColor":"#174A78","primaryTextColor":"#FFFFFF","primaryBorderColor":"#0D2F50","lineColor":"#B8C1CC","secondaryColor":"#174A78","tertiaryColor":"#0D1117","clusterBkg":"#0D1117","clusterBorder":"#0D1117"}}}%%
 flowchart TD
     A["YOJANASETU Frontend"]
     B["FastAPI Backend"]
@@ -433,6 +446,8 @@ flowchart TD
 
     classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
     class A,B,C,D,E,F,G blueBlock;
+
+    linkStyle default stroke:#B8C1CC,stroke-width:1.5px;
 ```
 
 ### API Documentation
@@ -476,6 +491,7 @@ The catalogue contains both Central and State Government schemes, allowing citiz
 ### Data Organization
 
 ```mermaid id="dbdesign"
+%%{init: {"theme":"dark","themeVariables":{"background":"#0D1117","primaryColor":"#174A78","primaryTextColor":"#FFFFFF","primaryBorderColor":"#0D2F50","lineColor":"#B8C1CC","secondaryColor":"#174A78","tertiaryColor":"#0D1117","clusterBkg":"#0D1117","clusterBorder":"#0D1117"}}}%%
 flowchart TB
     SOURCE["V5 Excel Dataset"]
 
@@ -498,7 +514,9 @@ flowchart TB
     classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
     class SOURCE,MASTER,ELIGIBILITY,DOCUMENTS,API,FRONTEND blueBlock;
 
-    style DATABASE fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+    style DATABASE fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+
+    linkStyle default stroke:#B8C1CC,stroke-width:1.5px;
 ```
 
 ### Data Import & Integrity
@@ -570,6 +588,7 @@ The application was checked across desktop, tablet, and mobile viewport sizes.
 ### Quality Assurance Summary
 
 ```mermaid id="qaflow"
+%%{init: {"theme":"dark","themeVariables":{"background":"#0D1117","primaryColor":"#174A78","primaryTextColor":"#FFFFFF","primaryBorderColor":"#0D2F50","lineColor":"#B8C1CC","secondaryColor":"#174A78","tertiaryColor":"#0D1117","clusterBkg":"#0D1117","clusterBorder":"#0D1117"}}}%%
 flowchart TD
     A["YOJANASETU Quality Assurance"]
     B["Backend Testing<br/>108 Tests Passed"]
@@ -594,6 +613,8 @@ flowchart TD
 
     classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
     class A,B,C,D,E,F,G,H blueBlock;
+
+    linkStyle default stroke:#B8C1CC,stroke-width:1.5px;
 ```
 
 **Build Verification:** The frontend production build completed successfully, and the project passed the recorded backend, frontend, end-to-end, and responsive validation checks.
@@ -638,6 +659,7 @@ These selections are maintained separately for each scheme and are intended for 
 ## Security & Data Flow
 
 ```mermaid
+%%{init: {"theme":"dark","themeVariables":{"background":"#0D1117","primaryColor":"#174A78","primaryTextColor":"#FFFFFF","primaryBorderColor":"#0D2F50","lineColor":"#B8C1CC","secondaryColor":"#174A78","tertiaryColor":"#0D1117","clusterBkg":"#0D1117","clusterBorder":"#0D1117"}}}%%
 flowchart TD
     USER["Citizen"]
     
@@ -666,9 +688,11 @@ flowchart TD
     classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
     class USER,UI,SESSION,API,CONFIG,RLS,TABLES blueBlock;
 
-    style FRONTEND fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
-    style BACKEND fill:#D5E5F5,stroke:#174A78,stroke-width:2px,color:#102A43
-    style DATABASE fill:#E6F0FA,stroke:#174A78,stroke-width:2px,color:#102A43
+    style FRONTEND fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+    style BACKEND fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+    style DATABASE fill:#0D1117,stroke:#0D1117,color:#FFFFFF
+
+    linkStyle default stroke:#B8C1CC,stroke-width:1.5px;
 ```
 
 **Security Objective:** Keep database credentials on the backend, restrict direct access to V5 database tables, and keep citizen preparation selections separate from official government records.
@@ -710,6 +734,7 @@ YOJANASETU provides a foundation for improving access to government scheme infor
 ## Future Development Roadmap
 
 ```mermaid id="future-roadmap"
+%%{init: {"theme":"dark","themeVariables":{"background":"#0D1117","primaryColor":"#174A78","primaryTextColor":"#FFFFFF","primaryBorderColor":"#0D2F50","lineColor":"#B8C1CC","secondaryColor":"#174A78","tertiaryColor":"#0D1117","clusterBkg":"#0D1117","clusterBorder":"#0D1117"}}}%%
 flowchart TD
     A["YOJANASETU Current Platform"]
     B["Persistent Citizen Profiles"]
@@ -736,6 +761,8 @@ flowchart TD
 
     classDef blueBlock fill:#174A78,stroke:#0D2F50,color:#FFFFFF,stroke-width:2px;
     class A,B,C,D,E,F,G,H blueBlock;
+
+    linkStyle default stroke:#B8C1CC,stroke-width:1.5px;
 ```
 
 **Note:** These are proposed enhancements and are not represented as currently implemented features.
