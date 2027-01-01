@@ -1,4 +1,4 @@
-# YOJANASETU
+# YOJANASETU.
 
 ### Government Scheme Discovery & Application Readiness Platform
 
